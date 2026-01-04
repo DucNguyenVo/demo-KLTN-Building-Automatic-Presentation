@@ -1,0 +1,128 @@
+{
+  "topic": "Exception Handling",
+  "sections": [
+    {
+      "id": "ex_intro",
+      "title": "Ngoại lệ là gì?",
+      "text": "Ngoại lệ (exception) là lỗi xảy ra trong quá trình chạy chương trình. Nếu không xử lý, chương trình sẽ dừng lại.",
+      "code_blocks": [
+        "x = int(\"10\")  # ok\n# y = int(\"abc\")  # ValueError"
+      ]
+    },
+    {
+      "id": "ex_try_except",
+      "title": "Khối try-except",
+      "text": "Dùng try-except để bắt và xử lý ngoại lệ, tránh cho toàn bộ chương trình bị dừng.",
+      "code_blocks": [
+        "try:\n    x = int(\"abc\")\nexcept ValueError:\n    print(\"Khong the chuyen thanh so nguyen\")"
+      ]
+    },
+    {
+      "id": "ex_finally",
+      "title": "Khối finally",
+      "text": "finally luôn được chạy dù có ngoại lệ hay không, thường dùng để giải phóng tài nguyên.",
+      "code_blocks": [
+        "try:\n    f = open(\"data.txt\")\n    # doc file\nexcept FileNotFoundError:\n    print(\"Khong tim thay file\")\nfinally:\n    print(\"Dong file neu da mo\")"
+      ]
+    },
+    {
+      "id": "ex_raise",
+      "title": "Ném ngoại lệ với raise",
+      "text": "Dùng raise để ném ngoại lệ khi gặp tình huống bất thường trong code.",
+      "code_blocks": [
+        "def set_age(age):\n    if age < 0:\n        raise ValueError(\"Tuoi khong the am\")\n    print(f\"Tuoi da dat: {age}\")\n\nset_age(-5)  # ValueError"
+      ]
+    },
+    {
+      "id": "ex_custom",
+      "title": "Tự định nghĩa ngoại lệ",
+      "text": "Có thể tự định nghĩa lớp ngoại lệ để biểu diễn lỗi đặc thù cho ứng dụng.",
+      "code_blocks": [
+        "class NegativeValueError(Exception):\n    pass\n\ndef sqrt(x: float) -> float:\n    if x < 0:\n        raise NegativeValueError(\"Khong chap nhan so am\")\n    return x ** 0.5\n\ntry:\n    print(sqrt(-1))\nexcept NegativeValueError as e:\n    print(\"Loi:\", e)"
+      ]
+    },
+
+    {
+      "id": "ex_multiple_except",
+      "title": "Bắt nhiều loại ngoại lệ",
+      "text": "Có thể bắt từng loại ngoại lệ riêng hoặc gom nhiều ngoại lệ vào cùng một except.",
+      "code_blocks": [
+        "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Loi chia 0\")\n\ntry:\n    int(\"abc\")\nexcept (ValueError, TypeError) as e:\n    print(\"Loi chuyen doi:\", e)"
+      ]
+    },
+    {
+      "id": "ex_except_as",
+      "title": "Dùng as để lấy đối tượng ngoại lệ",
+      "text": "Có thể dùng except ValueError as e để truy cập thông tin ngoại lệ và xử lý chi tiết hơn.",
+      "code_blocks": [
+        "try:\n    x = int(\"abc\")\nexcept ValueError as e:\n    print(\"Da bat ngoai le:\", e)"
+      ]
+    },
+    {
+      "id": "ex_try_except_else",
+      "title": "Sử dụng else cùng try-except",
+      "text": "Khối else chạy khi không có ngoại lệ, giúp tách phần logic thành công khỏi phần xử lý lỗi.",
+      "code_blocks": [
+        "try:\n    x = int(\"123\")\nexcept ValueError:\n    print(\"Nhap sai\")\nelse:\n    print(\"Chuyen doi thanh cong:\", x)"
+      ]
+    },
+    {
+      "id": "ex_nested_try",
+      "title": "Try-except lồng nhau",
+      "text": "Có thể lồng nhiều khối try-except để xử lý từng phần logic phức tạp.",
+      "code_blocks": [
+        "try:\n    f = open(\"data.txt\")\n    try:\n        content = f.read()\n        print(content)\n    except UnicodeDecodeError:\n        print(\"Loi ma hoa file\")\n    finally:\n        f.close()\nexcept FileNotFoundError:\n    print(\"Khong tim thay file\")"
+      ]
+    },
+    {
+      "id": "ex_reraise",
+      "title": "Bắt rồi ném lại ngoại lệ",
+      "text": "Có thể bắt ngoại lệ để log hoặc xử lý một phần, sau đó dùng raise để ném lại lỗi cho tầng cao hơn xử lý.",
+      "code_blocks": [
+        "def read_number(s):\n    try:\n        return int(s)\n    except ValueError:\n        print(\"Khong doi duoc sang so:\", s)\n        raise  # nem lai ngoai le\n\ntry:\n    read_number(\"abc\")\nexcept ValueError:\n    print(\"Da xu ly lai o lop ngoai\")"
+      ]
+    },
+    {
+      "id": "ex_suppress",
+      "title": "Bỏ qua ngoại lệ bằng contextlib.suppress",
+      "text": "contextlib.suppress cho phép nuốt ngoại lệ có kiểm soát.",
+      "code_blocks": [
+        "from contextlib import suppress\n\nnums = [1, 0, 2]\n\nfor n in nums:\n    with suppress(ZeroDivisionError):\n        print(10 / n)"
+      ]
+    },
+    {
+      "id": "ex_logging",
+      "title": "Ghi log thay vì in ngoại lệ",
+      "text": "logging giúp lưu lại thông tin lỗi chi tiết, hữu ích trong các ứng dụng lớn.",
+      "code_blocks": [
+        "import logging\n\nlogging.basicConfig(level=logging.ERROR)\n\ntry:\n    x = 1 / 0\nexcept ZeroDivisionError as e:\n    logging.error(\"Loi chia 0\", exc_info=True)"
+      ]
+    },
+    {
+      "id": "ex_assert",
+      "title": "Dùng assert để kiểm tra điều kiện",
+      "text": "assert giúp kiểm tra giả định logic khi lập trình. Nếu điều kiện sai, AssertionError sẽ được ném ra.",
+      "code_blocks": [
+        "def divide(a, b):\n    assert b != 0, \"b phai khac 0\"\n    return a / b\n\nprint(divide(10, 2))\n# print(divide(10, 0))  # AssertionError"
+      ]
+    },
+    {
+      "id": "ex_common_pitfalls",
+      "title": "Lỗi thường gặp với exception handling",
+      "text": "Bắt ngoại lệ quá rộng (except trống); nuốt ngoại lệ mà không log; dùng exception để điều khiển luồng bình thường.",
+      "code_blocks": []
+    },
+    {
+      "id": "ex_summary",
+      "title": "Tóm tắt Exception Handling",
+      "text": "Xử lý ngoại lệ đúng cách giúp chương trình ổn định, thân thiện với người dùng và dễ debug.",
+      "code_blocks": []
+    },
+    {
+      "id": "ex_best_practices",
+      "title": "Best Practices cho Exception Handling",
+      "text": "Bắt đúng loại ngoại lệ. Log thông tin lỗi đầy đủ. Không dùng except: pass. Dùng finally hoặc context manager để giải phóng tài nguyên.",
+      "code_blocks": []
+    }
+  ]
+}

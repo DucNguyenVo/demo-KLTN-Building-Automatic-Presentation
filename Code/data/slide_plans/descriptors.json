@@ -1,0 +1,85 @@
+{
+  "topic": "Descriptors",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Descriptor là đối tượng định nghĩa các phương thức __get__, __set__, __delete__ để kiểm soát truy cập thuộc tính."
+      },
+      {
+        "summary": "Descriptor thường dùng để kiểm tra, log hoặc tính toán giá trị thuộc tính động."
+      },
+      {
+        "summary": "Data descriptor định nghĩa __get__ và __set__ (hoặc __delete__), còn non-data descriptor chỉ có __get__. Data descriptor có độ ưu tiên cao hơn khi lookup thuộc tính."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "class LoggedAttribute:\n    def __init__(self, name):\n        self.name = name\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        value = instance.__dict__.get(self.name)\n        print(\"Get\", self.name, \"=\", value)\n        return value\n\n    def __set__(self, instance, value):\n        print(\"Set\", self.name, \"=\", value)\n        instance.__dict__[self.name] = value\n\nclass Person:\n    age = LoggedAttribute(\"age\")\n\np = Person()\np.age = 30\nprint(p.age)",
+        "chosen_code": {
+          "normalized": "class LoggedAttribute:\n    def __init__(self, name):\n        self.name = name\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        value = instance.__dict__.get(self.name)\n        print(\"Get\", self.name, \"=\", value)\n        return value\n\n    def __set__(self, instance, value):\n        print(\"Set\", self.name, \"=\", value)\n        instance.__dict__[self.name] = value\n\nclass Person:\n    age = LoggedAttribute(\"age\")\n\np = Person()\np.age = 30\nprint(p.age)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "if_statement",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "class Typed:\n    def __init__(self, name, expected_type):\n        self.name = name\n        self.expected_type = expected_type\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        if not isinstance(value, self.expected_type):\n            raise TypeError(f\"{self.name} phai la {self.expected_type.__name__}\")\n        instance.__dict__[self.name] = value\n\nclass User:\n    name = Typed(\"name\", str)\n    age = Typed(\"age\", int)\n\nu = User()\nu.name = \"An\"\nu.age = 20\nprint(u.name, u.age)",
+        "chosen_code": {
+          "normalized": "class Typed:\n    def __init__(self, name, expected_type):\n        self.name = name\n        self.expected_type = expected_type\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        if not isinstance(value, self.expected_type):\n            raise TypeError(f\"{self.name} phai la {self.expected_type.__name__}\")\n        instance.__dict__[self.name] = value\n\nclass User:\n    name = Typed(\"name\", str)\n    age = Typed(\"age\", int)\n\nu = User()\nu.name = \"An\"\nu.age = 20\nprint(u.name, u.age)"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học đã có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Trong ví dụ có sử dụng cấu trúc rẽ nhánh if/else.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "class_definition",
+          "function_definition",
+          "if_statement",
+          "io_example",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "class NonData:\n    def __get__(self, instance, owner):\n        print(\"Non-data __get__\")\n        return 1\n\nclass Data:\n    def __get__(self, instance, owner):\n        print(\"Data __get__\")\n        return 2\n\n    def __set__(self, instance, value):\n        print(\"Data __set__\", value)\n\nclass Demo:\n    nd = NonData()\n    d = Data()\n\nobj = Demo()\nobj.nd = 100  # ghi trực tiếp vào __dict__ của instance\nprint(obj.nd) # gọi attribute từ instance\nprint(obj.d)  # luôn đi qua data descriptor",
+        "chosen_code": {
+          "normalized": "class NonData:\n    def __get__(self, instance, owner):\n        print(\"Non-data __get__\")\n        return 1\n\nclass Data:\n    def __get__(self, instance, owner):\n        print(\"Data __get__\")\n        return 2\n\n    def __set__(self, instance, value):\n        print(\"Data __set__\", value)\n\nclass Demo:\n    nd = NonData()\n    d = Data()\n\nobj = Demo()\nobj.nd = 100  # ghi trực tiếp vào __dict__ của instance\nprint(obj.nd) # gọi attribute từ instance\nprint(obj.d)  # luôn đi qua data descriptor"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng property khi chỉ cần logic đơn giản. Chỉ viết descriptor khi cần kiểm soát nhiều thuộc tính giống nhau. Đảm bảo hiểu rõ cơ chế lookup thuộc tính của Python."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Cài đặt descriptor sai khiến thuộc tính không hoạt động như mong đợi; quên xử lý trường hợp truy cập qua lớp thay vì đối tượng."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Descriptor là đối tượng định nghĩa các phương thức __get__, __set__, __delete__ để kiểm soát truy cập thuộc tính."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

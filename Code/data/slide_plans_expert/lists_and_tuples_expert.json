@@ -1,0 +1,84 @@
+{
+  "topic": "Lists and Tuples",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "List và tuple là hai cấu trúc dữ liệu tuần tự cơ bản trong Python, đều lưu trữ một dãy phần tử có thứ tự."
+      },
+      {
+        "summary": "List là kiểu dữ liệu mutable, cho phép thêm, xóa và thay đổi phần tử sau khi tạo; tuple là immutable, không thể sửa trực tiếp nội dung."
+      },
+      {
+        "summary": "Cả list và tuple đều hỗ trợ truy cập phần tử bằng chỉ số, cắt lát (slicing) và có thể chứa các kiểu dữ liệu khác nhau trong cùng một dãy."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "numbers = [1, 2, 3]\nprint(numbers[0])\nprint(numbers[1:])",
+        "chosen_code": {
+          "normalized": "numbers = [1, 2, 3]\nprint(numbers[0])\nprint(numbers[1:])"
+        },
+        "summary": "Ví dụ cơ bản tạo list và truy cập phần tử bằng chỉ số, sử dụng slicing để lấy một phần của danh sách.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "items = [\"apple\", \"banana\"]\nitems.append(\"orange\")\nitems[1] = \"grape\"\nprint(items)",
+        "chosen_code": {
+          "normalized": "items = [\"apple\", \"banana\"]\nitems.append(\"orange\")\nitems[1] = \"grape\"\nprint(items)"
+        },
+        "summary": "Ví dụ minh họa tính mutable của list: có thể thêm phần tử mới và thay đổi giá trị tại một chỉ số cụ thể.",
+        "pedagogical_tags": [
+          "intermediate_example"
+        ]
+      },
+      {
+        "code": "point = (2, 3)\nprint(point[0])\n# point[0] = 10  # sẽ gây lỗi vì tuple là immutable",
+        "chosen_code": {
+          "normalized": "point = (2, 3)\nprint(point[0])\n# point[0] = 10  # sẽ gây lỗi vì tuple là immutable"
+        },
+        "summary": "Ví dụ so sánh list và tuple, nhấn mạnh rằng tuple không cho phép gán lại phần tử sau khi đã tạo.",
+        "pedagogical_tags": [
+          "basic_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng list khi cần một cấu trúc có thể thay đổi nội dung trong quá trình xử lý dữ liệu."
+      },
+      {
+        "summary": "Dùng tuple khi muốn biểu diễn một nhóm giá trị cố định, như tọa độ hoặc cặp giá trị, để tránh chỉnh sửa ngoài ý muốn."
+      },
+      {
+        "summary": "Khi trả về nhiều giá trị từ hàm, sử dụng tuple giúp mã rõ ràng và tận dụng khả năng unpacking trong Python."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Nhầm lẫn giữa list và tuple, hoặc dùng list trong khi dữ liệu lẽ ra nên bất biến, làm tăng nguy cơ bị sửa sai."
+      },
+      {
+        "summary": "Quên rằng tuple chỉ chứa tham chiếu bất biến; nếu bên trong có đối tượng mutable (như list) thì nội dung list vẫn có thể thay đổi."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "List và tuple đều là cấu trúc dữ liệu tuần tự có thứ tự, nhưng list là mutable còn tuple là immutable."
+      },
+      {
+        "summary": "Việc chọn đúng giữa list và tuple giúp mã an toàn hơn, dễ hiểu hơn và thể hiện rõ ý định của người lập trình."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Xem thêm mục về sequence types trong tài liệu Python chính thức để hiểu rõ hơn về list, tuple và các phép toán phổ biến trên chúng."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

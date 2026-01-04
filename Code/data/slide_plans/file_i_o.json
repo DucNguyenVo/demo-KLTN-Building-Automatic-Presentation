@@ -1,0 +1,83 @@
+{
+  "topic": "File I/O",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "File I/O (Input/Output) cho phép chương trình lưu và tải dữ liệu từ ổ đĩa. Thường dùng với file log, cấu hình, dữ liệu văn bản,..."
+      },
+      {
+        "summary": "Hàm open dùng để mở file. Một số mode phổ biến: 'r' đọc, 'w' ghi đè, 'a' ghi nối thêm, 'b' cho nhị phân, '+' cho phép đọc/ghi."
+      },
+      {
+        "summary": "with đảm bảo file được đóng tự động sau khi khối lệnh kết thúc, kể cả khi có lỗi xảy ra."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "f = open(\"example.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Xin chao file!\\n\")\nf.close()",
+        "chosen_code": {
+          "normalized": "f = open(\"example.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Xin chao file!\\n\")\nf.close()"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "import os\n\nfilename = \"config.txt\"\n\nif os.path.exists(filename):\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nelse:\n    print(\"Khong tim thay config.txt\")\n\n# Cach khac: dung try-except\ntry:\n    with open(\"missing.txt\", \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"File missing.txt khong ton tai\")",
+        "chosen_code": {
+          "normalized": "import os\n\nfilename = \"config.txt\"\n\nif os.path.exists(filename):\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nelse:\n    print(\"Khong tim thay config.txt\")\n\n# Cach khac: dung try-except\ntry:\n    with open(\"missing.txt\", \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"File missing.txt khong ton tai\")"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Trong ví dụ có sử dụng cấu trúc rẽ nhánh if/else.",
+        "pedagogical_tags": [
+          "exception_handling_example",
+          "if_statement",
+          "intermediate_example",
+          "io_example",
+          "try_except"
+        ]
+      },
+      {
+        "code": "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\n\nprint(content)",
+        "chosen_code": {
+          "normalized": "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\n\nprint(content)"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Luôn dùng with khi làm việc với file. Chọn encoding rõ ràng (vd: utf-8). Kiểm tra sự tồn tại của file khi cần. Tránh đọc toàn bộ file lớn vào bộ nhớ nếu không cần thiết. Ghi log cẩn thận để debug dễ dàng."
+      },
+      {
+        "summary": "Luôn dùng with khi làm việc với file. Chọn encoding rõ ràng (vd: utf-8). Kiểm tra sự tồn tại của file khi cần. Tránh đọc toàn bộ file lớn vào bộ nhớ nếu không cần thiết. Ghi log cẩn thận để debug dễ dàng."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lỗi thường gặp: quên đóng file; dùng sai encoding với tiếng Việt; giả định file luôn tồn tại dẫn đến FileNotFoundError."
+      },
+      {
+        "summary": "Lỗi thường gặp: quên đóng file; dùng sai encoding với tiếng Việt; giả định file luôn tồn tại dẫn đến FileNotFoundError."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "File I/O (Input/Output) cho phép chương trình lưu và tải dữ liệu từ ổ đĩa. Thường dùng với file log, cấu hình, dữ liệu văn bản,..."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

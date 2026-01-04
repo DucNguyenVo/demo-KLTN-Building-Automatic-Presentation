@@ -1,0 +1,77 @@
+{
+  "topic": "*args và **kwargs",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "*args dùng để nhận số lượng đối số không cố định dạng vị trí. **kwargs nhận các đối số dạng key=value."
+      },
+      {
+        "summary": "Hữu ích khi viết hàm wrapper, decorator, hoặc API linh hoạt nhận nhiều kiểu đối số."
+      },
+      {
+        "summary": "Dùng * để giải nén danh sách/tuple thành các đối số vị trí. Dùng ** để giải nén dictionary thành các đối số key=value."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "def demo(*args, **kwargs):\n    print(\"args:\", args)\n    print(\"kwargs:\", kwargs)\n\ndemo(1, 2, 3, name=\"An\", age=20)",
+        "chosen_code": {
+          "normalized": "def demo(*args, **kwargs):\n    print(\"args:\", args)\n    print(\"kwargs:\", kwargs)\n\ndemo(1, 2, 3, name=\"An\", age=20)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp nhiều cấu trúc Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "def logger(func):\n    def wrapper(*args, **kwargs):\n        print(\"Gọi hàm:\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n\n@logger\ndef add(a, b):\n    return a + b\n\nprint(add(3, 5))",
+        "chosen_code": {
+          "normalized": "def logger(func):\n    def wrapper(*args, **kwargs):\n        print(\"Gọi hàm:\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n\n@logger\ndef add(a, b):\n    return a + b\n\nprint(add(3, 5))"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Đoạn mã có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "function_definition",
+          "io_example"
+        ]
+      },
+      {
+        "code": "def add_all(*numbers):\n    return sum(numbers)\n\nprint(add_all(1, 2, 3, 4))",
+        "chosen_code": {
+          "normalized": "def add_all(*numbers):\n    return sum(numbers)\n\nprint(add_all(1, 2, 3, 4))"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp nhiều cấu trúc Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "intermediate_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Chỉ dùng khi thực sự cần linh hoạt. Document rõ các loại đối số được chấp nhận. Không lạm dụng thay cho danh sách tham số rõ ràng. Tôn trọng thứ tự: các tham số thường, *args, các tham số keyword-only, **kwargs."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lạm dụng khiến interface hàm khó hiểu; không document rõ các đối số có thể nhận; nhầm thứ tự *args, **kwargs trong định nghĩa hàm."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "*args dùng để nhận số lượng đối số không cố định dạng vị trí. **kwargs nhận các đối số dạng key=value."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

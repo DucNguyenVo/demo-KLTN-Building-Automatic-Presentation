@@ -1,0 +1,233 @@
+{
+  "topic": "Functions",
+  "segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "func_intro",
+      "content": "Hàm (function) là một khối mã có tên dùng để thực hiện một nhiệm vụ cụ thể. Hàm giúp tái sử dụng code, giảm trùng lặp và tổ chức chương trình tốt hơn."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "func_define_call",
+      "content": "Dùng từ khóa def để định nghĩa hàm. Hàm được gọi bằng cách ghi tên hàm kèm theo dấu ngoặc và đối số nếu có."
+    },
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "func_define_call",
+      "content": "def greet():\n    print(\"Xin chao!\")\n\ngreet()"
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "func_parameters",
+      "content": "Tham số là biến trong khai báo hàm. Đối số là giá trị truyền vào khi gọi hàm."
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "func_parameters",
+      "content": "def greet(name):\n    print(f\"Xin chao, {name}!\")\n\ngreet(\"An\")"
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "func_return",
+      "content": "Hàm có thể trả về giá trị bằng return. Nếu thiếu return, hàm trả về None."
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "func_return",
+      "content": "def add(a, b):\n    return a + b\n\nprint(add(3, 5))"
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "func_default_params",
+      "content": "Tham số mặc định được gán sẵn trong định nghĩa hàm. Khi không truyền đối số, Python dùng giá trị mặc định."
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "func_default_params",
+      "content": "def power(base, exponent=2):\n    return base ** exponent\n\nprint(power(3))\nprint(power(3, 3))"
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "func_multiple_return",
+      "content": "Hàm Python có thể trả về nhiều giá trị bằng tuple và giải nén (unpacking)."
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "func_multiple_return",
+      "content": "def minmax(values):\n    return min(values), max(values)\n\nmn, mx = minmax([3, 1, 7])\nprint(mn, mx)"
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "func_scope",
+      "content": "Biến trong hàm (local) chỉ dùng trong hàm. Biến bên ngoài là global. Nhầm lẫn phạm vi biến dễ gây lỗi."
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "func_scope",
+      "content": "x = 10\n\ndef demo():\n    y = 5\n    print(\"Ben trong ham, x =\", x)\n    print(\"Ben trong ham, y =\", y)\n\ndemo()\nprint(\"Ben ngoai ham, x =\", x)\n# print(\"Ben ngoai ham, y =\", y)  # Se loi NameError"
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "func_docstring",
+      "content": "Docstring mô tả mục đích của hàm, giúp người dùng hiểu cách sử dụng."
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "func_docstring",
+      "content": "def add(a, b):\n    \"\"\"Tra ve tong cua a va b.\"\"\"\n    return a + b\n\nprint(add(2, 4))"
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "func_higher_order",
+      "content": "Hàm bậc cao là hàm nhận hàm khác làm đối số hoặc trả về hàm."
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "func_higher_order",
+      "content": "def apply(x, y, op):\n    return op(x, y)\n\ndef mul(a, b):\n    return a * b\n\nprint(apply(3, 4, mul))"
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "func_call_styles",
+      "content": "Khi gọi hàm, có thể truyền đối số theo vị trí (positional) hoặc theo tên (keyword). Việc kết hợp hai cách giúp code dễ đọc hơn."
+    },
+    {
+      "id": "seg_19",
+      "type": "code",
+      "source_section": "func_call_styles",
+      "content": "def introduce(name, age, city):\n    print(f\"Toi la {name}, {age} tuoi, song o {city}.\")\n\nintroduce(\"An\", 20, \"Ha Noi\")            # positional\nintroduce(name=\"Binh\", age=21, city=\"HCM\")  # keyword\nintroduce(\"Chi\", city=\"Da Nang\", age=22)     # mix"
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "func_keyword_only",
+      "content": "Các tham số đứng sau dấu * trong khai báo hàm phải được truyền bằng keyword, giúp call site rõ ràng hơn."
+    },
+    {
+      "id": "seg_21",
+      "type": "code",
+      "source_section": "func_keyword_only",
+      "content": "def create_user(username, *, is_admin=False, active=True):\n    print(\"User:\", username)\n    print(\"Admin:\", is_admin)\n    print(\"Active:\", active)\n\ncreate_user(\"an\")\ncreate_user(\"binh\", is_admin=True)\ncreate_user(\"chi\", active=False)"
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "func_recursive",
+      "content": "Đệ quy là kỹ thuật hàm tự gọi lại chính nó. Cần có điều kiện dừng để tránh gọi vô hạn."
+    },
+    {
+      "id": "seg_23",
+      "type": "code",
+      "source_section": "func_recursive",
+      "content": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))"
+    },
+    {
+      "id": "seg_24",
+      "type": "text",
+      "source_section": "func_inner_functions",
+      "content": "Có thể định nghĩa hàm bên trong hàm khác để tổ chức logic tốt hơn hoặc che giấu chi tiết triển khai."
+    },
+    {
+      "id": "seg_25",
+      "type": "code",
+      "source_section": "func_inner_functions",
+      "content": "def process_numbers(nums):\n    def is_even(x):\n        return x % 2 == 0\n\n    evens = [x for x in nums if is_even(x)]\n    return evens\n\nprint(process_numbers([1, 2, 3, 4, 5, 6]))"
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "func_closure",
+      "content": "Closure là hàm nhớ được môi trường (biến) tại thời điểm nó được tạo ra, dù biến đó không còn trong scope bên ngoài."
+    },
+    {
+      "id": "seg_27",
+      "type": "code",
+      "source_section": "func_closure",
+      "content": "def make_multiplier(factor):\n    def multiply(x):\n        return x * factor\n    return multiply\n\ndouble = make_multiplier(2)\ntriple = make_multiplier(3)\n\nprint(double(5))  # 10\nprint(triple(5))  # 15"
+    },
+    {
+      "id": "seg_28",
+      "type": "text",
+      "source_section": "func_annotations",
+      "content": "Annotations cho phép ghi chú kiểu dữ liệu của tham số và giá trị trả về, hữu ích cho công cụ kiểm tra kiểu và đọc code."
+    },
+    {
+      "id": "seg_29",
+      "type": "code",
+      "source_section": "func_annotations",
+      "content": "def add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(3, 4))\nprint(add.__annotations__)"
+    },
+    {
+      "id": "seg_30",
+      "type": "text",
+      "source_section": "func_callbacks",
+      "content": "Hàm có thể được truyền vào hàm khác như callback, ví dụ khi sort hoặc xử lý sự kiện."
+    },
+    {
+      "id": "seg_31",
+      "type": "code",
+      "source_section": "func_callbacks",
+      "content": "def by_length(s: str) -> int:\n    return len(s)\n\nnames = [\"An\", \"Binh\", \"Chi\"]\n\nsorted_names = sorted(names, key=by_length)\nprint(sorted_names)"
+    },
+    {
+      "id": "seg_32",
+      "type": "text",
+      "source_section": "func_partial",
+      "content": "functools.partial cho phép cố định một số tham số của hàm để tạo ra hàm mới tiện dụng hơn."
+    },
+    {
+      "id": "seg_33",
+      "type": "code",
+      "source_section": "func_partial",
+      "content": "from functools import partial\n\ndef power(base, exponent):\n    return base ** exponent\n\nsquare = partial(power, exponent=2)\ncube = partial(power, exponent=3)\n\nprint(square(4))\nprint(cube(2))"
+    },
+    {
+      "id": "seg_34",
+      "type": "text",
+      "source_section": "func_recursive_memo",
+      "content": "Memoization giúp tăng hiệu năng cho các hàm đệ quy bằng cách lưu lại kết quả đã tính để tái sử dụng, tránh lặp lại tính toán tốn kém."
+    },
+    {
+      "id": "seg_35",
+      "type": "code",
+      "source_section": "func_recursive_memo",
+      "content": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n: int) -> int:\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfor i in range(10):\n    print(f\"fib({i}) = {fib(i)}\")"
+    },
+    {
+      "id": "seg_36",
+      "type": "text",
+      "source_section": "func_common_pitfalls",
+      "content": "Các lỗi thường gặp: quên return, truyền sai số lượng đối số, lạm dụng biến global, viết hàm quá dài, đặt tên hàm mơ hồ."
+    },
+    {
+      "id": "seg_37",
+      "type": "text",
+      "source_section": "func_summary",
+      "content": "Chủ đề Functions giúp người học hiểu cách định nghĩa hàm, truyền đối số, dùng giá trị mặc định, trả về nhiều giá trị, hiểu phạm vi biến và cách viết hàm rõ ràng, dễ bảo trì."
+    },
+    {
+      "id": "seg_38",
+      "type": "text",
+      "source_section": "func_best_practices",
+      "content": "Đặt tên hàm rõ nghĩa. Mỗi hàm chỉ thực hiện một nhiệm vụ. Dùng return thay vì print nếu muốn tái sử dụng kết quả. Tránh lạm dụng biến global. Viết docstring để mô tả hàm. Dùng tham số mặc định hợp lý. Giữ hàm ngắn gọn và dễ đọc."
+    }
+  ]
+}

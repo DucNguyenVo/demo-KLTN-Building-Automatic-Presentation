@@ -1,0 +1,90 @@
+{
+  "topic": "Loops",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Vòng lặp cho phép thực thi lặp đi lặp lại một khối lệnh cho đến khi điều kiện dừng được thỏa mãn."
+      },
+      {
+        "summary": "Trong Python có hai loại vòng lặp chính: for dùng để duyệt qua các phần tử trong một iterable, và while lặp dựa trên điều kiện True/False."
+      },
+      {
+        "summary": "Các câu lệnh break và continue cho phép điều khiển luồng bên trong vòng lặp: break thoát hoàn toàn vòng lặp, còn continue bỏ qua phần còn lại của vòng hiện tại."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "for i in [1, 2, 3]:\n    print(\"Giá trị i:\", i)",
+        "chosen_code": {
+          "normalized": "for i in [1, 2, 3]:\n    print(\"Giá trị i:\", i)"
+        },
+        "summary": "Ví dụ cơ bản dùng vòng for để duyệt qua từng phần tử trong một list và in ra.",
+        "pedagogical_tags": [
+          "basic_example",
+          "loop",
+          "io_example"
+        ]
+      },
+      {
+        "code": "count = 0\nwhile count < 3:\n    print(\"Count =\", count)\n    count += 1",
+        "chosen_code": {
+          "normalized": "count = 0\nwhile count < 3:\n    print(\"Count =\", count)\n    count += 1"
+        },
+        "summary": "Ví dụ while lặp cho đến khi biến count không còn nhỏ hơn 3, minh họa điều kiện dừng vòng lặp.",
+        "pedagogical_tags": [
+          "basic_example",
+          "loop",
+          "io_example"
+        ]
+      },
+      {
+        "code": "for n in range(10):\n    if n == 5:\n        break\n    if n % 2 == 0:\n        continue\n    print(\"Số lẻ:\", n)",
+        "chosen_code": {
+          "normalized": "for n in range(10):\n    if n == 5:\n        break\n    if n % 2 == 0:\n        continue\n    print(\"Số lẻ:\", n)"
+        },
+        "summary": "Ví dụ sử dụng break để dừng vòng lặp sớm và continue để bỏ qua các phần tử chẵn, chỉ in ra số lẻ nhỏ hơn 5.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "loop",
+          "if_statement",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Ưu tiên dùng for khi làm việc với tập hợp có số phần tử xác định, thay vì while với biến đếm thủ công."
+      },
+      {
+        "summary": "Tránh viết vòng lặp vô hạn nếu không thực sự cần thiết; luôn đảm bảo điều kiện dừng có thể đạt được."
+      },
+      {
+        "summary": "Nếu logic lặp trở nên quá phức tạp, cân nhắc tách một phần thành hàm để mã dễ hiểu hơn."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Quên cập nhật biến điều kiện trong vòng while, dẫn đến vòng lặp vô hạn không mong muốn."
+      },
+      {
+        "summary": "Sử dụng range với giới hạn sai (off-by-one) làm bỏ sót hoặc lặp dư một phần tử."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Vòng for và while là công cụ chính để lặp trong Python, mỗi loại phù hợp với một ngữ cảnh khác nhau."
+      },
+      {
+        "summary": "Sử dụng break và continue đúng cách giúp điều khiển luồng vòng lặp linh hoạt nhưng vẫn cần cẩn trọng để tránh làm mã khó đọc."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Tham khảo thêm về range, iterator và generator trong tài liệu Python để hiểu sâu hơn về cơ chế lặp."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

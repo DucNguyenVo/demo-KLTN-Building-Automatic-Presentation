@@ -1,0 +1,336 @@
+{
+  "topic": "Context Managers",
+  "segments": [
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "cm_intro",
+      "content": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\nprint(content)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "cm_custom",
+      "content": "class MyContext:\n    def __enter__(self):\n        print(\"Enter\")\n        return \"data\"\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"Exit\")\n\nwith MyContext() as value:\n    print(\"Value:\", value)",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 7,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "cm_contextlib",
+      "content": "from contextlib import contextmanager\n\n@contextmanager\ndef my_context():\n    print(\"Enter\")\n    try:\n        yield \"data\"\n    finally:\n        print(\"Exit\")\n\nwith my_context() as value:\n    print(\"Value:\", value)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 1,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "cm_multiple_with",
+      "content": "with open(\"input.txt\", \"r\", encoding=\"utf-8\") as fin, \\\n     open(\"output.txt\", \"w\", encoding=\"utf-8\") as fout:\n    for line in fin:\n        fout.write(line.upper())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "cm_exception_handling",
+      "content": "class SafeFile:\n    def __init__(self, filename):\n        self.filename = filename\n        self.f = None\n\n    def __enter__(self):\n        self.f = open(self.filename, \"r\", encoding=\"utf-8\")\n        return self.f\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"Dong file\")\n        if self.f:\n            self.f.close()\n        if exc_type is not None:\n            print(\"Da xay ra loi:\", exc)\n            # Tra ve False de ngoai le duoc day ra ngoai\n            return False\n\nwith SafeFile(\"data.txt\") as f:\n    for line in f:\n        print(line.strip())",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 1,
+        "num_loops": 1,
+        "num_if": 2,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 2,
+        "max_depth": 10,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "advanced_example",
+        "class_definition",
+        "function_definition",
+        "if_statement",
+        "io_example",
+        "loop",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 18
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "cm_suppress",
+      "content": "from contextlib import suppress\n\nnums = [1, 2, 0, 3]\n\nfor n in nums:\n    with suppress(ZeroDivisionError):\n        print(10 / n)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "cm_exitstack",
+      "content": "from contextlib import ExitStack\n\nfilenames = [\"a.txt\", \"b.txt\", \"c.txt\"]\n\nwith ExitStack() as stack:\n    files = [stack.enter_context(open(name, \"r\", encoding=\"utf-8\"))\n             for name in filenames]\n    for f in files:\n        print(f\"Noi dung {f.name}:\")\n        print(f.read())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 10,
+        "has_return": false,
+        "has_comprehension": true
+      },
+      "pedagogical_tags": [
+        "comprehension",
+        "comprehension_example",
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "cm_timing",
+      "content": "import time\nfrom contextlib import contextmanager\n\n@contextmanager\ndef timer(label):\n    start = time.time()\n    try:\n        yield\n    finally:\n        end = time.time()\n        print(f\"{label}: {end - start:.4f} giay\")\n\nwith timer(\"Xu ly\" ):\n    total = 0\n    for i in range(10_000_000):\n        total += i\n\nprint(\"Total:\", total)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 1,
+        "num_imports": 2,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 10,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "loop",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 15
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "cm_temp_change_dir",
+      "content": "import os\nfrom contextlib import contextmanager\n\n@contextmanager\ndef change_dir(path):\n    old = os.getcwd()\n    try:\n        os.chdir(path)\n        yield\n    finally:\n        os.chdir(old)\n\nprint(\"Truoc:\", os.getcwd())\nwith change_dir(\"/tmp\"):\n    print(\"Trong with:\", os.getcwd())\nprint(\"Sau:\", os.getcwd())",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 1,
+        "num_imports": 2,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 14
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "cm_intro",
+      "content": "Context manager cho phép quản lý tài nguyên (file, kết nối, lock) với cú pháp with, đảm bảo tài nguyên được giải phóng đúng cách."
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "cm_custom",
+      "content": "Có thể tự định nghĩa context manager bằng cách cài đặt __enter__ và __exit__."
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "cm_contextlib",
+      "content": "Thư viện contextlib cho phép viết context manager bằng decorator contextmanager trên generator."
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "cm_multiple_with",
+      "content": "Có thể mở nhiều tài nguyên trong cùng một câu lệnh with, giúp code ngắn gọn và đảm bảo tất cả đều được giải phóng."
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "cm_exception_handling",
+      "content": "Phương thức __exit__ nhận thông tin ngoại lệ (exc_type, exc, tb). Có thể log lỗi, dọn dẹp tài nguyên và quyết định có nuốt ngoại lệ hay không."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "cm_suppress",
+      "content": "contextlib.suppress cho phép bỏ qua một số loại ngoại lệ cụ thể trong khối with, giúp code gọn hơn so với try/except thủ công."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "cm_exitstack",
+      "content": "contextlib.ExitStack cho phép đăng ký nhiều context manager động (số lượng không cố định) và đảm bảo chúng được giải phóng đúng thứ tự."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "cm_timing",
+      "content": "Ta có thể viết context manager để đo thời gian chạy của một khối code, hữu ích cho việc benchmark hoặc tối ưu hiệu năng."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "cm_temp_change_dir",
+      "content": "Context manager có thể được dùng để tạm thời thay đổi working directory, sau đó tự động quay về thư mục cũ khi ra khỏi khối with."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "cm_common_pitfalls",
+      "content": "Không xử lý ngoại lệ trong __exit__ hoặc khối with; quên giải phóng tài nguyên khi không dùng with."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "cm_summary",
+      "content": "Context managers giúp quản lý tài nguyên an toàn, giảm rò rỉ tài nguyên và làm code rõ ràng hơn."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "cm_best_practices",
+      "content": "Luôn dùng with với tài nguyên cần đóng/giải phóng. Tách logic khởi tạo và giải phóng vào __enter__/__exit__. Dùng contextlib khi phù hợp để code ngắn gọn. Ghi rõ hành vi khi xảy ra ngoại lệ trong __exit__."
+    }
+  ]
+}

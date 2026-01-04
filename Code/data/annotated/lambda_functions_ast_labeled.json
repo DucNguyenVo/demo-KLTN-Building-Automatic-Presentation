@@ -1,0 +1,392 @@
+{
+  "topic": "Lambda Functions",
+  "segments": [
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "lam_intro",
+      "content": "square = lambda x: x * x\nprint(square(5))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "lam_syntax",
+      "content": "add = lambda a, b: a + b\nprint(add(2, 3))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "lam_with_builtin",
+      "content": "numbers = [3, 1, 4]\nprint(sorted(numbers, key=lambda x: -x))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "lam_as_key",
+      "content": "students = [\n    (\"An\", 20, 3.2),\n    (\"Binh\", 21, 3.8),\n    (\"Chi\", 19, 3.5)\n]\n\n# sort theo GPA giam dan\nby_gpa = sorted(students, key=lambda s: -s[2])\nprint(by_gpa)\n\n# sort theo ten tang dan\nby_name = sorted(students, key=lambda s: s[0])\nprint(by_name)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "functional_style_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 11
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "lam_map_filter",
+      "content": "numbers = [1, 2, 3, 4, 5]\n\nsquared = list(map(lambda x: x * x, numbers))\nprint(squared)\n\nevens = list(filter(lambda x: x % 2 == 0, numbers))\nprint(evens)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "lam_inline_condition",
+      "content": "sign = lambda x: \"duong\" if x > 0 else (\"am\" if x < 0 else \"0\")\n\nprint(sign(10))\nprint(sign(-5))\nprint(sign(0))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "lam_in_dict_dispatch",
+      "content": "actions = {\n    \"add\": lambda a, b: a + b,\n    \"sub\": lambda a, b: a - b,\n    \"mul\": lambda a, b: a * b\n}\n\nop = \"mul\"\nresult = actions[op](3, 4)\nprint(result)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "functional_style_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "lam_closure",
+      "content": "def make_power(n):\n    return lambda x: x ** n\n\nsquare = make_power(2)\ncube = make_power(3)\n\nprint(square(4))\nprint(cube(2))",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 7,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "lam_late_binding_bug",
+      "content": "funcs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\n# Tat ca deu in ra 2 vi i = 2 sau khi vong lap ket thuc\nprint(funcs[0](), funcs[1](), funcs[2]())\n\n# Cach khac phuc: truyen i vao lambda qua tham so mac dinh\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda i=i: i)\n\nprint(funcs[0](), funcs[1](), funcs[2]())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 2,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "functional_style_example",
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "lam_vs_def",
+      "content": "def add_def(a, b):\n    return a + b\n\nadd_lambda = lambda a, b: a + b\n\nprint(add_def(2, 3))\nprint(add_lambda(2, 3))\n\nprint(type(add_def))\nprint(type(add_lambda))",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 6,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "functional_style_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "lam_advanced_pipeline",
+      "content": "data = [1, 2, 3, 4, 5]\n\n# pipeline: lọc số chẵn → bình phương → chuyển sang chuỗi → thêm prefix\npipeline = (\n    lambda xs: filter(lambda x: x % 2 == 0, xs),\n    lambda xs: map(lambda x: x * x, xs),\n    lambda xs: map(lambda x: f\"val={x}\", xs)\n)\n\nresult = data\nfor step in pipeline:\n    result = step(result)\n\nprint(list(result))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 10,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "functional_style_example",
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 11
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "lam_intro",
+      "content": "Hàm lambda là hàm ẩn danh, thường dùng cho các hàm ngắn, truyền vào hàm khác như map, filter, sort."
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "lam_syntax",
+      "content": "Cú pháp: lambda tham_so: biểu_thức. Biểu thức chỉ được là một dòng duy nhất và trả về giá trị."
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "lam_with_builtin",
+      "content": "Lambda thường dùng với các hàm bậc cao để viết gọn."
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "lam_as_key",
+      "content": "Khi sort danh sách tuple hoặc dict, lambda thường được dùng làm key để chọn tiêu chí sắp xếp."
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "lam_map_filter",
+      "content": "Lambda kết hợp với map và filter giúp xử lý danh sách gọn hơn, dù trong nhiều trường hợp list comprehension dễ đọc hơn."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "lam_inline_condition",
+      "content": "Biểu thức điều kiện (toán tử 3 ngôi) có thể dùng trong lambda để chọn giá trị trả về khác nhau."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "lam_in_dict_dispatch",
+      "content": "Có thể dùng dict chứa lambda để thay cho nhiều if-elif, giúp code gọn hơn khi chọn hành động theo key."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "lam_closure",
+      "content": "Lambda có thể bắt biến bên ngoài và tạo closure giống như hàm định nghĩa bằng def."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "lam_late_binding_bug",
+      "content": "Lambda trong vòng lặp bắt biến theo tham chiếu. Nếu không cẩn thận, tất cả lambda sẽ dùng giá trị cuối cùng của biến vòng lặp."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "lam_vs_def",
+      "content": "Lambda chỉ là cú pháp rút gọn cho hàm một biểu thức. Về bản chất, lambda và def đều tạo ra object hàm."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "lam_advanced_pipeline",
+      "content": "Có thể kết hợp nhiều lambda thành một pipeline xử lý dữ liệu dạng functional, phù hợp cho các tác vụ phức tạp."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "lam_common_pitfalls",
+      "content": "Lạm dụng lambda cho logic phức tạp; dùng lambda thay vì định nghĩa hàm đặt tên rõ ràng."
+    },
+    {
+      "id": "seg_24",
+      "type": "text",
+      "source_section": "lam_summary",
+      "content": "Lambda giúp viết nhanh các hàm đơn giản, đặc biệt khi truyền hàm làm đối số. Tuy nhiên không thay thế được hàm bình thường trong mọi trường hợp."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "lam_best_practices",
+      "content": "Dùng lambda cho các hàm một dòng đơn giản. Nếu logic dài, hãy dùng def và đặt tên hàm. Không lạm dụng lambda khiến code khó đọc."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "topic": "Exception Handling",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Ngoại lệ (exception) là lỗi xảy ra trong quá trình chạy chương trình. Nếu không xử lý, chương trình sẽ dừng lại."
+      },
+      {
+        "summary": "Dùng try-except để bắt và xử lý ngoại lệ, tránh cho toàn bộ chương trình bị dừng."
+      },
+      {
+        "summary": "finally luôn được chạy dù có ngoại lệ hay không, thường dùng để giải phóng tài nguyên."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "x = int(\"10\")  # ok\n# y = int(\"abc\")  # ValueError",
+        "chosen_code": {
+          "normalized": "x = int(\"10\")  # ok\n# y = int(\"abc\")  # ValueError"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề.",
+        "pedagogical_tags": [
+          "basic_example"
+        ]
+      },
+      {
+        "code": "try:\n    x = int(\"abc\")\nexcept ValueError:\n    print(\"Khong the chuyen thanh so nguyen\")",
+        "chosen_code": {
+          "normalized": "try:\n    x = int(\"abc\")\nexcept ValueError:\n    print(\"Khong the chuyen thanh so nguyen\")"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ minh họa cách xử lý ngoại lệ với khối try/except.",
+        "pedagogical_tags": [
+          "exception_handling_example",
+          "intermediate_example",
+          "io_example",
+          "try_except"
+        ]
+      },
+      {
+        "code": "class NegativeValueError(Exception):\n    pass\n\ndef sqrt(x: float) -> float:\n    if x < 0:\n        raise NegativeValueError(\"Khong chap nhan so am\")\n    return x ** 0.5\n\ntry:\n    print(sqrt(-1))\nexcept NegativeValueError as e:\n    print(\"Loi:\", e)",
+        "chosen_code": {
+          "normalized": "class NegativeValueError(Exception):\n    pass\n\ndef sqrt(x: float) -> float:\n    if x < 0:\n        raise NegativeValueError(\"Khong chap nhan so am\")\n    return x ** 0.5\n\ntry:\n    print(sqrt(-1))\nexcept NegativeValueError as e:\n    print(\"Loi:\", e)"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học đã có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Trong ví dụ có sử dụng cấu trúc rẽ nhánh if/else.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "class_definition",
+          "exception_handling_example",
+          "function_definition",
+          "if_statement",
+          "io_example",
+          "oop_example",
+          "try_except"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Bắt đúng loại ngoại lệ. Log thông tin lỗi đầy đủ. Không dùng except: pass. Dùng finally hoặc context manager để giải phóng tài nguyên."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Bắt ngoại lệ quá rộng (except trống); nuốt ngoại lệ mà không log; dùng exception để điều khiển luồng bình thường."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Ngoại lệ (exception) là lỗi xảy ra trong quá trình chạy chương trình. Nếu không xử lý, chương trình sẽ dừng lại."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "topic": "Lists and Tuples",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "List và tuple là hai cấu trúc dữ liệu cơ bản dùng để lưu trữ nhiều giá trị. List là tập hợp có thứ tự và thay đổi được, tuple là tập hợp có thứ tự nhưng không thay đổi được (immutable)."
+      },
+      {
+        "summary": "List và tuple đều hỗ trợ truy cập phần tử bằng chỉ số, bắt đầu từ 0. Có thể dùng chỉ số âm để truy cập từ cuối dãy."
+      },
+      {
+        "summary": "List là mutable nên có thể thêm, xóa, sửa phần tử. Tuple là immutable nên không thay đổi được sau khi tạo. Chọn list khi cần cập nhật dữ liệu, chọn tuple khi muốn dữ liệu cố định."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "numbers_list = [1, 2, 3, 4]\nnumbers_tuple = (1, 2, 3, 4)\n\nprint(numbers_list)\nprint(numbers_tuple)",
+        "chosen_code": {
+          "normalized": "numbers_list = [1, 2, 3, 4]\nnumbers_tuple = (1, 2, 3, 4)\n\nprint(numbers_list)\nprint(numbers_tuple)"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "data = [3, 1, 2]\ndata.append(4)\ndata.extend([5, 6])\ndata.insert(1, 10)\nprint(data)\n\nprint(data.pop())\ndata.remove(10)\ndata.sort()\nprint(data)",
+        "chosen_code": {
+          "normalized": "data = [3, 1, 2]\ndata.append(4)\ndata.extend([5, 6])\ndata.insert(1, 10)\nprint(data)\n\nprint(data.pop())\ndata.remove(10)\ndata.sort()\nprint(data)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nprint(fruits[-1])",
+        "chosen_code": {
+          "normalized": "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nprint(fruits[-1])"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng list khi dữ liệu cần thêm/xóa/sửa. Dùng tuple cho dữ liệu cố định (như toạ độ). Hạn chế sửa list trong lúc duyệt. Ưu tiên unpacking để code gọn. Tránh dùng list mặc định làm tham số nếu không cần."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lỗi thường gặp: nhầm lẫn giữa list và tuple khi cần dữ liệu bất biến; chỉnh sửa list trong khi đang duyệt; chia sẻ cùng một list giữa nhiều biến mà không chủ ý."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "List và tuple là hai cấu trúc dữ liệu cơ bản dùng để lưu trữ nhiều giá trị. List là tập hợp có thứ tự và thay đổi được, tuple là tập hợp có thứ tự nhưng không thay đổi được (immutable)."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

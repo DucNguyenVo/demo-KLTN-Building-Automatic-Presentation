@@ -1,0 +1,407 @@
+{
+  "topic": "File I/O",
+  "segments": [
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "fio_open_modes",
+      "content": "f = open(\"example.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Xin chao file!\\n\")\nf.close()",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "fio_with_statement",
+      "content": "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\n\nprint(content)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "fio_read_methods",
+      "content": "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(\"Dong:\", line.strip())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "fio_write_append",
+      "content": "with open(\"log.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"Them mot dong log\\n\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "fio_check_exists",
+      "content": "import os\n\nfilename = \"config.txt\"\n\nif os.path.exists(filename):\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nelse:\n    print(\"Khong tim thay config.txt\")\n\n# Cach khac: dung try-except\ntry:\n    with open(\"missing.txt\", \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"File missing.txt khong ton tai\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 1,
+        "num_with": 2,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "fio_binary_mode",
+      "content": "# Ghi file nhi phan\nwith open(\"data.bin\", \"wb\") as f:\n    f.write(b\"Hello\\x00World\")\n\n# Doc file nhi phan\nwith open(\"data.bin\", \"rb\") as f:\n    content = f.read()\n\nprint(content)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 2,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "fio_json",
+      "content": "import json\n\ndata = {\n    \"name\": \"An\",\n    \"age\": 20,\n    \"skills\": [\"Python\", \"ML\"]\n}\n\n# Ghi JSON\nwith open(\"data.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False, indent=2)\n\n# Doc JSON\nwith open(\"data.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\n\nprint(loaded)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 2,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "fio_csv",
+      "content": "import csv\n\nrows = [\n    [\"name\", \"age\"],\n    [\"An\", 20],\n    [\"Binh\", 21]\n]\n\n# Ghi CSV\nwith open(\"students.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    writer = csv.writer(f)\n    writer.writerows(rows)\n\n# Doc CSV\nwith open(\"students.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 2,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 15
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "fio_seek_tell",
+      "content": "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(\"Vi tri ban dau:\", f.tell())\n    first = f.read(5)\n    print(\"Doc 5 ky tu dau:\", first)\n    print(\"Vi tri sau khi doc:\", f.tell())\n\n    f.seek(0)\n    print(\"Ve lai dau file:\", f.tell())\n    print(\"Doc lai ca file:\")\n    print(f.read())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "fio_pathlib",
+      "content": "from pathlib import Path\n\np = Path(\"example.txt\")\n\nif p.exists():\n    content = p.read_text(encoding=\"utf-8\")\n    print(content)\nelse:\n    p.write_text(\"Noi dung moi\", encoding=\"utf-8\")\n    print(\"Da tao file example.txt\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "if_statement",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_26",
+      "type": "code",
+      "source_section": "fio_tempfile",
+      "content": "import tempfile\n\nwith tempfile.NamedTemporaryFile(\"w+\", encoding=\"utf-8\", delete=True) as tmp:\n    print(\"File tam:\", tmp.name)\n    tmp.write(\"Du lieu tam\\n\")\n    tmp.seek(0)\n    print(tmp.read())\n\n# Sau khi ra khoi with, file tam co the bi xoa tuy tham so delete",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "fio_intro",
+      "content": "File I/O (Input/Output) cho phép chương trình lưu và tải dữ liệu từ ổ đĩa. Thường dùng với file log, cấu hình, dữ liệu văn bản,..."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "fio_open_modes",
+      "content": "Hàm open dùng để mở file. Một số mode phổ biến: 'r' đọc, 'w' ghi đè, 'a' ghi nối thêm, 'b' cho nhị phân, '+' cho phép đọc/ghi."
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "fio_with_statement",
+      "content": "with đảm bảo file được đóng tự động sau khi khối lệnh kết thúc, kể cả khi có lỗi xảy ra."
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "fio_read_methods",
+      "content": "Có thể dùng read, readline, readlines hoặc duyệt trực tiếp trên đối tượng file."
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "fio_write_append",
+      "content": "Chế độ 'w' ghi đè nội dung cũ, 'a' nối thêm ở cuối file."
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "fio_common_pitfalls",
+      "content": "Lỗi thường gặp: quên đóng file; dùng sai encoding với tiếng Việt; giả định file luôn tồn tại dẫn đến FileNotFoundError."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "fio_summary",
+      "content": "File I/O giúp chương trình tương tác với hệ thống file. Hiểu đúng cách mở, đọc, ghi và đóng file giúp tránh lỗi và mất dữ liệu."
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "fio_best_practices",
+      "content": "Luôn dùng with khi làm việc với file. Chọn encoding rõ ràng (vd: utf-8). Kiểm tra sự tồn tại của file khi cần. Tránh đọc toàn bộ file lớn vào bộ nhớ nếu không cần thiết. Ghi log cẩn thận để debug dễ dàng."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "fio_check_exists",
+      "content": "Có thể dùng try-except để bắt FileNotFoundError hoặc dùng os.path/pathlib để kiểm tra trước khi mở file."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "fio_binary_mode",
+      "content": "Chế độ 'rb' và 'wb' dùng cho file nhị phân như ảnh, file nhạc,... Khi đó đọc/ghi sẽ làm việc với bytes thay vì chuỗi."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "fio_json",
+      "content": "json.dump và json.load giúp lưu cấu trúc dữ liệu Python (dict, list,...) vào file và đọc lại dễ dàng."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "fio_csv",
+      "content": "Module csv hỗ trợ đọc/ghi file CSV, thường dùng cho dữ liệu dạng bảng."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "fio_seek_tell",
+      "content": "seek di chuyển vị trí con trỏ file, tell trả về vị trí hiện tại. Hữu ích khi cần đọc lại một phần file."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "fio_pathlib",
+      "content": "pathlib cung cấp lớp Path giúp thao tác đường dẫn, kiểm tra, tạo thư mục, đọc/ghi file một cách hướng đối tượng."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "fio_tempfile",
+      "content": "tempfile cho phép tạo file tạm thời, hữu ích khi cần lưu dữ liệu tạm trong quá trình xử lý."
+    },
+    {
+      "id": "seg_27",
+      "type": "text",
+      "source_section": "fio_common_pitfalls",
+      "content": "Lỗi thường gặp: quên đóng file; dùng sai encoding với tiếng Việt; giả định file luôn tồn tại dẫn đến FileNotFoundError."
+    },
+    {
+      "id": "seg_28",
+      "type": "text",
+      "source_section": "fio_summary",
+      "content": "File I/O giúp chương trình tương tác với hệ thống file. Hiểu đúng cách mở, đọc, ghi và đóng file giúp tránh lỗi và mất dữ liệu."
+    },
+    {
+      "id": "seg_29",
+      "type": "text",
+      "source_section": "fio_best_practices",
+      "content": "Luôn dùng with khi làm việc với file. Chọn encoding rõ ràng (vd: utf-8). Kiểm tra sự tồn tại của file khi cần. Tránh đọc toàn bộ file lớn vào bộ nhớ nếu không cần thiết. Ghi log cẩn thận để debug dễ dàng."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "topic": "Classes and Objects",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Lớp (class) là bản thiết kế mô tả thuộc tính và hành vi. Đối tượng (object) là thể hiện cụ thể của lớp."
+      },
+      {
+        "summary": "Dùng từ khóa class để định nghĩa lớp. Phương thức __init__ được gọi khi tạo đối tượng mới."
+      },
+      {
+        "summary": "Phương thức là các hàm định nghĩa bên trong lớp, tham số đầu tiên thường là self để tham chiếu tới đối tượng."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\ns = Student(\"An\", 20)\nprint(s.name, s.age)",
+        "chosen_code": {
+          "normalized": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\ns = Student(\"An\", 20)\nprint(s.name, s.age)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def introduce(self):\n        print(f\"Toi la {self.name}, {self.age} tuoi.\")\n\ns = Student(\"An\", 20)\ns.introduce()",
+        "chosen_code": {
+          "normalized": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def introduce(self):\n        print(f\"Toi la {self.name}, {self.age} tuoi.\")\n\ns = Student(\"An\", 20)\ns.introduce()"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "class Counter:\n    count = 0\n\n    def __init__(self):\n        Counter.count += 1\n\nc1 = Counter()\nc2 = Counter()\nprint(Counter.count)",
+        "chosen_code": {
+          "normalized": "class Counter:\n    count = 0\n\n    def __init__(self):\n        Counter.count += 1\n\nc1 = Counter()\nc2 = Counter()\nprint(Counter.count)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Đặt tên lớp theo danh từ, dùng PascalCase. Để mỗi lớp biểu diễn một khái niệm rõ ràng. Tránh nhồi quá nhiều trách nhiệm vào một lớp. Phân biệt rõ thuộc tính lớp và thuộc tính đối tượng. Dùng kế thừa khi có quan hệ \"là một\", tránh lạm dụng."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lỗi thường gặp: quên self trong phương thức; nhầm lẫn giữa thuộc tính lớp và thuộc tính đối tượng; ghi đè phương thức nhưng quên gọi super khi cần."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Lớp (class) là bản thiết kế mô tả thuộc tính và hành vi. Đối tượng (object) là thể hiện cụ thể của lớp."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

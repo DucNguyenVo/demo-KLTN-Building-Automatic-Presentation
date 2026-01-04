@@ -1,0 +1,74 @@
+{
+  "topic": "Virtual Environment",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Virtual environment là môi trường Python riêng biệt với bộ thư viện độc lập, giúp tránh xung đột giữa các dự án."
+      },
+      {
+        "summary": "Python tìm thư viện qua PYTHONPATH và site-packages. Nếu cài thư viện toàn hệ thống, các dự án có thể xung đột phiên bản. Virtual environment tạo site-packages riêng cho từng dự án."
+      },
+      {
+        "summary": "Có thể dùng module venv để tạo môi trường ảo."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "import sys\nprint(sys.path)  # danh sach duong dan Python tim module",
+        "chosen_code": {
+          "normalized": "import sys\nprint(sys.path)  # danh sach duong dan Python tim module"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "# .env\nAPI_KEY=\"ABC123\"\n\n# Python\nfrom dotenv import load_dotenv\nimport os\n\nload_dotenv()\nprint(os.getenv(\"API_KEY\"))",
+        "chosen_code": {
+          "normalized": "# .env\nAPI_KEY=\"ABC123\"\n\n# Python\nfrom dotenv import load_dotenv\nimport os\n\nload_dotenv()\nprint(os.getenv(\"API_KEY\"))"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "python -m venv venv\n\n# Windows\nvenv\\Scripts\\activate\n\n# Linux/macOS\nsource venv/bin/activate",
+        "chosen_code": {
+          "normalized": "python -m venv venv\n\n# Windows\nvenv\\Scripts\\activate\n\n# Linux/macOS\nsource venv/bin/activate"
+        },
+        "summary": "Ví dụ minh họa cách sử dụng đoạn mã Python. Đoạn code này cố tình sai cú pháp, phù hợp minh họa lỗi thường gặp.",
+        "pedagogical_tags": [
+          "syntax_error",
+          "error_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Luôn tạo venv cho mỗi dự án. Không commit thư mục venv. Dùng requirements.txt hoặc pyproject.toml để quản lý phụ thuộc. Ghi rõ hướng dẫn kích hoạt venv trong README."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Quên kích hoạt môi trường trước khi cài thư viện; commit thư mục venv lên git; không ghi lại requirements."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Virtual environment là môi trường Python riêng biệt với bộ thư viện độc lập, giúp tránh xung đột giữa các dự án."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

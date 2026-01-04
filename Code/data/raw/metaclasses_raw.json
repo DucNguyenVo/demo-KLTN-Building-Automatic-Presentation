@@ -1,0 +1,95 @@
+{
+  "topic": "Metaclasses",
+  "sections": [
+    {
+      "id": "meta_intro",
+      "title": "Metaclass là gì?",
+      "text": "Metaclass là \"lớp của lớp\". Nó quyết định cách lớp được tạo ra. Ít khi cần dùng nhưng rất mạnh mẽ.",
+      "code_blocks": []
+    },
+    {
+      "id": "meta_basic",
+      "title": "Định nghĩa metaclass đơn giản",
+      "text": "Metaclass có thể kế thừa từ type và ghi đè __new__ hoặc __init__ để can thiệp vào quá trình tạo lớp.",
+      "code_blocks": [
+        "class MyMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        print(\"Tao lop\", name)\n        return super().__new__(mcls, name, bases, namespace)\n\nclass MyClass(metaclass=MyMeta):\n    pass"
+      ]
+    },
+    {
+      "id": "meta_auto_upper",
+      "title": "Metaclass tự động chuyển tên thuộc tính thành in hoa",
+      "text": "Ví dụ metaclass can thiệp vào namespace của lớp để biến đổi tên thuộc tính.",
+      "code_blocks": [
+        "class UpperAttrMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        new_ns = {}\n        for attr, value in namespace.items():\n            if not attr.startswith(\"__\"):\n                new_ns[attr.upper()] = value\n            else:\n                new_ns[attr] = value\n        return super().__new__(mcls, name, bases, new_ns)\n\nclass MyClass(metaclass=UpperAttrMeta):\n    x = 10\n\nprint(hasattr(MyClass, \"x\"))      # False\nprint(hasattr(MyClass, \"X\"))      # True"
+      ]
+    },
+
+    {
+      "id": "meta_type_and_class",
+      "title": "type và mối quan hệ giữa đối tượng, lớp, metaclass",
+      "text": "Trong Python, mọi thứ đều là đối tượng. type chính là metaclass mặc định của các lớp thông thường.",
+      "code_blocks": [
+        "class A:\n    pass\n\nobj = A()\n\nprint(type(obj))   # <class '__main__.A'>\nprint(type(A))     # <class 'type'>  -> lop A duoc tao boi metaclass 'type'"
+      ]
+    },
+    {
+      "id": "meta_dynamic_type",
+      "title": "Tạo lớp động bằng hàm type",
+      "text": "Hàm type có thể được dùng với 3 tham số để tạo lớp mới một cách động. Đây là nền tảng để hiểu metaclass.",
+      "code_blocks": [
+        "MyDynamic = type(\n    \"MyDynamic\",           # ten lop\n    (object,),             # cac lop cha (bases)\n    {\"x\": 10, \"show\": lambda self: print(self.x)}  # namespace\n)\n\nobj = MyDynamic()\nobj.show()"
+      ]
+    },
+    {
+      "id": "meta_validate_attributes",
+      "title": "Metaclass kiểm tra lớp con (validation)",
+      "text": "Metaclass có thể đảm bảo các lớp con tuân thủ một giao diện nhất định (ví dụ: bắt buộc phải định nghĩa một phương thức).",
+      "code_blocks": [
+        "class ViewMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        cls = super().__new__(mcls, name, bases, namespace)\n        if name != \"BaseView\" and \"handle\" not in namespace:\n            raise TypeError(f\"{name} phai dinh nghia phuong thuc handle()\")\n        return cls\n\nclass BaseView(metaclass=ViewMeta):\n    pass\n\nclass UserView(BaseView):\n    def handle(self, request):\n        return \"OK\"\n\nu = UserView()\nprint(u.handle({}))"
+      ]
+    },
+    {
+      "id": "meta_singleton",
+      "title": "Singleton bằng metaclass",
+      "text": "Một ví dụ kinh điển: metaclass đảm bảo mỗi lớp chỉ có duy nhất một instance (mẫu thiết kế Singleton).",
+      "code_blocks": [
+        "class SingletonMeta(type):\n    _instances = {}\n\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instances:\n            cls._instances[cls] = super().__call__(*args, **kwargs)\n        return cls._instances[cls]\n\nclass Config(metaclass=SingletonMeta):\n    def __init__(self):\n        self.value = 42\n\nc1 = Config()\nc2 = Config()\nprint(c1 is c2)  # True"
+      ]
+    },
+    {
+      "id": "meta_registry",
+      "title": "Metaclass tự động đăng ký lớp vào registry",
+      "text": "Metaclass có thể tự động thêm các lớp con vào một registry để tiện tra cứu, thường dùng trong plugin system.",
+      "code_blocks": [
+        "class RegistryMeta(type):\n    registry = {}\n\n    def __new__(mcls, name, bases, namespace):\n        cls = super().__new__(mcls, name, bases, namespace)\n        if name != \"BasePlugin\":\n            mcls.registry[name] = cls\n        return cls\n\nclass BasePlugin(metaclass=RegistryMeta):\n    pass\n\nclass PluginA(BasePlugin):\n    pass\n\nclass PluginB(BasePlugin):\n    pass\n\nprint(RegistryMeta.registry)"
+      ]
+    },
+    {
+      "id": "meta_abcmeta",
+      "title": "ABCMeta và lớp trừu tượng",
+      "text": "ABCMeta là một metaclass có sẵn dùng để tạo abstract base classes (lớp trừu tượng) với @abstractmethod.",
+      "code_blocks": [
+        "from abc import ABCMeta, abstractmethod\n\nclass Shape(metaclass=ABCMeta):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Circle(Shape):\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return 3.14 * self.r * self.r\n\nc = Circle(2)\nprint(c.area())"
+      ]
+    },
+
+    {
+      "id": "meta_common_pitfalls",
+      "title": "Lỗi thường gặp với metaclasses",
+      "text": "Lạm dụng metaclass cho những vấn đề có thể giải quyết bằng decorator hoặc composition; làm code khó hiểu, khó bảo trì.",
+      "code_blocks": []
+    },
+    {
+      "id": "meta_summary",
+      "title": "Tóm tắt Metaclasses",
+      "text": "Metaclasses cho phép tuỳ biến quá trình tạo lớp, nhưng chỉ nên dùng khi thực sự cần những hành vi rất đặc biệt.",
+      "code_blocks": []
+    },
+    {
+      "id": "meta_best_practices",
+      "title": "Best Practices cho Metaclasses",
+      "text": "Cân nhắc kỹ trước khi dùng metaclass. Ưu tiên dùng decorator, mixin hoặc composition. Document rõ mục đích của metaclass. Viết test bao phủ hành vi tự động của lớp.",
+      "code_blocks": []
+    }
+  ]
+}

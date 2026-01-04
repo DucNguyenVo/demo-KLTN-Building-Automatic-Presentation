@@ -1,0 +1,161 @@
+{
+  "topic": "Modules and Packages",
+  "segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "mod_intro",
+      "content": "Module là một file .py chứa code Python. Package là thư mục chứa nhiều module, thường có file __init__.py."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "mod_import",
+      "content": "Dùng import để sử dụng hàm, lớp từ module khác."
+    },
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "mod_import",
+      "content": "import math\n\nprint(math.sqrt(16))"
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "mod_from_import",
+      "content": "Có thể import trực tiếp một hàm/lớp từ module."
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "mod_from_import",
+      "content": "from math import sqrt\n\nprint(sqrt(25))"
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "mod_package_structure",
+      "content": "Package giúp tổ chức nhiều module theo thư mục, hỗ trợ tách logic theo chức năng."
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "mod_package_structure",
+      "content": "# mypackage/__init__.py\n# mypackage/utils.py\n\n# from mypackage import utils"
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "mod_alias_import",
+      "content": "Alias giúp đặt tên ngắn hơn hoặc tránh xung đột tên."
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "mod_alias_import",
+      "content": "import numpy as np\n\narr = np.array([1, 2, 3])\nprint(arr)"
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "mod_relative_import",
+      "content": "Relative import (import theo dấu .) dùng trong package để truy cập module cùng cấp."
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "mod_relative_import",
+      "content": "# mypkg/\n#   __init__.py\n#   utils.py\n#   handlers/\n#       __init__.py\n#       user.py\n\n# Trong user.py\n# from .. import utils\n# from .payments import process_payment"
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "mod_reloading",
+      "content": "Dùng importlib.reload để tải lại module mà không cần restart Python."
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "mod_reloading",
+      "content": "import mymodule\nimport importlib\n\n# sua file mymodule.py -> reload\nimportlib.reload(mymodule)"
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "mod_exec_import_time",
+      "content": "Mọi câu lệnh cấp cao trong module đều được chạy khi import, cần cẩn thận tránh side-effects."
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "mod_exec_import_time",
+      "content": "# mymodule.py\nprint(\"Module dang duoc import...\")\n\ndef foo():\n    return \"ok\"\n\n# main.py\n# import mymodule  # se in ra thong bao ngay lap tuc"
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "mod_all",
+      "content": "__all__ quyết định các tên sẽ được import khi dùng from module import *."
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "mod_all",
+      "content": "# trong mymodule.py\n__all__ = [\"foo\", \"bar\"]\n\ndef foo(): pass\n\ndef bar(): pass\n\ndef secret(): pass\n\n# from mymodule import *  # chi import foo va bar"
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "mod_namespace_package",
+      "content": "Namespace package cho phép chia một package thành nhiều thư mục mà KHÔNG cần __init__.py."
+    },
+    {
+      "id": "seg_19",
+      "type": "code",
+      "source_section": "mod_namespace_package",
+      "content": "# cau truc\n# analytics/\n#   metrics/\n#       stats.py\n# analytics_more/\n#   metrics/\n#       extra.py\n\n# ca hai metrics/ hop lai thanh analytics.metrics"
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "mod_src_layout",
+      "content": "Cách hiện đại: đặt source code vào thư mục src/, giúp tránh import nhầm từ working directory."
+    },
+    {
+      "id": "seg_21",
+      "type": "code",
+      "source_section": "mod_src_layout",
+      "content": "# cau truc\n# project/\n#   src/\n#       mypkg/\n#           __init__.py\n#           core.py\n#   tests/\n\n# import trong code\n# from mypkg import core"
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "mod_pkg_resources",
+      "content": "Dùng importlib.resources để đọc dữ liệu đóng gói trong package."
+    },
+    {
+      "id": "seg_23",
+      "type": "code",
+      "source_section": "mod_pkg_resources",
+      "content": "import importlib.resources as res\n\n# file data.txt nam trong package mypkg\ndata = res.read_text(\"mypkg\", \"data.txt\")\nprint(data)"
+    },
+    {
+      "id": "seg_24",
+      "type": "text",
+      "source_section": "mod_common_pitfalls",
+      "content": "Lỗi import vòng tròn; đặt tên module trùng với thư viện chuẩn; không cấu hình PYTHONPATH đúng."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "mod_summary",
+      "content": "Modules và Packages giúp chia nhỏ dự án, tái sử dụng code và quản lý phụ thuộc dễ dàng hơn."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "mod_best_practices",
+      "content": "Đặt tên module ngắn, chữ thường. Tổ chức package theo chức năng. Tránh import vòng tròn. Tách rõ code thư viện và code ứng dụng."
+    }
+  ]
+}

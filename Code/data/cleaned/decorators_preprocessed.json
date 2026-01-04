@@ -1,0 +1,143 @@
+{
+  "topic": "Decorators",
+  "segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "dec_intro",
+      "content": "Decorator là hàm nhận một hàm khác và trả về hàm mới có thêm chức năng. Thường dùng để thêm logging, kiểm tra quyền, cache,..."
+    },
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "dec_intro",
+      "content": "def simple_decorator(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n        print(\"After\")\n    return wrapper\n\n@simple_decorator\ndef say_hello():\n    print(\"Hello\")\n\nsay_hello()"
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "dec_with_args",
+      "content": "Decorator cũng có thể nhận tham số bằng cách bọc thêm một lớp hàm."
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "dec_with_args",
+      "content": "def repeat(n):\n    def decorator(func):\n        def wrapper(*args, **kwargs):\n            for _ in range(n):\n                func(*args, **kwargs)\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef greet(name):\n    print(\"Xin chao\", name)\n\ngreet(\"An\")"
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "dec_wraps",
+      "content": "functools.wraps giúp giữ tên hàm, docstring và metadata khi tạo decorator, tránh làm mất thông tin của hàm gốc."
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "dec_wraps",
+      "content": "import functools\n\ndef logger(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        print(\"Calling\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n\n@logger\ndef add(a, b):\n    \"\"\"Cong hai so\"\"\"\n    return a + b\n\nprint(add(3, 5))\nprint(add.__name__)\nprint(add.__doc__)"
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "dec_class_based",
+      "content": "Decorator cũng có thể được viết bằng class bằng cách cài đặt __call__. Điều này hữu ích khi cần lưu trạng thái."
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "dec_class_based",
+      "content": "class CountCalls:\n    def __init__(self, func):\n        self.func = func\n        self.count = 0\n\n    def __call__(self, *args, **kwargs):\n        self.count += 1\n        print(f\"Call {self.count} of {self.func.__name__}\")\n        return self.func(*args, **kwargs)\n\n@CountCalls\ndef hello():\n    print(\"Hello!\")\n\nhello()\nhello()"
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "dec_method_decorator",
+      "content": "Decorator có thể áp dụng cho phương thức của lớp, nhưng cần lưu ý self được truyền tự động."
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "dec_method_decorator",
+      "content": "def debug(func):\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n\nclass Student:\n    def __init__(self, name):\n        self.name = name\n\n    @debug\n    def say_hi(self):\n        print(f\"Hi, I am {self.name}\")\n\ns = Student(\"An\")\ns.say_hi()"
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "dec_stacking",
+      "content": "Một hàm có thể có nhiều decorator, và thứ tự áp dụng từ dưới lên trên."
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "dec_stacking",
+      "content": "def dec1(func):\n    def wrapper(*args, **kwargs):\n        print(\"dec1\")\n        return func(*args, **kwargs)\n    return wrapper\n\ndef dec2(func):\n    def wrapper(*args, **kwargs):\n        print(\"dec2\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@dec1\n@dec2\ndef run():\n    print(\"running...\")\n\nrun()"
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "dec_time_measure",
+      "content": "Decorator có thể được dùng để đo thời gian chạy của hàm, hữu ích cho việc benchmark."
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "dec_time_measure",
+      "content": "import time\n\ndef timer(func):\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        end = time.time()\n        print(f\"{func.__name__} took {end - start:.4f}s\")\n        return result\n    return wrapper\n\n@timer\ndef compute():\n    total = sum(range(1_000_000))\n    return total\n\ncompute()"
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "dec_type_check",
+      "content": "Decorator có thể đảm bảo tham số đúng kiểu, giúp code an toàn hơn."
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "dec_type_check",
+      "content": "def type_check(expected_type):\n    def decorator(func):\n        def wrapper(value):\n            if not isinstance(value, expected_type):\n                raise TypeError(f\"Expected {expected_type.__name__}\")\n            return func(value)\n        return wrapper\n    return decorator\n\n@type_check(int)\ndef square(n):\n    return n * n\n\nprint(square(5))"
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "dec_async",
+      "content": "Decorator cũng có thể dùng cho hàm async, cần dùng await trong wrapper."
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "dec_async",
+      "content": "import asyncio\n\ndef async_logger(func):\n    async def wrapper(*args, **kwargs):\n        print(\"Calling async func:\", func.__name__)\n        return await func(*args, **kwargs)\n    return wrapper\n\n@async_logger\nasync def async_task():\n    await asyncio.sleep(1)\n    return \"Done\"\n\nprint(asyncio.run(async_task()))"
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "dec_cache",
+      "content": "Một decorator có thể lưu cache kết quả để tăng tốc những hàm thuần (pure functions)."
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "dec_cache",
+      "content": "def memoize(func):\n    cache = {}\n    def wrapper(*args):\n        if args in cache:\n            return cache[args]\n        result = func(*args)\n        cache[args] = result\n        return result\n    return wrapper\n\n@memoize\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n-1) + fib(n-2)\n\nprint(fib(10))"
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "dec_common_pitfalls",
+      "content": "Quên dùng functools.wraps khiến mất metadata hàm gốc; logic decorator quá phức tạp; không xử lý *args, **kwargs đúng cách."
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "dec_summary",
+      "content": "Decorators cho phép tách riêng phần logic phụ như logging, kiểm tra quyền ra khỏi hàm chính, giúp code sạch và dễ tái sử dụng."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "dec_best_practices",
+      "content": "Dùng functools.wraps để giữ tên và docstring hàm. Giữ decorator đơn giản, dễ hiểu. Tái sử dụng decorator cho nhiều hàm có nhu cầu giống nhau. Viết test cho decorator vì nó bao bọc nhiều hàm."
+    }
+  ]
+}

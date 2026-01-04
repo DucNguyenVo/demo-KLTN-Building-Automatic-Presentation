@@ -1,0 +1,313 @@
+{
+  "topic": "Metaclasses",
+  "segments": [
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "meta_basic",
+      "content": "class MyMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        print(\"Tao lop\", name)\n        return super().__new__(mcls, name, bases, namespace)\n\nclass MyClass(metaclass=MyMeta):\n    pass",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 9,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "meta_auto_upper",
+      "content": "class UpperAttrMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        new_ns = {}\n        for attr, value in namespace.items():\n            if not attr.startswith(\"__\"):\n                new_ns[attr.upper()] = value\n            else:\n                new_ns[attr] = value\n        return super().__new__(mcls, name, bases, new_ns)\n\nclass MyClass(metaclass=UpperAttrMeta):\n    x = 10\n\nprint(hasattr(MyClass, \"x\"))      # False\nprint(hasattr(MyClass, \"X\"))      # True",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 2,
+        "num_loops": 1,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 11,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "loop",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "meta_type_and_class",
+      "content": "class A:\n    pass\n\nobj = A()\n\nprint(type(obj))   # <class '__main__.A'>\nprint(type(A))     # <class 'type'>  -> lop A duoc tao boi metaclass 'type'",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "meta_dynamic_type",
+      "content": "MyDynamic = type(\n    \"MyDynamic\",           # ten lop\n    (object,),             # cac lop cha (bases)\n    {\"x\": 10, \"show\": lambda self: print(self.x)}  # namespace\n)\n\nobj = MyDynamic()\nobj.show()",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "functional_style_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "meta_validate_attributes",
+      "content": "class ViewMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        cls = super().__new__(mcls, name, bases, namespace)\n        if name != \"BaseView\" and \"handle\" not in namespace:\n            raise TypeError(f\"{name} phai dinh nghia phuong thuc handle()\")\n        return cls\n\nclass BaseView(metaclass=ViewMeta):\n    pass\n\nclass UserView(BaseView):\n    def handle(self, request):\n        return \"OK\"\n\nu = UserView()\nprint(u.handle({}))",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 3,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 1,
+        "num_returns": 2,
+        "max_depth": 10,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "meta_singleton",
+      "content": "class SingletonMeta(type):\n    _instances = {}\n\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instances:\n            cls._instances[cls] = super().__call__(*args, **kwargs)\n        return cls._instances[cls]\n\nclass Config(metaclass=SingletonMeta):\n    def __init__(self):\n        self.value = 42\n\nc1 = Config()\nc2 = Config()\nprint(c1 is c2)  # True",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 10,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 12
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "meta_registry",
+      "content": "class RegistryMeta(type):\n    registry = {}\n\n    def __new__(mcls, name, bases, namespace):\n        cls = super().__new__(mcls, name, bases, namespace)\n        if name != \"BasePlugin\":\n            mcls.registry[name] = cls\n        return cls\n\nclass BasePlugin(metaclass=RegistryMeta):\n    pass\n\nclass PluginA(BasePlugin):\n    pass\n\nclass PluginB(BasePlugin):\n    pass\n\nprint(RegistryMeta.registry)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 4,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 9,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 14
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "meta_abcmeta",
+      "content": "from abc import ABCMeta, abstractmethod\n\nclass Shape(metaclass=ABCMeta):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Circle(Shape):\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return 3.14 * self.r * self.r\n\nc = Circle(2)\nprint(c.area())",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 9,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 12
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "meta_intro",
+      "content": "Metaclass là \"lớp của lớp\". Nó quyết định cách lớp được tạo ra. Ít khi cần dùng nhưng rất mạnh mẽ."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "meta_basic",
+      "content": "Metaclass có thể kế thừa từ type và ghi đè __new__ hoặc __init__ để can thiệp vào quá trình tạo lớp."
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "meta_auto_upper",
+      "content": "Ví dụ metaclass can thiệp vào namespace của lớp để biến đổi tên thuộc tính."
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "meta_type_and_class",
+      "content": "Trong Python, mọi thứ đều là đối tượng. type chính là metaclass mặc định của các lớp thông thường."
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "meta_dynamic_type",
+      "content": "Hàm type có thể được dùng với 3 tham số để tạo lớp mới một cách động. Đây là nền tảng để hiểu metaclass."
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "meta_validate_attributes",
+      "content": "Metaclass có thể đảm bảo các lớp con tuân thủ một giao diện nhất định (ví dụ: bắt buộc phải định nghĩa một phương thức)."
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "meta_singleton",
+      "content": "Một ví dụ kinh điển: metaclass đảm bảo mỗi lớp chỉ có duy nhất một instance (mẫu thiết kế Singleton)."
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "meta_registry",
+      "content": "Metaclass có thể tự động thêm các lớp con vào một registry để tiện tra cứu, thường dùng trong plugin system."
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "meta_abcmeta",
+      "content": "ABCMeta là một metaclass có sẵn dùng để tạo abstract base classes (lớp trừu tượng) với @abstractmethod."
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "meta_common_pitfalls",
+      "content": "Lạm dụng metaclass cho những vấn đề có thể giải quyết bằng decorator hoặc composition; làm code khó hiểu, khó bảo trì."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "meta_summary",
+      "content": "Metaclasses cho phép tuỳ biến quá trình tạo lớp, nhưng chỉ nên dùng khi thực sự cần những hành vi rất đặc biệt."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "meta_best_practices",
+      "content": "Cân nhắc kỹ trước khi dùng metaclass. Ưu tiên dùng decorator, mixin hoặc composition. Document rõ mục đích của metaclass. Viết test bao phủ hành vi tự động của lớp."
+    }
+  ]
+}

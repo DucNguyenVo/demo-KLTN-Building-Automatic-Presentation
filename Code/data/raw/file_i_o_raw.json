@@ -1,0 +1,136 @@
+{
+  "topic": "File I/O",
+  "sections": [
+    {
+      "id": "fio_intro",
+      "title": "Đọc ghi file trong Python",
+      "text": "File I/O (Input/Output) cho phép chương trình lưu và tải dữ liệu từ ổ đĩa. Thường dùng với file log, cấu hình, dữ liệu văn bản,...",
+      "code_blocks": []
+    },
+    {
+      "id": "fio_open_modes",
+      "title": "Mở file với các chế độ khác nhau",
+      "text": "Hàm open dùng để mở file. Một số mode phổ biến: 'r' đọc, 'w' ghi đè, 'a' ghi nối thêm, 'b' cho nhị phân, '+' cho phép đọc/ghi.",
+      "code_blocks": [
+        "f = open(\"example.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"Xin chao file!\\n\")\nf.close()"
+      ]
+    },
+    {
+      "id": "fio_with_statement",
+      "title": "Sử dụng with để quản lý file",
+      "text": "with đảm bảo file được đóng tự động sau khi khối lệnh kết thúc, kể cả khi có lỗi xảy ra.",
+      "code_blocks": [
+        "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\n\nprint(content)"
+      ]
+    },
+    {
+      "id": "fio_read_methods",
+      "title": "Các cách đọc file",
+      "text": "Có thể dùng read, readline, readlines hoặc duyệt trực tiếp trên đối tượng file.",
+      "code_blocks": [
+        "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(\"Dong:\", line.strip())"
+      ]
+    },
+    {
+      "id": "fio_write_append",
+      "title": "Ghi và nối thêm vào file",
+      "text": "Chế độ 'w' ghi đè nội dung cũ, 'a' nối thêm ở cuối file.",
+      "code_blocks": [
+        "with open(\"log.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"Them mot dong log\\n\")"
+      ]
+    },
+    {
+      "id": "fio_common_pitfalls",
+      "title": "Lỗi thường gặp với File I/O",
+      "text": "Lỗi thường gặp: quên đóng file; dùng sai encoding với tiếng Việt; giả định file luôn tồn tại dẫn đến FileNotFoundError.",
+      "code_blocks": []
+    },
+    {
+      "id": "fio_summary",
+      "title": "Tóm tắt File I/O",
+      "text": "File I/O giúp chương trình tương tác với hệ thống file. Hiểu đúng cách mở, đọc, ghi và đóng file giúp tránh lỗi và mất dữ liệu.",
+      "code_blocks": []
+    },
+    {
+      "id": "fio_best_practices",
+      "title": "Best Practices cho File I/O",
+      "text": "Luôn dùng with khi làm việc với file. Chọn encoding rõ ràng (vd: utf-8). Kiểm tra sự tồn tại của file khi cần. Tránh đọc toàn bộ file lớn vào bộ nhớ nếu không cần thiết. Ghi log cẩn thận để debug dễ dàng.",
+      "code_blocks": []
+    },
+
+    {
+      "id": "fio_check_exists",
+      "title": "Kiểm tra file tồn tại và xử lý lỗi",
+      "text": "Có thể dùng try-except để bắt FileNotFoundError hoặc dùng os.path/pathlib để kiểm tra trước khi mở file.",
+      "code_blocks": [
+        "import os\n\nfilename = \"config.txt\"\n\nif os.path.exists(filename):\n    with open(filename, \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nelse:\n    print(\"Khong tim thay config.txt\")\n\n# Cach khac: dung try-except\ntry:\n    with open(\"missing.txt\", \"r\", encoding=\"utf-8\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"File missing.txt khong ton tai\")"
+      ]
+    },
+    {
+      "id": "fio_binary_mode",
+      "title": "Đọc/ghi file nhị phân",
+      "text": "Chế độ 'rb' và 'wb' dùng cho file nhị phân như ảnh, file nhạc,... Khi đó đọc/ghi sẽ làm việc với bytes thay vì chuỗi.",
+      "code_blocks": [
+        "# Ghi file nhi phan\nwith open(\"data.bin\", \"wb\") as f:\n    f.write(b\"Hello\\x00World\")\n\n# Doc file nhi phan\nwith open(\"data.bin\", \"rb\") as f:\n    content = f.read()\n\nprint(content)"
+      ]
+    },
+    {
+      "id": "fio_json",
+      "title": "Lưu và đọc dữ liệu JSON từ file",
+      "text": "json.dump và json.load giúp lưu cấu trúc dữ liệu Python (dict, list,...) vào file và đọc lại dễ dàng.",
+      "code_blocks": [
+        "import json\n\ndata = {\n    \"name\": \"An\",\n    \"age\": 20,\n    \"skills\": [\"Python\", \"ML\"]\n}\n\n# Ghi JSON\nwith open(\"data.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False, indent=2)\n\n# Doc JSON\nwith open(\"data.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\n\nprint(loaded)"
+      ]
+    },
+    {
+      "id": "fio_csv",
+      "title": "Làm việc với file CSV",
+      "text": "Module csv hỗ trợ đọc/ghi file CSV, thường dùng cho dữ liệu dạng bảng.",
+      "code_blocks": [
+        "import csv\n\nrows = [\n    [\"name\", \"age\"],\n    [\"An\", 20],\n    [\"Binh\", 21]\n]\n\n# Ghi CSV\nwith open(\"students.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    writer = csv.writer(f)\n    writer.writerows(rows)\n\n# Doc CSV\nwith open(\"students.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)"
+      ]
+    },
+    {
+      "id": "fio_seek_tell",
+      "title": "Di chuyển con trỏ file với seek và tell",
+      "text": "seek di chuyển vị trí con trỏ file, tell trả về vị trí hiện tại. Hữu ích khi cần đọc lại một phần file.",
+      "code_blocks": [
+        "with open(\"example.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(\"Vi tri ban dau:\", f.tell())\n    first = f.read(5)\n    print(\"Doc 5 ky tu dau:\", first)\n    print(\"Vi tri sau khi doc:\", f.tell())\n\n    f.seek(0)\n    print(\"Ve lai dau file:\", f.tell())\n    print(\"Doc lai ca file:\")\n    print(f.read())"
+      ]
+    },
+    {
+      "id": "fio_pathlib",
+      "title": "Sử dụng pathlib để làm việc với đường dẫn",
+      "text": "pathlib cung cấp lớp Path giúp thao tác đường dẫn, kiểm tra, tạo thư mục, đọc/ghi file một cách hướng đối tượng.",
+      "code_blocks": [
+        "from pathlib import Path\n\np = Path(\"example.txt\")\n\nif p.exists():\n    content = p.read_text(encoding=\"utf-8\")\n    print(content)\nelse:\n    p.write_text(\"Noi dung moi\", encoding=\"utf-8\")\n    print(\"Da tao file example.txt\")"
+      ]
+    },
+    {
+      "id": "fio_tempfile",
+      "title": "Làm việc với file tạm bằng tempfile",
+      "text": "tempfile cho phép tạo file tạm thời, hữu ích khi cần lưu dữ liệu tạm trong quá trình xử lý.",
+      "code_blocks": [
+        "import tempfile\n\nwith tempfile.NamedTemporaryFile(\"w+\", encoding=\"utf-8\", delete=True) as tmp:\n    print(\"File tam:\", tmp.name)\n    tmp.write(\"Du lieu tam\\n\")\n    tmp.seek(0)\n    print(tmp.read())\n\n# Sau khi ra khoi with, file tam co the bi xoa tuy tham so delete"
+      ]
+    },
+    {
+      "id": "fio_common_pitfalls",
+      "title": "Lỗi thường gặp với File I/O",
+      "text": "Lỗi thường gặp: quên đóng file; dùng sai encoding với tiếng Việt; giả định file luôn tồn tại dẫn đến FileNotFoundError.",
+      "code_blocks": []
+    },
+    {
+      "id": "fio_summary",
+      "title": "Tóm tắt File I/O",
+      "text": "File I/O giúp chương trình tương tác với hệ thống file. Hiểu đúng cách mở, đọc, ghi và đóng file giúp tránh lỗi và mất dữ liệu.",
+      "code_blocks": []
+    },
+    {
+      "id": "fio_best_practices",
+      "title": "Best Practices cho File I/O",
+      "text": "Luôn dùng with khi làm việc với file. Chọn encoding rõ ràng (vd: utf-8). Kiểm tra sự tồn tại của file khi cần. Tránh đọc toàn bộ file lớn vào bộ nhớ nếu không cần thiết. Ghi log cẩn thận để debug dễ dàng.",
+      "code_blocks": []
+    }
+  ]
+}

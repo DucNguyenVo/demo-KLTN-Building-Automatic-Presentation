@@ -1,0 +1,80 @@
+{
+  "topic": "Functions",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Hàm (function) là một khối mã có tên dùng để thực hiện một nhiệm vụ cụ thể. Hàm giúp tái sử dụng code, giảm trùng lặp và tổ chức chương trình tốt hơn."
+      },
+      {
+        "summary": "Dùng từ khóa def để định nghĩa hàm. Hàm được gọi bằng cách ghi tên hàm kèm theo dấu ngoặc và đối số nếu có."
+      },
+      {
+        "summary": "Tham số là biến trong khai báo hàm. Đối số là giá trị truyền vào khi gọi hàm."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "def greet():\n    print(\"Xin chao!\")\n\ngreet()",
+        "chosen_code": {
+          "normalized": "def greet():\n    print(\"Xin chao!\")\n\ngreet()"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "basic_example",
+          "function_definition",
+          "io_example"
+        ]
+      },
+      {
+        "code": "x = 10\n\ndef demo():\n    y = 5\n    print(\"Ben trong ham, x =\", x)\n    print(\"Ben trong ham, y =\", y)\n\ndemo()\nprint(\"Ben ngoai ham, x =\", x)\n# print(\"Ben ngoai ham, y =\", y)  # Se loi NameError",
+        "chosen_code": {
+          "normalized": "x = 10\n\ndef demo():\n    y = 5\n    print(\"Ben trong ham, x =\", x)\n    print(\"Ben trong ham, y =\", y)\n\ndemo()\nprint(\"Ben ngoai ham, x =\", x)\n# print(\"Ben ngoai ham, y =\", y)  # Se loi NameError"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n: int) -> int:\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfor i in range(10):\n    print(f\"fib({i}) = {fib(i)}\")",
+        "chosen_code": {
+          "normalized": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n: int) -> int:\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfor i in range(10):\n    print(f\"fib({i}) = {fib(i)}\")"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học đã có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Trong ví dụ có sử dụng vòng lặp để lặp lại thao tác.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "function_definition",
+          "if_statement",
+          "io_example",
+          "loop",
+          "recursion_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Đặt tên hàm rõ nghĩa. Mỗi hàm chỉ thực hiện một nhiệm vụ. Dùng return thay vì print nếu muốn tái sử dụng kết quả. Tránh lạm dụng biến global. Viết docstring để mô tả hàm. Dùng tham số mặc định hợp lý. Giữ hàm ngắn gọn và dễ đọc."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Các lỗi thường gặp: quên return, truyền sai số lượng đối số, lạm dụng biến global, viết hàm quá dài, đặt tên hàm mơ hồ."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Hàm (function) là một khối mã có tên dùng để thực hiện một nhiệm vụ cụ thể. Hàm giúp tái sử dụng code, giảm trùng lặp và tổ chức chương trình tốt hơn."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

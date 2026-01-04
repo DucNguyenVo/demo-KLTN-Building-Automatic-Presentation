@@ -1,0 +1,96 @@
+{
+  "topic": "Context Managers",
+  "sections": [
+    {
+      "id": "cm_intro",
+      "title": "Context manager là gì?",
+      "text": "Context manager cho phép quản lý tài nguyên (file, kết nối, lock) với cú pháp with, đảm bảo tài nguyên được giải phóng đúng cách.",
+      "code_blocks": [
+        "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\nprint(content)"
+      ]
+    },
+    {
+      "id": "cm_custom",
+      "title": "Tự định nghĩa context manager bằng class",
+      "text": "Có thể tự định nghĩa context manager bằng cách cài đặt __enter__ và __exit__.",
+      "code_blocks": [
+        "class MyContext:\n    def __enter__(self):\n        print(\"Enter\")\n        return \"data\"\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"Exit\")\n\nwith MyContext() as value:\n    print(\"Value:\", value)"
+      ]
+    },
+    {
+      "id": "cm_contextlib",
+      "title": "Dùng contextlib.contextmanager",
+      "text": "Thư viện contextlib cho phép viết context manager bằng decorator contextmanager trên generator.",
+      "code_blocks": [
+        "from contextlib import contextmanager\n\n@contextmanager\ndef my_context():\n    print(\"Enter\")\n    try:\n        yield \"data\"\n    finally:\n        print(\"Exit\")\n\nwith my_context() as value:\n    print(\"Value:\", value)"
+      ]
+    },
+
+    {
+      "id": "cm_multiple_with",
+      "title": "Quản lý nhiều tài nguyên trong một with",
+      "text": "Có thể mở nhiều tài nguyên trong cùng một câu lệnh with, giúp code ngắn gọn và đảm bảo tất cả đều được giải phóng.",
+      "code_blocks": [
+        "with open(\"input.txt\", \"r\", encoding=\"utf-8\") as fin, \\\n     open(\"output.txt\", \"w\", encoding=\"utf-8\") as fout:\n    for line in fin:\n        fout.write(line.upper())"
+      ]
+    },
+    {
+      "id": "cm_exception_handling",
+      "title": "Xử lý ngoại lệ trong __exit__",
+      "text": "Phương thức __exit__ nhận thông tin ngoại lệ (exc_type, exc, tb). Có thể log lỗi, dọn dẹp tài nguyên và quyết định có nuốt ngoại lệ hay không.",
+      "code_blocks": [
+        "class SafeFile:\n    def __init__(self, filename):\n        self.filename = filename\n        self.f = None\n\n    def __enter__(self):\n        self.f = open(self.filename, \"r\", encoding=\"utf-8\")\n        return self.f\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"Dong file\")\n        if self.f:\n            self.f.close()\n        if exc_type is not None:\n            print(\"Da xay ra loi:\", exc)\n            # Tra ve False de ngoai le duoc day ra ngoai\n            return False\n\nwith SafeFile(\"data.txt\") as f:\n    for line in f:\n        print(line.strip())"
+      ]
+    },
+    {
+      "id": "cm_suppress",
+      "title": "contextlib.suppress để bỏ qua ngoại lệ",
+      "text": "contextlib.suppress cho phép bỏ qua một số loại ngoại lệ cụ thể trong khối with, giúp code gọn hơn so với try/except thủ công.",
+      "code_blocks": [
+        "from contextlib import suppress\n\nnums = [1, 2, 0, 3]\n\nfor n in nums:\n    with suppress(ZeroDivisionError):\n        print(10 / n)"
+      ]
+    },
+    {
+      "id": "cm_exitstack",
+      "title": "Quản lý nhiều context động với ExitStack",
+      "text": "contextlib.ExitStack cho phép đăng ký nhiều context manager động (số lượng không cố định) và đảm bảo chúng được giải phóng đúng thứ tự.",
+      "code_blocks": [
+        "from contextlib import ExitStack\n\nfilenames = [\"a.txt\", \"b.txt\", \"c.txt\"]\n\nwith ExitStack() as stack:\n    files = [stack.enter_context(open(name, \"r\", encoding=\"utf-8\"))\n             for name in filenames]\n    for f in files:\n        print(f\"Noi dung {f.name}:\")\n        print(f.read())"
+      ]
+    },
+    {
+      "id": "cm_timing",
+      "title": "Context manager đo thời gian thực thi",
+      "text": "Ta có thể viết context manager để đo thời gian chạy của một khối code, hữu ích cho việc benchmark hoặc tối ưu hiệu năng.",
+      "code_blocks": [
+        "import time\nfrom contextlib import contextmanager\n\n@contextmanager\ndef timer(label):\n    start = time.time()\n    try:\n        yield\n    finally:\n        end = time.time()\n        print(f\"{label}: {end - start:.4f} giay\")\n\nwith timer(\"Xu ly\" ):\n    total = 0\n    for i in range(10_000_000):\n        total += i\n\nprint(\"Total:\", total)"
+      ]
+    },
+    {
+      "id": "cm_temp_change_dir",
+      "title": "Context manager đổi thư mục tạm thời",
+      "text": "Context manager có thể được dùng để tạm thời thay đổi working directory, sau đó tự động quay về thư mục cũ khi ra khỏi khối with.",
+      "code_blocks": [
+        "import os\nfrom contextlib import contextmanager\n\n@contextmanager\ndef change_dir(path):\n    old = os.getcwd()\n    try:\n        os.chdir(path)\n        yield\n    finally:\n        os.chdir(old)\n\nprint(\"Truoc:\", os.getcwd())\nwith change_dir(\"/tmp\"):\n    print(\"Trong with:\", os.getcwd())\nprint(\"Sau:\", os.getcwd())"
+      ]
+    },
+    {
+      "id": "cm_common_pitfalls",
+      "title": "Lỗi thường gặp với context manager",
+      "text": "Không xử lý ngoại lệ trong __exit__ hoặc khối with; quên giải phóng tài nguyên khi không dùng with.",
+      "code_blocks": []
+    },
+    {
+      "id": "cm_summary",
+      "title": "Tóm tắt Context Managers",
+      "text": "Context managers giúp quản lý tài nguyên an toàn, giảm rò rỉ tài nguyên và làm code rõ ràng hơn.",
+      "code_blocks": []
+    },
+    {
+      "id": "cm_best_practices",
+      "title": "Best Practices cho Context Managers",
+      "text": "Luôn dùng with với tài nguyên cần đóng/giải phóng. Tách logic khởi tạo và giải phóng vào __enter__/__exit__. Dùng contextlib khi phù hợp để code ngắn gọn. Ghi rõ hành vi khi xảy ra ngoại lệ trong __exit__.",
+      "code_blocks": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "topic": "Lambda Functions",
+  "sections": [
+    {
+      "id": "lam_intro",
+      "title": "Hàm lambda là gì?",
+      "text": "Hàm lambda là hàm ẩn danh, thường dùng cho các hàm ngắn, truyền vào hàm khác như map, filter, sort.",
+      "code_blocks": [
+        "square = lambda x: x * x\nprint(square(5))"
+      ]
+    },
+    {
+      "id": "lam_syntax",
+      "title": "Cú pháp hàm lambda",
+      "text": "Cú pháp: lambda tham_so: biểu_thức. Biểu thức chỉ được là một dòng duy nhất và trả về giá trị.",
+      "code_blocks": [
+        "add = lambda a, b: a + b\nprint(add(2, 3))"
+      ]
+    },
+    {
+      "id": "lam_with_builtin",
+      "title": "Lambda với sorted, map, filter",
+      "text": "Lambda thường dùng với các hàm bậc cao để viết gọn.",
+      "code_blocks": [
+        "numbers = [3, 1, 4]\nprint(sorted(numbers, key=lambda x: -x))"
+      ]
+    },
+
+    {
+      "id": "lam_as_key",
+      "title": "Dùng lambda làm key cho sort",
+      "text": "Khi sort danh sách tuple hoặc dict, lambda thường được dùng làm key để chọn tiêu chí sắp xếp.",
+      "code_blocks": [
+        "students = [\n    (\"An\", 20, 3.2),\n    (\"Binh\", 21, 3.8),\n    (\"Chi\", 19, 3.5)\n]\n\n# sort theo GPA giam dan\nby_gpa = sorted(students, key=lambda s: -s[2])\nprint(by_gpa)\n\n# sort theo ten tang dan\nby_name = sorted(students, key=lambda s: s[0])\nprint(by_name)"
+      ]
+    },
+    {
+      "id": "lam_map_filter",
+      "title": "Lambda với map và filter",
+      "text": "Lambda kết hợp với map và filter giúp xử lý danh sách gọn hơn, dù trong nhiều trường hợp list comprehension dễ đọc hơn.",
+      "code_blocks": [
+        "numbers = [1, 2, 3, 4, 5]\n\nsquared = list(map(lambda x: x * x, numbers))\nprint(squared)\n\nevens = list(filter(lambda x: x % 2 == 0, numbers))\nprint(evens)"
+      ]
+    },
+    {
+      "id": "lam_inline_condition",
+      "title": "Lambda với biểu thức điều kiện (if-else)",
+      "text": "Biểu thức điều kiện (toán tử 3 ngôi) có thể dùng trong lambda để chọn giá trị trả về khác nhau.",
+      "code_blocks": [
+        "sign = lambda x: \"duong\" if x > 0 else (\"am\" if x < 0 else \"0\")\n\nprint(sign(10))\nprint(sign(-5))\nprint(sign(0))"
+      ]
+    },
+    {
+      "id": "lam_in_dict_dispatch",
+      "title": "Lambda trong bảng dispatch (chọn hành động)",
+      "text": "Có thể dùng dict chứa lambda để thay cho nhiều if-elif, giúp code gọn hơn khi chọn hành động theo key.",
+      "code_blocks": [
+        "actions = {\n    \"add\": lambda a, b: a + b,\n    \"sub\": lambda a, b: a - b,\n    \"mul\": lambda a, b: a * b\n}\n\nop = \"mul\"\nresult = actions[op](3, 4)\nprint(result)"
+      ]
+    },
+    {
+      "id": "lam_closure",
+      "title": "Lambda và closure",
+      "text": "Lambda có thể bắt biến bên ngoài và tạo closure giống như hàm định nghĩa bằng def.",
+      "code_blocks": [
+        "def make_power(n):\n    return lambda x: x ** n\n\nsquare = make_power(2)\ncube = make_power(3)\n\nprint(square(4))\nprint(cube(2))"
+      ]
+    },
+    {
+      "id": "lam_late_binding_bug",
+      "title": "Lỗi late binding với lambda trong vòng lặp",
+      "text": "Lambda trong vòng lặp bắt biến theo tham chiếu. Nếu không cẩn thận, tất cả lambda sẽ dùng giá trị cuối cùng của biến vòng lặp.",
+      "code_blocks": [
+        "funcs = []\nfor i in range(3):\n    funcs.append(lambda: i)\n\n# Tat ca deu in ra 2 vi i = 2 sau khi vong lap ket thuc\nprint(funcs[0](), funcs[1](), funcs[2]())\n\n# Cach khac phuc: truyen i vao lambda qua tham so mac dinh\nfuncs = []\nfor i in range(3):\n    funcs.append(lambda i=i: i)\n\nprint(funcs[0](), funcs[1](), funcs[2]())"
+      ]
+    },
+    {
+      "id": "lam_vs_def",
+      "title": "So sánh lambda và hàm định nghĩa bằng def",
+      "text": "Lambda chỉ là cú pháp rút gọn cho hàm một biểu thức. Về bản chất, lambda và def đều tạo ra object hàm.",
+      "code_blocks": [
+        "def add_def(a, b):\n    return a + b\n\nadd_lambda = lambda a, b: a + b\n\nprint(add_def(2, 3))\nprint(add_lambda(2, 3))\n\nprint(type(add_def))\nprint(type(add_lambda))"
+      ]
+    },
+    {
+      "id": "lam_advanced_pipeline",
+      "title": "Pipeline hàm nâng cao với lambda",
+      "text": "Có thể kết hợp nhiều lambda thành một pipeline xử lý dữ liệu dạng functional, phù hợp cho các tác vụ phức tạp.",
+      "code_blocks": [
+        "data = [1, 2, 3, 4, 5]\n\n# pipeline: lọc số chẵn → bình phương → chuyển sang chuỗi → thêm prefix\npipeline = (\n    lambda xs: filter(lambda x: x % 2 == 0, xs),\n    lambda xs: map(lambda x: x * x, xs),\n    lambda xs: map(lambda x: f\"val={x}\", xs)\n)\n\nresult = data\nfor step in pipeline:\n    result = step(result)\n\nprint(list(result))"
+      ]
+    },
+    {
+      "id": "lam_common_pitfalls",
+      "title": "Lỗi thường gặp với lambda",
+      "text": "Lạm dụng lambda cho logic phức tạp; dùng lambda thay vì định nghĩa hàm đặt tên rõ ràng.",
+      "code_blocks": []
+    },
+    {
+      "id": "lam_summary",
+      "title": "Tóm tắt Lambda Functions",
+      "text": "Lambda giúp viết nhanh các hàm đơn giản, đặc biệt khi truyền hàm làm đối số. Tuy nhiên không thay thế được hàm bình thường trong mọi trường hợp.",
+      "code_blocks": []
+    },
+    {
+      "id": "lam_best_practices",
+      "title": "Best Practices cho Lambda Functions",
+      "text": "Dùng lambda cho các hàm một dòng đơn giản. Nếu logic dài, hãy dùng def và đặt tên hàm. Không lạm dụng lambda khiến code khó đọc.",
+      "code_blocks": []
+    }
+  ]
+}

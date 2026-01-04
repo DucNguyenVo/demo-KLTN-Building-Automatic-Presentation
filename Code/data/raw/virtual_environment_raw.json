@@ -1,0 +1,129 @@
+{
+  "topic": "Virtual Environment",
+  "sections": [
+    {
+      "id": "venv_intro",
+      "title": "Virtual environment là gì?",
+      "text": "Virtual environment là môi trường Python riêng biệt với bộ thư viện độc lập, giúp tránh xung đột giữa các dự án.",
+      "code_blocks": []
+    },
+
+    {
+      "id": "venv_intro_python_path",
+      "title": "Python tìm thư viện như thế nào? Vì sao cần virtual environment?",
+      "text": "Python tìm thư viện qua PYTHONPATH và site-packages. Nếu cài thư viện toàn hệ thống, các dự án có thể xung đột phiên bản. Virtual environment tạo site-packages riêng cho từng dự án.",
+      "code_blocks": [
+        "import sys\nprint(sys.path)  # danh sach duong dan Python tim module"
+      ]
+    },
+
+    {
+      "id": "venv_create",
+      "title": "Tạo virtual environment",
+      "text": "Có thể dùng module venv để tạo môi trường ảo.",
+      "code_blocks": [
+        "python -m venv venv\n\n# Windows\nvenv\\Scripts\\activate\n\n# Linux/macOS\nsource venv/bin/activate"
+      ]
+    },
+
+    {
+      "id": "venv_structure",
+      "title": "Cấu trúc thư mục virtual environment",
+      "text": "Một venv có các thư mục riêng cho Python binary, pip và site-packages.",
+      "code_blocks": [
+        "# Cau truc thu muc (Linux/macOS)\nvenv/\n├── bin/\n│   ├── python\n│   ├── pip\n├── lib/\n│   └── python3.x/\n│       └── site-packages/\n└── pyvenv.cfg"
+      ]
+    },
+
+    {
+      "id": "venv_deactivate",
+      "title": "Thoát khỏi virtual environment",
+      "text": "Dùng lệnh deactivate để thoát khỏi môi trường ảo.",
+      "code_blocks": [
+        "deactivate"
+      ]
+    },
+
+    {
+      "id": "venv_multiple_python_versions",
+      "title": "Tạo venv với phiên bản Python cụ thể",
+      "text": "Có thể chỉ định phiên bản Python khi tạo môi trường, hữu ích khi bạn có nhiều phiên bản Python trong máy.",
+      "code_blocks": [
+        "python3.11 -m venv venv311\nsource venv311/bin/activate"
+      ]
+    },
+
+    {
+      "id": "venv_requirements",
+      "title": "Quản lý dependencies với requirements.txt",
+      "text": "Dùng pip freeze để ghi lại danh sách thư viện và phiên bản để tái tạo môi trường.",
+      "code_blocks": [
+        "pip install requests\npip freeze > requirements.txt"
+      ]
+    },
+
+    {
+      "id": "venv_pip_tools",
+      "title": "Quản lý dependency nâng cao với pip-tools",
+      "text": "pip-tools giúp tạo requirements.txt ổn định và có khả năng lock phiên bản tự động.",
+      "code_blocks": [
+        "pip install pip-tools\n\n# tao requirements.txt tu file input\npip-compile\n\n# cai dat tu file da lock\npip-sync"
+      ]
+    },
+
+    {
+      "id": "venv_poetry",
+      "title": "Sử dụng Poetry để quản lý môi trường và dependencies",
+      "text": "Poetry tự động tạo virtual environment và quản lý dependencies thông qua pyproject.toml.",
+      "code_blocks": [
+        "pip install poetry\npoetry init\npoetry add requests\npoetry shell  # kich hoat venv"
+      ]
+    },
+
+    {
+      "id": "venv_env_vars",
+      "title": "Cấu hình biến môi trường trong virtual environment",
+      "text": "Bạn có thể đặt các biến môi trường riêng cho dự án bên trong file .env, thường được nạp bằng python-dotenv.",
+      "code_blocks": [
+        "# .env\nAPI_KEY=\"ABC123\"\n\n# Python\nfrom dotenv import load_dotenv\nimport os\n\nload_dotenv()\nprint(os.getenv(\"API_KEY\"))"
+      ]
+    },
+    {
+      "id": "venv_programmatic",
+      "title": "Tạo và kích hoạt virtual environment bằng Python (advanced)",
+      "text": "Có thể dùng mô-đun venv và subprocess để tạo và quản lý môi trường ảo hoàn toàn bằng code Python.",
+      "code_blocks": [
+        "import subprocess\nimport venv\nimport sys\nimport os\n\n# tao venv trong thu muc 'env'\nvenv.EnvBuilder(with_pip=True).create('env')\n\n# kich hoat venv vua tao\nactivate = os.path.join('env', 'Scripts', 'activate') if os.name == 'nt' else 'env/bin/activate'\n\n# chay lenh pip trong venv\nsubprocess.run(f\"source {activate} && pip install requests\", shell=True)\n\nprint(\"Da tao va cai dat thu vien trong venv!\")"
+      ]
+    },
+    {
+      "id": "venv_common_pitfalls",
+      "title": "Lỗi thường gặp với virtual environment",
+      "text": "Quên kích hoạt môi trường trước khi cài thư viện; commit thư mục venv lên git; không ghi lại requirements.",
+      "code_blocks": []
+    },
+
+    {
+      "id": "venv_use_requirements",
+      "title": "Tạo lại môi trường từ requirements.txt",
+      "text": "Khi triển khai dự án lên máy khác, chỉ cần tạo venv mới và cài đặt lại toàn bộ thư viện từ requirements.txt.",
+      "code_blocks": [
+        "python -m venv venv\nsource venv/bin/activate  # hoặc venv\\\\Scripts\\\\activate trên Windows\npip install -r requirements.txt"
+      ]
+    },
+
+    {
+      "id": "venv_summary",
+      "title": "Tóm tắt Virtual Environment",
+      "text": "Virtual environment giúp cô lập phụ thuộc cho từng dự án, tránh xung đột phiên bản và dễ triển khai.",
+      "code_blocks": []
+    },
+
+    {
+      "id": "venv_best_practices",
+      "title": "Best Practices cho Virtual Environment",
+      "text": "Luôn tạo venv cho mỗi dự án. Không commit thư mục venv. Dùng requirements.txt hoặc pyproject.toml để quản lý phụ thuộc. Ghi rõ hướng dẫn kích hoạt venv trong README.",
+      "code_blocks": []
+    }
+  ]
+}

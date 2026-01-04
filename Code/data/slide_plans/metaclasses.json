@@ -1,0 +1,84 @@
+{
+  "topic": "Metaclasses",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Metaclass là \"lớp của lớp\". Nó quyết định cách lớp được tạo ra. Ít khi cần dùng nhưng rất mạnh mẽ."
+      },
+      {
+        "summary": "Metaclass có thể kế thừa từ type và ghi đè __new__ hoặc __init__ để can thiệp vào quá trình tạo lớp."
+      },
+      {
+        "summary": "Ví dụ metaclass can thiệp vào namespace của lớp để biến đổi tên thuộc tính."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "class MyMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        print(\"Tao lop\", name)\n        return super().__new__(mcls, name, bases, namespace)\n\nclass MyClass(metaclass=MyMeta):\n    pass",
+        "chosen_code": {
+          "normalized": "class MyMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        print(\"Tao lop\", name)\n        return super().__new__(mcls, name, bases, namespace)\n\nclass MyClass(metaclass=MyMeta):\n    pass"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "class UpperAttrMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        new_ns = {}\n        for attr, value in namespace.items():\n            if not attr.startswith(\"__\"):\n                new_ns[attr.upper()] = value\n            else:\n                new_ns[attr] = value\n        return super().__new__(mcls, name, bases, new_ns)\n\nclass MyClass(metaclass=UpperAttrMeta):\n    x = 10\n\nprint(hasattr(MyClass, \"x\"))      # False\nprint(hasattr(MyClass, \"X\"))      # True",
+        "chosen_code": {
+          "normalized": "class UpperAttrMeta(type):\n    def __new__(mcls, name, bases, namespace):\n        new_ns = {}\n        for attr, value in namespace.items():\n            if not attr.startswith(\"__\"):\n                new_ns[attr.upper()] = value\n            else:\n                new_ns[attr] = value\n        return super().__new__(mcls, name, bases, new_ns)\n\nclass MyClass(metaclass=UpperAttrMeta):\n    x = 10\n\nprint(hasattr(MyClass, \"x\"))      # False\nprint(hasattr(MyClass, \"X\"))      # True"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "class_definition",
+          "function_definition",
+          "if_statement",
+          "intermediate_example",
+          "io_example",
+          "loop",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "class A:\n    pass\n\nobj = A()\n\nprint(type(obj))   # <class '__main__.A'>\nprint(type(A))     # <class 'type'>  -> lop A duoc tao boi metaclass 'type'",
+        "chosen_code": {
+          "normalized": "class A:\n    pass\n\nobj = A()\n\nprint(type(obj))   # <class '__main__.A'>\nprint(type(A))     # <class 'type'>  -> lop A duoc tao boi metaclass 'type'"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ liên quan đến lập trình hướng đối tượng với class và method.",
+        "pedagogical_tags": [
+          "class_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Cân nhắc kỹ trước khi dùng metaclass. Ưu tiên dùng decorator, mixin hoặc composition. Document rõ mục đích của metaclass. Viết test bao phủ hành vi tự động của lớp."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lạm dụng metaclass cho những vấn đề có thể giải quyết bằng decorator hoặc composition; làm code khó hiểu, khó bảo trì."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Metaclass là \"lớp của lớp\". Nó quyết định cách lớp được tạo ra. Ít khi cần dùng nhưng rất mạnh mẽ."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

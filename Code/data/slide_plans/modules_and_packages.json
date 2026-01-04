@@ -1,0 +1,73 @@
+{
+  "topic": "Modules and Packages",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Module là một file .py chứa code Python. Package là thư mục chứa nhiều module, thường có file __init__.py."
+      },
+      {
+        "summary": "Dùng import để sử dụng hàm, lớp từ module khác."
+      },
+      {
+        "summary": "Có thể import trực tiếp một hàm/lớp từ module."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "import math\n\nprint(math.sqrt(16))",
+        "chosen_code": {
+          "normalized": "import math\n\nprint(math.sqrt(16))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "# mypkg/\n#   __init__.py\n#   utils.py\n#   handlers/\n#       __init__.py\n#       user.py\n\n# Trong user.py\n# from .. import utils\n# from .payments import process_payment",
+        "chosen_code": {
+          "normalized": "# mypkg/\n#   __init__.py\n#   utils.py\n#   handlers/\n#       __init__.py\n#       user.py\n\n# Trong user.py\n# from .. import utils\n# from .payments import process_payment"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python.",
+        "pedagogical_tags": [
+          "intermediate_example"
+        ]
+      },
+      {
+        "code": "from math import sqrt\n\nprint(sqrt(25))",
+        "chosen_code": {
+          "normalized": "from math import sqrt\n\nprint(sqrt(25))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Đặt tên module ngắn, chữ thường. Tổ chức package theo chức năng. Tránh import vòng tròn. Tách rõ code thư viện và code ứng dụng."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lỗi import vòng tròn; đặt tên module trùng với thư viện chuẩn; không cấu hình PYTHONPATH đúng."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Module là một file .py chứa code Python. Package là thư mục chứa nhiều module, thường có file __init__.py."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

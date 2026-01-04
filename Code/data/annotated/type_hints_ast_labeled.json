@@ -1,0 +1,419 @@
+{
+  "topic": "Type Hints",
+  "segments": [
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "th_intro",
+      "content": "def add(a: int, b: int) -> int:\n    return a + b",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 6,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "th_collections",
+      "content": "from typing import List, Dict\n\nscores: Dict[str, List[int]] = {\n    \"An\": [8, 9],\n    \"Binh\": [7, 8]\n}",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "th_optional",
+      "content": "from typing import Optional, Union\n\ndef find_user(id: int) -> Optional[str]:\n    if id == 1:\n        return \"An\"\n    return None\n\nUserId = Union[int, str]\n\ndef get_user(id: UserId) -> str:\n    return f\"User {id}\"",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 3,
+        "max_depth": 7,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "if_statement",
+        "intermediate_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "th_builtin_generics_pep585",
+      "content": "users: dict[str, int] = {\"An\": 20, \"Binh\": 21}\nnums: list[int] = [1, 2, 3]",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "th_literal",
+      "content": "from typing import Literal\n\nRole = Literal[\"admin\", \"user\", \"guest\"]\n\ndef set_role(role: Role) -> None:\n    print(\"Role:\", role)\n\nset_role(\"admin\")",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "th_typed_dict",
+      "content": "from typing import TypedDict\n\nclass User(TypedDict):\n    name: str\n    age: int\n\nu: User = {\"name\": \"An\", \"age\": 20}",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 5,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "intermediate_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "th_protocol",
+      "content": "from typing import Protocol\n\nclass Greeter(Protocol):\n    def greet(self) -> str:\n\nclass Person:\n    def greet(self) -> str:\n        return \"Hello!\"\n\np: Greeter = Person()  # hop le do co ham greet",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 7,
+      "parse_error": "IndentationError: expected an indented block after function definition on line 4 (<unknown>, line 6)"
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "th_callable",
+      "content": "from typing import Callable\n\ndef apply(op: Callable[[int, int], int], a: int, b: int) -> int:\n    return op(a, b)\n\nprint(apply(lambda x, y: x + y, 3, 4))",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 9,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "functional_style_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "th_overload",
+      "content": "from typing import overload, Union\n\n@overload\ndef square(x: int) -> int: ...\n@overload\ndef square(x: float) -> float: ...\n\ndef square(x: Union[int, float]) -> Union[int, float]:\n    return x * x\n\nprint(square(5))\nprint(square(3.14))",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 8,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "th_generics",
+      "content": "from typing import TypeVar, Generic\n\nT = TypeVar('T')\n\nclass Box(Generic[T]):\n    def __init__(self, value: T):\n        self.value = value\n\nb1 = Box(123)\nb2 = Box(\"hello\")\nprint(b1.value, b2.value)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "th_final",
+      "content": "from typing import Final, final\n\nPI: Final = 3.14\n\n@final\nclass Config:\n    pass",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 4,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "intermediate_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "th_type_alias",
+      "content": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\ndef get_user(id: UserId) -> str:\n    return f\"User {id}\"\n\nprint(get_user(UserId(10)))",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 7,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "th_intro",
+      "content": "Type hints cho phép chú thích kiểu dữ liệu cho biến, tham số và giá trị trả về, giúp công cụ kiểm tra kiểu và IDE hỗ trợ tốt hơn."
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "th_collections",
+      "content": "Module typing cung cấp List, Dict, Tuple, Optional,... để chú thích kiểu cho cấu trúc dữ liệu phức tạp."
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "th_optional",
+      "content": "Optional[T] là cách viết tắt của Union[T, None]. Dùng khi giá trị có thể là None."
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "th_builtin_generics_pep585",
+      "content": "Từ Python 3.9, có thể dùng kiểu generic trực tiếp mà không cần import List, Dict,... từ typing."
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "th_literal",
+      "content": "Literal cho phép giới hạn giá trị hợp lệ của biến vào một tập giá trị cụ thể."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "th_typed_dict",
+      "content": "TypedDict cho phép mô tả cấu trúc của dictionary, hữu ích cho dữ liệu JSON."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "th_protocol",
+      "content": "Protocol cho phép khai báo giao diện dựa trên hành vi (giống duck typing), không cần kế thừa."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "th_callable",
+      "content": "Callable mô tả kiểu của hàm được truyền vào hàm khác."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "th_overload",
+      "content": "overload giúp khai báo nhiều kiểu đầu vào/đầu ra cho cùng một hàm."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "th_generics",
+      "content": "Generics cho phép tạo lớp/hàm hoạt động với nhiều kiểu dữ liệu khác nhau."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "th_final",
+      "content": "Final giúp ngăn ghi đè hoặc kế thừa, hữu ích trong API ổn định."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "th_type_alias",
+      "content": "Type alias giúp đặt tên kiểu dài. NewType tạo kiểu mới phân biệt ở mức type checker."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "th_common_pitfalls",
+      "content": "Nhầm lẫn giữa thời gian chạy và thời gian kiểm tra kiểu; ghi type hints nhưng không dùng công cụ kiểm tra; type hints quá phức tạp gây rối."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "th_summary",
+      "content": "Type hints không thay đổi cách Python chạy code, nhưng giúp code rõ ràng hơn và hỗ trợ phát hiện lỗi sớm."
+    },
+    {
+      "id": "seg_27",
+      "type": "text",
+      "source_section": "th_best_practices",
+      "content": "Bắt đầu từ những hàm public. Dùng Optional cho giá trị có thể là None. Không lạm dụng type hints quá phức tạp. Kết hợp với mypy hoặc pyright để kiểm tra."
+    }
+  ]
+}

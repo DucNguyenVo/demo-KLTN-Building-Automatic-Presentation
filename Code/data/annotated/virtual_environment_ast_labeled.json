@@ -1,0 +1,389 @@
+{
+  "topic": "Virtual Environment",
+  "segments": [
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "venv_intro_python_path",
+      "content": "import sys\nprint(sys.path)  # danh sach duong dan Python tim module",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "venv_create",
+      "content": "python -m venv venv\n\n# Windows\nvenv\\Scripts\\activate\n\n# Linux/macOS\nsource venv/bin/activate",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 5,
+      "parse_error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "venv_structure",
+      "content": "# Cau truc thu muc (Linux/macOS)\nvenv/\n├── bin/\n│   ├── python\n│   ├── pip\n├── lib/\n│   └── python3.x/\n│       └── site-packages/\n└── pyvenv.cfg",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 9,
+      "parse_error": "SyntaxError: invalid character '├' (U+251C) (<unknown>, line 3)"
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "venv_deactivate",
+      "content": "deactivate",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 4,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 1
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "venv_multiple_python_versions",
+      "content": "python3.11 -m venv venv311\nsource venv311/bin/activate",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 2,
+      "parse_error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "venv_requirements",
+      "content": "pip install requests\npip freeze > requirements.txt",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 2,
+      "parse_error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "venv_pip_tools",
+      "content": "pip install pip-tools\n\n# tao requirements.txt tu file input\npip-compile\n\n# cai dat tu file da lock\npip-sync",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 5,
+      "parse_error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "venv_poetry",
+      "content": "pip install poetry\npoetry init\npoetry add requests\npoetry shell  # kich hoat venv",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 4,
+      "parse_error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    },
+    {
+      "id": "seg_19",
+      "type": "code",
+      "source_section": "venv_env_vars",
+      "content": "# .env\nAPI_KEY=\"ABC123\"\n\n# Python\nfrom dotenv import load_dotenv\nimport os\n\nload_dotenv()\nprint(os.getenv(\"API_KEY\"))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 2,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_21",
+      "type": "code",
+      "source_section": "venv_programmatic",
+      "content": "import subprocess\nimport venv\nimport sys\nimport os\n\n# tao venv trong thu muc 'env'\nvenv.EnvBuilder(with_pip=True).create('env')\n\n# kich hoat venv vua tao\nactivate = os.path.join('env', 'Scripts', 'activate') if os.name == 'nt' else 'env/bin/activate'\n\n# chay lenh pip trong venv\nsubprocess.run(f\"source {activate} && pip install requests\", shell=True)\n\nprint(\"Da tao va cai dat thu vien trong venv!\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 4,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 11
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "venv_use_requirements",
+      "content": "python -m venv venv\nsource venv/bin/activate  # hoặc venv\\\\Scripts\\\\activate trên Windows\npip install -r requirements.txt",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 0,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "syntax_error",
+        "error_example"
+      ],
+      "parse_failed": true,
+      "num_lines": 3,
+      "parse_error": "SyntaxError: invalid syntax (<unknown>, line 1)"
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "venv_intro",
+      "content": "Virtual environment là môi trường Python riêng biệt với bộ thư viện độc lập, giúp tránh xung đột giữa các dự án."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "venv_intro_python_path",
+      "content": "Python tìm thư viện qua PYTHONPATH và site-packages. Nếu cài thư viện toàn hệ thống, các dự án có thể xung đột phiên bản. Virtual environment tạo site-packages riêng cho từng dự án."
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "venv_create",
+      "content": "Có thể dùng module venv để tạo môi trường ảo."
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "venv_structure",
+      "content": "Một venv có các thư mục riêng cho Python binary, pip và site-packages."
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "venv_deactivate",
+      "content": "Dùng lệnh deactivate để thoát khỏi môi trường ảo."
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "venv_multiple_python_versions",
+      "content": "Có thể chỉ định phiên bản Python khi tạo môi trường, hữu ích khi bạn có nhiều phiên bản Python trong máy."
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "venv_requirements",
+      "content": "Dùng pip freeze để ghi lại danh sách thư viện và phiên bản để tái tạo môi trường."
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "venv_pip_tools",
+      "content": "pip-tools giúp tạo requirements.txt ổn định và có khả năng lock phiên bản tự động."
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "venv_poetry",
+      "content": "Poetry tự động tạo virtual environment và quản lý dependencies thông qua pyproject.toml."
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "venv_env_vars",
+      "content": "Bạn có thể đặt các biến môi trường riêng cho dự án bên trong file .env, thường được nạp bằng python-dotenv."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "venv_programmatic",
+      "content": "Có thể dùng mô-đun venv và subprocess để tạo và quản lý môi trường ảo hoàn toàn bằng code Python."
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "venv_common_pitfalls",
+      "content": "Quên kích hoạt môi trường trước khi cài thư viện; commit thư mục venv lên git; không ghi lại requirements."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "venv_use_requirements",
+      "content": "Khi triển khai dự án lên máy khác, chỉ cần tạo venv mới và cài đặt lại toàn bộ thư viện từ requirements.txt."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "venv_summary",
+      "content": "Virtual environment giúp cô lập phụ thuộc cho từng dự án, tránh xung đột phiên bản và dễ triển khai."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "venv_best_practices",
+      "content": "Luôn tạo venv cho mỗi dự án. Không commit thư mục venv. Dùng requirements.txt hoặc pyproject.toml để quản lý phụ thuộc. Ghi rõ hướng dẫn kích hoạt venv trong README."
+    }
+  ]
+}

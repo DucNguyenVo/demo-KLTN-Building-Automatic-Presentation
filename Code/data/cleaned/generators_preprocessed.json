@@ -1,0 +1,143 @@
+{
+  "topic": "Generators",
+  "segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "gen_intro",
+      "content": "Generator là hàm dùng từ khóa yield để trả về từng giá trị một, thay vì trả về toàn bộ list. Thích hợp cho dữ liệu lớn."
+    },
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "gen_intro",
+      "content": "def count_up_to(n):\n    i = 1\n    while i <= n:\n        yield i\n        i += 1\n\nfor num in count_up_to(3):\n    print(num)"
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "gen_lazy_eval",
+      "content": "Generator chỉ sinh giá trị khi cần (lazy evaluation), giúp tiết kiệm bộ nhớ."
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "gen_lazy_eval",
+      "content": "gen = (x * x for x in range(1000000))\nprint(next(gen))\nprint(next(gen))"
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "gen_yield_from",
+      "content": "yield from cho phép một generator ủy thác việc sinh giá trị cho generator khác một cách gọn gàng."
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "gen_yield_from",
+      "content": "def gen_a():\n    yield 1\n    yield 2\n\ndef gen_b():\n    yield from gen_a()\n    yield 3\n\nfor x in gen_b():\n    print(x)"
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "gen_infinite",
+      "content": "Có thể tạo generator vô hạn để sinh dữ liệu liên tục. Cần dùng break khi duyệt."
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "gen_infinite",
+      "content": "def infinite_numbers():\n    n = 0\n    while True:\n        yield n\n        n += 1\n\nfor x in infinite_numbers():\n    if x > 5:\n        break\n    print(x)"
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "gen_pipeline",
+      "content": "Generators có thể kết hợp lại để tạo pipeline xử lý tuần tự, tiết kiệm bộ nhớ."
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "gen_pipeline",
+      "content": "def read_numbers():\n    for i in range(10):\n        yield i\n\ndef square(nums):\n    for n in nums:\n        yield n * n\n\ndef filter_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            yield n\n\nnumbers = read_numbers()\nsquares = square(numbers)\nevans = filter_even(squares)\n\nfor x in evans:\n    print(x)"
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "gen_send",
+      "content": "Generator có thể nhận dữ liệu từ bên ngoài bằng phương thức send()."
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "gen_send",
+      "content": "def accumulator():\n    total = 0\n    while True:\n        value = yield total\n        total += value\n\nacc = accumulator()\nprint(next(acc))  # bat dau generator\nprint(acc.send(5))\nprint(acc.send(10))"
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "gen_throw_close",
+      "content": "Có thể ném ngoại lệ vào generator bằng throw() hoặc kết thúc generator bằng close()."
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "gen_throw_close",
+      "content": "def demo():\n    try:\n        while True:\n            try:\n                val = yield\n                print(\"Nhan:\", val)\n            except ValueError:\n                print(\"Nhan ValueError trong generator\")\n    finally:\n        print(\"Generator dong lai\")\n\ng = demo()\nnext(g)\ng.send(10)\ng.throw(ValueError)\ng.close()"
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "gen_file_read",
+      "content": "Generator hữu ích khi đọc file lớn từng dòng để tránh tốn bộ nhớ."
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "gen_file_read",
+      "content": "def read_large_file(path):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        for line in f:\n            yield line.strip()\n\nfor line in read_large_file(\"data.txt\"):\n    print(line)"
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "gen_comprehension",
+      "content": "Generator expression không tạo list trong bộ nhớ, chỉ sinh từng phần tử khi cần."
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "gen_comprehension",
+      "content": "lst = [x * x for x in range(5)]  # tao list\nprint(lst)\n\ngen = (x * x for x in range(5))    # generator\nprint(next(gen))\nprint(next(gen))"
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "gen_finite_lazy_filter",
+      "content": "Có thể dùng generator để lọc dữ liệu mà không cần tạo list trung gian."
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "gen_finite_lazy_filter",
+      "content": "def lazy_filter(predicate, iterable):\n    for item in iterable:\n        if predicate(item):\n            yield item\n\nnums = range(10)\nfiltered = lazy_filter(lambda x: x % 3 == 0, nums)\n\nfor x in filtered:\n    print(x)"
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "gen_common_pitfalls",
+      "content": "Dùng generator nhưng lại ép thành list, mất lợi ích tiết kiệm bộ nhớ; quên rằng generator chỉ duyệt được một lần."
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "gen_summary",
+      "content": "Generators cho phép xử lý dữ liệu tuần tự hiệu quả về bộ nhớ. Phù hợp cho stream, file lớn, hoặc pipeline xử lý data."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "gen_best_practices",
+      "content": "Dùng generator khi dữ liệu lớn hoặc vô hạn. Tránh chuyển generator thành list nếu không cần. Kết hợp generators thành pipeline xử lý tuần tự. Ghi rõ trong docstring nếu hàm trả về generator."
+    }
+  ]
+}

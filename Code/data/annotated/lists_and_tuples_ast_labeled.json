@@ -1,0 +1,444 @@
+{
+  "topic": "Lists and Tuples",
+  "segments": [
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "lt_intro",
+      "content": "numbers_list = [1, 2, 3, 4]\nnumbers_tuple = (1, 2, 3, 4)\n\nprint(numbers_list)\nprint(numbers_tuple)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 5,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "lt_indexing",
+      "content": "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nprint(fruits[-1])",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "lt_mutability",
+      "content": "colors = [\"red\", \"green\", \"blue\"]\ncolors[0] = \"yellow\"\ncolors.append(\"black\")\nprint(colors)\n\npoint = (3, 4)\n# point[0] = 5  # Lỗi TypeError",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "lt_iteration",
+      "content": "numbers = [1, 2, 3]\nfor n in numbers:\n    print(n)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "lt_unpacking",
+      "content": "point = (3, 4)\nx, y = point\nprint(\"x =\", x)\nprint(\"y =\", y)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 5,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "lt_slicing",
+      "content": "nums = [0, 1, 2, 3, 4, 5]\nprint(nums[1:4])   # [1, 2, 3]\nprint(nums[:3])    # [0, 1, 2]\nprint(nums[::2])   # [0, 2, 4]\n\ncoords = (10, 20, 30, 40)\nprint(coords[-3:-1])",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "lt_methods",
+      "content": "data = [3, 1, 2]\ndata.append(4)\ndata.extend([5, 6])\ndata.insert(1, 10)\nprint(data)\n\nprint(data.pop())\ndata.remove(10)\ndata.sort()\nprint(data)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "lt_tuple_methods",
+      "content": "t = (1, 2, 2, 3)\nprint(t.count(2))\nprint(t.index(3))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 3
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "lt_list_comparison_mutability",
+      "content": "a = [1, 2, 3]\nb = a  # b va a cung tro den mot danh sach\n\nb.append(4)\nprint(a)  # a bi thay doi theo",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "lt_nested_structures",
+      "content": "matrix = [\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9]\n]\nprint(matrix[1][2])",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "lt_tuple_as_dict_key",
+      "content": "locations = {\n    (10.1, 20.2): \"TPHCM\",\n    (21.4, 40.0): \"Ha Noi\"\n}\nprint(locations[(10.1, 20.2)])",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "lt_list_copy_vs_reference",
+      "content": "a = [1, 2, 3]\nb = a[:]          # shallow copy\nc = list(a)\nd = a.copy()\n\nb.append(4)\nprint(a, b)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_26",
+      "type": "code",
+      "source_section": "lt_list_comprehension_intro",
+      "content": "nums = [x * 2 for x in range(5)]\nprint(nums)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": true
+      },
+      "pedagogical_tags": [
+        "comprehension",
+        "comprehension_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "lt_intro",
+      "content": "List và tuple là hai cấu trúc dữ liệu cơ bản dùng để lưu trữ nhiều giá trị. List là tập hợp có thứ tự và thay đổi được, tuple là tập hợp có thứ tự nhưng không thay đổi được (immutable)."
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "lt_indexing",
+      "content": "List và tuple đều hỗ trợ truy cập phần tử bằng chỉ số, bắt đầu từ 0. Có thể dùng chỉ số âm để truy cập từ cuối dãy."
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "lt_mutability",
+      "content": "List là mutable nên có thể thêm, xóa, sửa phần tử. Tuple là immutable nên không thay đổi được sau khi tạo. Chọn list khi cần cập nhật dữ liệu, chọn tuple khi muốn dữ liệu cố định."
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "lt_iteration",
+      "content": "Có thể dùng vòng lặp for để duyệt qua các phần tử trong list hoặc tuple."
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "lt_unpacking",
+      "content": "Unpacking cho phép gán nhiều biến cùng lúc từ list hoặc tuple, giúp code gọn gàng và dễ đọc."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "lt_slicing",
+      "content": "Slicing cho phép lấy một phần của list/tuple bằng cú pháp [start:end:step]."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "lt_methods",
+      "content": "List có nhiều phương thức giúp thao tác dữ liệu dễ dàng như append, extend, insert, pop, remove, reverse, sort."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "lt_tuple_methods",
+      "content": "Vì tuple bất biến, nó chỉ có hai phương thức count() và index()."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "lt_list_comparison_mutability",
+      "content": "Gán list bằng '=' chỉ sao chép tham chiếu, không tạo bản sao mới. Dễ gây lỗi không mong muốn."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "lt_nested_structures",
+      "content": "Có thể lưu trữ list hoặc tuple bên trong nhau để biểu diễn dữ liệu dạng ma trận hoặc cấu trúc phức tạp."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "lt_tuple_as_dict_key",
+      "content": "Vì tuple là immutable, nó có thể được dùng làm key của dictionary, đặc biệt hữu ích khi biểu diễn toạ độ."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "lt_list_copy_vs_reference",
+      "content": "Có nhiều cách để sao chép list đúng cách: slice [:], list(), hoặc copy()."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "lt_list_comprehension_intro",
+      "content": "List comprehension giúp tạo list mới từ một iterable một cách gọn gàng và hiệu quả."
+    },
+    {
+      "id": "seg_27",
+      "type": "text",
+      "source_section": "lt_common_pitfalls",
+      "content": "Lỗi thường gặp: nhầm lẫn giữa list và tuple khi cần dữ liệu bất biến; chỉnh sửa list trong khi đang duyệt; chia sẻ cùng một list giữa nhiều biến mà không chủ ý."
+    },
+    {
+      "id": "seg_28",
+      "type": "text",
+      "source_section": "lt_summary",
+      "content": "Lists and Tuples giúp lưu trữ tập hợp giá trị theo thứ tự. List thay đổi được, tuple thì không. Hiểu rõ khác biệt giúp thiết kế cấu trúc dữ liệu đúng mục đích."
+    },
+    {
+      "id": "seg_29",
+      "type": "text",
+      "source_section": "lt_best_practices",
+      "content": "Dùng list khi dữ liệu cần thêm/xóa/sửa. Dùng tuple cho dữ liệu cố định (như toạ độ). Hạn chế sửa list trong lúc duyệt. Ưu tiên unpacking để code gọn. Tránh dùng list mặc định làm tham số nếu không cần."
+    }
+  ]
+}

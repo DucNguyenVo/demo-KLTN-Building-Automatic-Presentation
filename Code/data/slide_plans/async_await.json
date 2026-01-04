@@ -1,0 +1,77 @@
+{
+  "topic": "Async/Await",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "async/await cho phép viết code bất đồng bộ dễ đọc hơn, đặc biệt hữu ích khi xử lý I/O như network, file, database."
+      },
+      {
+        "summary": "Hàm được khai báo với async def trả về coroutine. await dùng để chờ kết quả từ coroutine khác."
+      },
+      {
+        "summary": "asyncio.gather cho phép chạy nhiều coroutine bất đồng bộ cùng lúc."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "import asyncio\n\nasync def say_hello():\n    print(\"Hello\")\n    await asyncio.sleep(1)\n    print(\"Done\")\n\nasyncio.run(say_hello())",
+        "chosen_code": {
+          "normalized": "import asyncio\n\nasync def say_hello():\n    print(\"Hello\")\n    await asyncio.sleep(1)\n    print(\"Done\")\n\nasyncio.run(say_hello())"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "basic_example",
+          "function_definition",
+          "io_example"
+        ]
+      },
+      {
+        "code": "import asyncio\n\nasync def task(n):\n    await asyncio.sleep(1)\n    print(\"Task\", n)\n\nasync def main():\n    await asyncio.gather(task(1), task(2), task(3))\n\nasyncio.run(main())",
+        "chosen_code": {
+          "normalized": "import asyncio\n\nasync def task(n):\n    await asyncio.sleep(1)\n    print(\"Task\", n)\n\nasync def main():\n    await asyncio.gather(task(1), task(2), task(3))\n\nasyncio.run(main())"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "import asyncio\n\nasync def work():\n    await asyncio.sleep(1)\n    print(\"Done work\")\n\nloop = asyncio.new_event_loop()\nasyncio.set_event_loop(loop)\nloop.run_until_complete(work())\nloop.close()",
+        "chosen_code": {
+          "normalized": "import asyncio\n\nasync def work():\n    await asyncio.sleep(1)\n    print(\"Done work\")\n\nloop = asyncio.new_event_loop()\nasyncio.set_event_loop(loop)\nloop.run_until_complete(work())\nloop.close()"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "intermediate_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Chỉ dùng async khi có nhiều I/O. Không chặn event loop bằng tính toán nặng. Dùng asyncio.gather cho nhiều tác vụ. Giữ giao diện hàm rõ ràng (sync hay async)."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Gọi coroutine mà không await; trộn code sync và async một cách tuỳ tiện; chặn event loop bằng tác vụ nặng CPU."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "async/await cho phép viết code bất đồng bộ dễ đọc hơn, đặc biệt hữu ích khi xử lý I/O như network, file, database."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "topic": "Lists and Tuples",
+  "sections": [
+    {
+      "id": "lt_intro",
+      "title": "Danh sách (list) và bộ (tuple) là gì?",
+      "text": "List và tuple là hai cấu trúc dữ liệu cơ bản dùng để lưu trữ nhiều giá trị. List là tập hợp có thứ tự và thay đổi được, tuple là tập hợp có thứ tự nhưng không thay đổi được (immutable).",
+      "code_blocks": [
+        "numbers_list = [1, 2, 3, 4]\nnumbers_tuple = (1, 2, 3, 4)\n\nprint(numbers_list)\nprint(numbers_tuple)"
+      ]
+    },
+    {
+      "id": "lt_indexing",
+      "title": "Truy cập phần tử bằng chỉ số",
+      "text": "List và tuple đều hỗ trợ truy cập phần tử bằng chỉ số, bắt đầu từ 0. Có thể dùng chỉ số âm để truy cập từ cuối dãy.",
+      "code_blocks": [
+        "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])\nprint(fruits[-1])"
+      ]
+    },
+    {
+      "id": "lt_mutability",
+      "title": "Tính thay đổi được của list và tuple",
+      "text": "List là mutable nên có thể thêm, xóa, sửa phần tử. Tuple là immutable nên không thay đổi được sau khi tạo. Chọn list khi cần cập nhật dữ liệu, chọn tuple khi muốn dữ liệu cố định.",
+      "code_blocks": [
+        "colors = [\"red\", \"green\", \"blue\"]\ncolors[0] = \"yellow\"\ncolors.append(\"black\")\nprint(colors)\n\npoint = (3, 4)\n# point[0] = 5  # Lỗi TypeError"
+      ]
+    },
+    {
+      "id": "lt_iteration",
+      "title": "Duyệt list và tuple",
+      "text": "Có thể dùng vòng lặp for để duyệt qua các phần tử trong list hoặc tuple.",
+      "code_blocks": [
+        "numbers = [1, 2, 3]\nfor n in numbers:\n    print(n)"
+      ]
+    },
+    {
+      "id": "lt_unpacking",
+      "title": "Unpacking list và tuple",
+      "text": "Unpacking cho phép gán nhiều biến cùng lúc từ list hoặc tuple, giúp code gọn gàng và dễ đọc.",
+      "code_blocks": [
+        "point = (3, 4)\nx, y = point\nprint(\"x =\", x)\nprint(\"y =\", y)"
+      ]
+    },
+
+    {
+      "id": "lt_slicing",
+      "title": "Cắt list và tuple bằng slicing",
+      "text": "Slicing cho phép lấy một phần của list/tuple bằng cú pháp [start:end:step].",
+      "code_blocks": [
+        "nums = [0, 1, 2, 3, 4, 5]\nprint(nums[1:4])   # [1, 2, 3]\nprint(nums[:3])    # [0, 1, 2]\nprint(nums[::2])   # [0, 2, 4]\n\ncoords = (10, 20, 30, 40)\nprint(coords[-3:-1])"
+      ]
+    },
+    {
+      "id": "lt_methods",
+      "title": "Một số phương thức hữu ích của list",
+      "text": "List có nhiều phương thức giúp thao tác dữ liệu dễ dàng như append, extend, insert, pop, remove, reverse, sort.",
+      "code_blocks": [
+        "data = [3, 1, 2]\ndata.append(4)\ndata.extend([5, 6])\ndata.insert(1, 10)\nprint(data)\n\nprint(data.pop())\ndata.remove(10)\ndata.sort()\nprint(data)"
+      ]
+    },
+    {
+      "id": "lt_tuple_methods",
+      "title": "Tuple có ít phương thức hơn list",
+      "text": "Vì tuple bất biến, nó chỉ có hai phương thức count() và index().",
+      "code_blocks": [
+        "t = (1, 2, 2, 3)\nprint(t.count(2))\nprint(t.index(3))"
+      ]
+    },
+    {
+      "id": "lt_list_comparison_mutability",
+      "title": "Lỗi aliasing khi gán list",
+      "text": "Gán list bằng '=' chỉ sao chép tham chiếu, không tạo bản sao mới. Dễ gây lỗi không mong muốn.",
+      "code_blocks": [
+        "a = [1, 2, 3]\nb = a  # b va a cung tro den mot danh sach\n\nb.append(4)\nprint(a)  # a bi thay doi theo"
+      ]
+    },
+    {
+      "id": "lt_nested_structures",
+      "title": "List hoặc tuple lồng nhau",
+      "text": "Có thể lưu trữ list hoặc tuple bên trong nhau để biểu diễn dữ liệu dạng ma trận hoặc cấu trúc phức tạp.",
+      "code_blocks": [
+        "matrix = [\n    [1, 2, 3],\n    [4, 5, 6],\n    [7, 8, 9]\n]\nprint(matrix[1][2])"
+      ]
+    },
+    {
+      "id": "lt_tuple_as_dict_key",
+      "title": "Tuple có thể làm key của dictionary",
+      "text": "Vì tuple là immutable, nó có thể được dùng làm key của dictionary, đặc biệt hữu ích khi biểu diễn toạ độ.",
+      "code_blocks": [
+        "locations = {\n    (10.1, 20.2): \"TPHCM\",\n    (21.4, 40.0): \"Ha Noi\"\n}\nprint(locations[(10.1, 20.2)])"
+      ]
+    },
+    {
+      "id": "lt_list_copy_vs_reference",
+      "title": "Copy list đúng cách (shallow copy)",
+      "text": "Có nhiều cách để sao chép list đúng cách: slice [:], list(), hoặc copy().",
+      "code_blocks": [
+        "a = [1, 2, 3]\nb = a[:]          # shallow copy\nc = list(a)\nd = a.copy()\n\nb.append(4)\nprint(a, b)"
+      ]
+    },
+    {
+      "id": "lt_list_comprehension_intro",
+      "title": "Tạo list nhanh bằng list comprehension",
+      "text": "List comprehension giúp tạo list mới từ một iterable một cách gọn gàng và hiệu quả.",
+      "code_blocks": [
+        "nums = [x * 2 for x in range(5)]\nprint(nums)"
+      ]
+    },
+
+    {
+      "id": "lt_common_pitfalls",
+      "title": "Lỗi thường gặp với list và tuple",
+      "text": "Lỗi thường gặp: nhầm lẫn giữa list và tuple khi cần dữ liệu bất biến; chỉnh sửa list trong khi đang duyệt; chia sẻ cùng một list giữa nhiều biến mà không chủ ý.",
+      "code_blocks": []
+    },
+    {
+      "id": "lt_summary",
+      "title": "Tóm tắt Lists và Tuples",
+      "text": "Lists and Tuples giúp lưu trữ tập hợp giá trị theo thứ tự. List thay đổi được, tuple thì không. Hiểu rõ khác biệt giúp thiết kế cấu trúc dữ liệu đúng mục đích.",
+      "code_blocks": []
+    },
+    {
+      "id": "lt_best_practices",
+      "title": "Best Practices cho Lists và Tuples",
+      "text": "Dùng list khi dữ liệu cần thêm/xóa/sửa. Dùng tuple cho dữ liệu cố định (như toạ độ). Hạn chế sửa list trong lúc duyệt. Ưu tiên unpacking để code gọn. Tránh dùng list mặc định làm tham số nếu không cần.",
+      "code_blocks": []
+    }
+  ]
+}

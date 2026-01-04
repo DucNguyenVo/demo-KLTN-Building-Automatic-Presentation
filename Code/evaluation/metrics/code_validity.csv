@@ -1,0 +1,16 @@
+topic,system,example_index,ast_parse_ok
+functions,Baseline_Rule,1,yes
+functions,Baseline_Rule,2,yes
+functions,Baseline_Rule,3,yes
+lists_and_tuples,Baseline_Rule,1,yes
+lists_and_tuples,Baseline_Rule,2,yes
+lists_and_tuples,Baseline_Rule,3,yes
+dictionaries,Baseline_Rule,1,yes
+dictionaries,Baseline_Rule,2,yes
+dictionaries,Baseline_Rule,3,yes
+exception_handling,Baseline_Rule,1,yes
+exception_handling,Baseline_Rule,2,yes
+exception_handling,Baseline_Rule,3,yes
+list_comprehensions,Baseline_Rule,1,yes
+list_comprehensions,Baseline_Rule,2,yes
+list_comprehensions,Baseline_Rule,3,yes

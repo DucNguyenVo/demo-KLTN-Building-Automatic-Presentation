@@ -1,0 +1,466 @@
+{
+  "topic": "Exception Handling",
+  "segments": [
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "ex_intro",
+      "content": "x = int(\"10\")  # ok\n# y = int(\"abc\")  # ValueError",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 5,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "ex_try_except",
+      "content": "try:\n    x = int(\"abc\")\nexcept ValueError:\n    print(\"Khong the chuyen thanh so nguyen\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "ex_finally",
+      "content": "try:\n    f = open(\"data.txt\")\n    # doc file\nexcept FileNotFoundError:\n    print(\"Khong tim thay file\")\nfinally:\n    print(\"Dong file neu da mo\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "ex_raise",
+      "content": "def set_age(age):\n    if age < 0:\n        raise ValueError(\"Tuoi khong the am\")\n    print(f\"Tuoi da dat: {age}\")\n\nset_age(-5)  # ValueError",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 1,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "if_statement",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "ex_custom",
+      "content": "class NegativeValueError(Exception):\n    pass\n\ndef sqrt(x: float) -> float:\n    if x < 0:\n        raise NegativeValueError(\"Khong chap nhan so am\")\n    return x ** 0.5\n\ntry:\n    print(sqrt(-1))\nexcept NegativeValueError as e:\n    print(\"Loi:\", e)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 1,
+        "num_returns": 1,
+        "max_depth": 7,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "advanced_example",
+        "class_definition",
+        "exception_handling_example",
+        "function_definition",
+        "if_statement",
+        "io_example",
+        "oop_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "ex_multiple_except",
+      "content": "try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Loi chia 0\")\n\ntry:\n    int(\"abc\")\nexcept (ValueError, TypeError) as e:\n    print(\"Loi chuyen doi:\", e)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 2,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "advanced_example",
+        "exception_handling_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "ex_except_as",
+      "content": "try:\n    x = int(\"abc\")\nexcept ValueError as e:\n    print(\"Da bat ngoai le:\", e)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "ex_try_except_else",
+      "content": "try:\n    x = int(\"123\")\nexcept ValueError:\n    print(\"Nhap sai\")\nelse:\n    print(\"Chuyen doi thanh cong:\", x)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "ex_nested_try",
+      "content": "try:\n    f = open(\"data.txt\")\n    try:\n        content = f.read()\n        print(content)\n    except UnicodeDecodeError:\n        print(\"Loi ma hoa file\")\n    finally:\n        f.close()\nexcept FileNotFoundError:\n    print(\"Khong tim thay file\")",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 2,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "advanced_example",
+        "exception_handling_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 11
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "ex_reraise",
+      "content": "def read_number(s):\n    try:\n        return int(s)\n    except ValueError:\n        print(\"Khong doi duoc sang so:\", s)\n        raise  # nem lai ngoai le\n\ntry:\n    read_number(\"abc\")\nexcept ValueError:\n    print(\"Da xu ly lai o lop ngoai\")",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 2,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 1,
+        "num_returns": 1,
+        "max_depth": 8,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "advanced_example",
+        "exception_handling_example",
+        "function_definition",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "ex_suppress",
+      "content": "from contextlib import suppress\n\nnums = [1, 0, 2]\n\nfor n in nums:\n    with suppress(ZeroDivisionError):\n        print(10 / n)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "ex_logging",
+      "content": "import logging\n\nlogging.basicConfig(level=logging.ERROR)\n\ntry:\n    x = 1 / 0\nexcept ZeroDivisionError as e:\n    logging.error(\"Loi chia 0\", exc_info=True)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "intermediate_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_26",
+      "type": "code",
+      "source_section": "ex_assert",
+      "content": "def divide(a, b):\n    assert b != 0, \"b phai khac 0\"\n    return a / b\n\nprint(divide(10, 2))\n# print(divide(10, 0))  # AssertionError",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 6,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "ex_intro",
+      "content": "Ngoại lệ (exception) là lỗi xảy ra trong quá trình chạy chương trình. Nếu không xử lý, chương trình sẽ dừng lại."
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "ex_try_except",
+      "content": "Dùng try-except để bắt và xử lý ngoại lệ, tránh cho toàn bộ chương trình bị dừng."
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "ex_finally",
+      "content": "finally luôn được chạy dù có ngoại lệ hay không, thường dùng để giải phóng tài nguyên."
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "ex_raise",
+      "content": "Dùng raise để ném ngoại lệ khi gặp tình huống bất thường trong code."
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "ex_custom",
+      "content": "Có thể tự định nghĩa lớp ngoại lệ để biểu diễn lỗi đặc thù cho ứng dụng."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "ex_multiple_except",
+      "content": "Có thể bắt từng loại ngoại lệ riêng hoặc gom nhiều ngoại lệ vào cùng một except."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "ex_except_as",
+      "content": "Có thể dùng except ValueError as e để truy cập thông tin ngoại lệ và xử lý chi tiết hơn."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "ex_try_except_else",
+      "content": "Khối else chạy khi không có ngoại lệ, giúp tách phần logic thành công khỏi phần xử lý lỗi."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "ex_nested_try",
+      "content": "Có thể lồng nhiều khối try-except để xử lý từng phần logic phức tạp."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "ex_reraise",
+      "content": "Có thể bắt ngoại lệ để log hoặc xử lý một phần, sau đó dùng raise để ném lại lỗi cho tầng cao hơn xử lý."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "ex_suppress",
+      "content": "contextlib.suppress cho phép nuốt ngoại lệ có kiểm soát."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "ex_logging",
+      "content": "logging giúp lưu lại thông tin lỗi chi tiết, hữu ích trong các ứng dụng lớn."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "ex_assert",
+      "content": "assert giúp kiểm tra giả định logic khi lập trình. Nếu điều kiện sai, AssertionError sẽ được ném ra."
+    },
+    {
+      "id": "seg_27",
+      "type": "text",
+      "source_section": "ex_common_pitfalls",
+      "content": "Bắt ngoại lệ quá rộng (except trống); nuốt ngoại lệ mà không log; dùng exception để điều khiển luồng bình thường."
+    },
+    {
+      "id": "seg_28",
+      "type": "text",
+      "source_section": "ex_summary",
+      "content": "Xử lý ngoại lệ đúng cách giúp chương trình ổn định, thân thiện với người dùng và dễ debug."
+    },
+    {
+      "id": "seg_29",
+      "type": "text",
+      "source_section": "ex_best_practices",
+      "content": "Bắt đúng loại ngoại lệ. Log thông tin lỗi đầy đủ. Không dùng except: pass. Dùng finally hoặc context manager để giải phóng tài nguyên."
+    }
+  ]
+}

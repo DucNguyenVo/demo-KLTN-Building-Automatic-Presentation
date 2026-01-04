@@ -1,0 +1,77 @@
+{
+  "topic": "Lambda Functions",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Hàm lambda là hàm ẩn danh, thường dùng cho các hàm ngắn, truyền vào hàm khác như map, filter, sort."
+      },
+      {
+        "summary": "Cú pháp: lambda tham_so: biểu_thức. Biểu thức chỉ được là một dòng duy nhất và trả về giá trị."
+      },
+      {
+        "summary": "Lambda thường dùng với các hàm bậc cao để viết gọn."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "square = lambda x: x * x\nprint(square(5))",
+        "chosen_code": {
+          "normalized": "square = lambda x: x * x\nprint(square(5))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Ví dụ áp dụng phong cách lập trình hàm, như map/filter/lambda.",
+        "pedagogical_tags": [
+          "basic_example",
+          "functional_style_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "students = [\n    (\"An\", 20, 3.2),\n    (\"Binh\", 21, 3.8),\n    (\"Chi\", 19, 3.5)\n]\n\n# sort theo GPA giam dan\nby_gpa = sorted(students, key=lambda s: -s[2])\nprint(by_gpa)\n\n# sort theo ten tang dan\nby_name = sorted(students, key=lambda s: s[0])\nprint(by_name)",
+        "chosen_code": {
+          "normalized": "students = [\n    (\"An\", 20, 3.2),\n    (\"Binh\", 21, 3.8),\n    (\"Chi\", 19, 3.5)\n]\n\n# sort theo GPA giam dan\nby_gpa = sorted(students, key=lambda s: -s[2])\nprint(by_gpa)\n\n# sort theo ten tang dan\nby_name = sorted(students, key=lambda s: s[0])\nprint(by_name)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ áp dụng phong cách lập trình hàm, như map/filter/lambda.",
+        "pedagogical_tags": [
+          "functional_style_example",
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "add = lambda a, b: a + b\nprint(add(2, 3))",
+        "chosen_code": {
+          "normalized": "add = lambda a, b: a + b\nprint(add(2, 3))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Ví dụ áp dụng phong cách lập trình hàm, như map/filter/lambda.",
+        "pedagogical_tags": [
+          "basic_example",
+          "functional_style_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng lambda cho các hàm một dòng đơn giản. Nếu logic dài, hãy dùng def và đặt tên hàm. Không lạm dụng lambda khiến code khó đọc."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lạm dụng lambda cho logic phức tạp; dùng lambda thay vì định nghĩa hàm đặt tên rõ ràng."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Hàm lambda là hàm ẩn danh, thường dùng cho các hàm ngắn, truyền vào hàm khác như map, filter, sort."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

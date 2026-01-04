@@ -1,0 +1,81 @@
+{
+  "topic": "Generators",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Generator là hàm dùng từ khóa yield để trả về từng giá trị một, thay vì trả về toàn bộ list. Thích hợp cho dữ liệu lớn."
+      },
+      {
+        "summary": "Generator chỉ sinh giá trị khi cần (lazy evaluation), giúp tiết kiệm bộ nhớ."
+      },
+      {
+        "summary": "yield from cho phép một generator ủy thác việc sinh giá trị cho generator khác một cách gọn gàng."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "def count_up_to(n):\n    i = 1\n    while i <= n:\n        yield i\n        i += 1\n\nfor num in count_up_to(3):\n    print(num)",
+        "chosen_code": {
+          "normalized": "def count_up_to(n):\n    i = 1\n    while i <= n:\n        yield i\n        i += 1\n\nfor num in count_up_to(3):\n    print(num)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "intermediate_example",
+          "io_example",
+          "loop"
+        ]
+      },
+      {
+        "code": "def read_numbers():\n    for i in range(10):\n        yield i\n\ndef square(nums):\n    for n in nums:\n        yield n * n\n\ndef filter_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            yield n\n\nnumbers = read_numbers()\nsquares = square(numbers)\nevans = filter_even(squares)\n\nfor x in evans:\n    print(x)",
+        "chosen_code": {
+          "normalized": "def read_numbers():\n    for i in range(10):\n        yield i\n\ndef square(nums):\n    for n in nums:\n        yield n * n\n\ndef filter_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            yield n\n\nnumbers = read_numbers()\nsquares = square(numbers)\nevans = filter_even(squares)\n\nfor x in evans:\n    print(x)"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học đã có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Trong ví dụ có sử dụng vòng lặp để lặp lại thao tác.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "function_definition",
+          "if_statement",
+          "io_example",
+          "loop"
+        ]
+      },
+      {
+        "code": "gen = (x * x for x in range(1000000))\nprint(next(gen))\nprint(next(gen))",
+        "chosen_code": {
+          "normalized": "gen = (x * x for x in range(1000000))\nprint(next(gen))\nprint(next(gen))"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ sử dụng comprehension để viết code ngắn gọn hơn.",
+        "pedagogical_tags": [
+          "comprehension",
+          "comprehension_example",
+          "intermediate_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng generator khi dữ liệu lớn hoặc vô hạn. Tránh chuyển generator thành list nếu không cần. Kết hợp generators thành pipeline xử lý tuần tự. Ghi rõ trong docstring nếu hàm trả về generator."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Dùng generator nhưng lại ép thành list, mất lợi ích tiết kiệm bộ nhớ; quên rằng generator chỉ duyệt được một lần."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Generator là hàm dùng từ khóa yield để trả về từng giá trị một, thay vì trả về toàn bộ list. Thích hợp cho dữ liệu lớn."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

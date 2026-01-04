@@ -1,0 +1,121 @@
+{
+  "topic": "Type Hints",
+  "sections": [
+    {
+      "id": "th_intro",
+      "title": "Type hints là gì?",
+      "text": "Type hints cho phép chú thích kiểu dữ liệu cho biến, tham số và giá trị trả về, giúp công cụ kiểm tra kiểu và IDE hỗ trợ tốt hơn.",
+      "code_blocks": [
+        "def add(a: int, b: int) -> int:\n    return a + b"
+      ]
+    },
+    {
+      "id": "th_collections",
+      "title": "Type hints cho collections",
+      "text": "Module typing cung cấp List, Dict, Tuple, Optional,... để chú thích kiểu cho cấu trúc dữ liệu phức tạp.",
+      "code_blocks": [
+        "from typing import List, Dict\n\nscores: Dict[str, List[int]] = {\n    \"An\": [8, 9],\n    \"Binh\": [7, 8]\n}"
+      ]
+    },
+    {
+      "id": "th_optional",
+      "title": "Optional và Union",
+      "text": "Optional[T] là cách viết tắt của Union[T, None]. Dùng khi giá trị có thể là None.",
+      "code_blocks": [
+        "from typing import Optional, Union\n\ndef find_user(id: int) -> Optional[str]:\n    if id == 1:\n        return \"An\"\n    return None\n\nUserId = Union[int, str]\n\ndef get_user(id: UserId) -> str:\n    return f\"User {id}\""
+      ]
+    },
+
+    {
+      "id": "th_builtin_generics_pep585",
+      "title": "Kiểu generic tích hợp (PEP 585): list[int], dict[str, int]",
+      "text": "Từ Python 3.9, có thể dùng kiểu generic trực tiếp mà không cần import List, Dict,... từ typing.",
+      "code_blocks": [
+        "users: dict[str, int] = {\"An\": 20, \"Binh\": 21}\nnums: list[int] = [1, 2, 3]"
+      ]
+    },
+    {
+      "id": "th_literal",
+      "title": "Literal cho các giá trị cố định",
+      "text": "Literal cho phép giới hạn giá trị hợp lệ của biến vào một tập giá trị cụ thể.",
+      "code_blocks": [
+        "from typing import Literal\n\nRole = Literal[\"admin\", \"user\", \"guest\"]\n\ndef set_role(role: Role) -> None:\n    print(\"Role:\", role)\n\nset_role(\"admin\")"
+      ]
+    },
+    {
+      "id": "th_typed_dict",
+      "title": "TypedDict — dict có schema kiểu tĩnh",
+      "text": "TypedDict cho phép mô tả cấu trúc của dictionary, hữu ích cho dữ liệu JSON.",
+      "code_blocks": [
+        "from typing import TypedDict\n\nclass User(TypedDict):\n    name: str\n    age: int\n\nu: User = {\"name\": \"An\", \"age\": 20}"
+      ]
+    },
+    {
+      "id": "th_protocol",
+      "title": "Protocol và duck typing nâng cao",
+      "text": "Protocol cho phép khai báo giao diện dựa trên hành vi (giống duck typing), không cần kế thừa.",
+      "code_blocks": [
+        "from typing import Protocol\n\nclass Greeter(Protocol):\n    def greet(self) -> str:\n        ...\n\nclass Person:\n    def greet(self) -> str:\n        return \"Hello!\"\n\np: Greeter = Person()  # hop le do co ham greet"
+      ]
+    },
+    {
+      "id": "th_callable",
+      "title": "Chú thích kiểu cho hàm callback bằng Callable",
+      "text": "Callable mô tả kiểu của hàm được truyền vào hàm khác.",
+      "code_blocks": [
+        "from typing import Callable\n\ndef apply(op: Callable[[int, int], int], a: int, b: int) -> int:\n    return op(a, b)\n\nprint(apply(lambda x, y: x + y, 3, 4))"
+      ]
+    },
+    {
+      "id": "th_overload",
+      "title": "Overload hàm với typing.overload",
+      "text": "overload giúp khai báo nhiều kiểu đầu vào/đầu ra cho cùng một hàm.",
+      "code_blocks": [
+        "from typing import overload, Union\n\n@overload\ndef square(x: int) -> int: ...\n@overload\ndef square(x: float) -> float: ...\n\ndef square(x: Union[int, float]) -> Union[int, float]:\n    return x * x\n\nprint(square(5))\nprint(square(3.14))"
+      ]
+    },
+    {
+      "id": "th_generics",
+      "title": "Generics cho class và hàm",
+      "text": "Generics cho phép tạo lớp/hàm hoạt động với nhiều kiểu dữ liệu khác nhau.",
+      "code_blocks": [
+        "from typing import TypeVar, Generic\n\nT = TypeVar('T')\n\nclass Box(Generic[T]):\n    def __init__(self, value: T):\n        self.value = value\n\nb1 = Box(123)\nb2 = Box(\"hello\")\nprint(b1.value, b2.value)"
+      ]
+    },
+    {
+      "id": "th_final",
+      "title": "Final: biến bất biến, class không được kế thừa",
+      "text": "Final giúp ngăn ghi đè hoặc kế thừa, hữu ích trong API ổn định.",
+      "code_blocks": [
+        "from typing import Final, final\n\nPI: Final = 3.14\n\n@final\nclass Config:\n    pass"
+      ]
+    },
+    {
+      "id": "th_type_alias",
+      "title": "Type alias và NewType",
+      "text": "Type alias giúp đặt tên kiểu dài. NewType tạo kiểu mới phân biệt ở mức type checker.",
+      "code_blocks": [
+        "from typing import NewType\n\nUserId = NewType('UserId', int)\n\ndef get_user(id: UserId) -> str:\n    return f\"User {id}\"\n\nprint(get_user(UserId(10)))"
+      ]
+    },
+
+    {
+      "id": "th_common_pitfalls",
+      "title": "Lỗi thường gặp với type hints",
+      "text": "Nhầm lẫn giữa thời gian chạy và thời gian kiểm tra kiểu; ghi type hints nhưng không dùng công cụ kiểm tra; type hints quá phức tạp gây rối.",
+      "code_blocks": []
+    },
+    {
+      "id": "th_summary",
+      "title": "Tóm tắt Type Hints",
+      "text": "Type hints không thay đổi cách Python chạy code, nhưng giúp code rõ ràng hơn và hỗ trợ phát hiện lỗi sớm.",
+      "code_blocks": []
+    },
+    {
+      "id": "th_best_practices",
+      "title": "Best Practices cho Type Hints",
+      "text": "Bắt đầu từ những hàm public. Dùng Optional cho giá trị có thể là None. Không lạm dụng type hints quá phức tạp. Kết hợp với mypy hoặc pyright để kiểm tra.",
+      "code_blocks": []
+    }
+  ]
+}

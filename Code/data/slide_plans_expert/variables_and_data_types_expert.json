@@ -1,0 +1,84 @@
+{
+  "topic": "Variables and Data Types",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Biến (variable) là tên dùng để tham chiếu đến một giá trị được lưu trong bộ nhớ, giúp chúng ta gắn nhãn cho dữ liệu trong chương trình."
+      },
+      {
+        "summary": "Trong Python, không cần khai báo kiểu trước; kiểu dữ liệu được xác định động dựa trên giá trị gán cho biến (dynamic typing)."
+      },
+      {
+        "summary": "Một số kiểu dữ liệu cơ bản trong Python gồm: số nguyên (int), số thực (float), chuỗi (str), bool (True/False) và cấu trúc như list, tuple, dict."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "x = 10        # int\ny = 3.14      # float\nname = \"Alice\"  # str\nis_active = True  # bool\n\nprint(x, y, name, is_active)",
+        "chosen_code": {
+          "normalized": "x = 10\ny = 3.14\nname = \"Alice\"\nis_active = True\n\nprint(x, y, name, is_active)"
+        },
+        "summary": "Ví dụ gán giá trị cho các biến với nhiều kiểu dữ liệu cơ bản khác nhau và in chúng ra màn hình.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "a = 5\nprint(type(a))\n\na = \"five\"  # a giờ là str\nprint(type(a))",
+        "chosen_code": {
+          "normalized": "a = 5\nprint(type(a))\n\na = \"five\"\nprint(type(a))"
+        },
+        "summary": "Ví dụ minh họa dynamic typing trong Python: cùng một biến có thể tham chiếu đến các giá trị với kiểu dữ liệu khác nhau.",
+        "pedagogical_tags": [
+          "intermediate_example"
+        ]
+      },
+      {
+        "code": "x = 10\nx = x + 1\nprint(\"Giá trị mới của x là\", x)",
+        "chosen_code": {
+          "normalized": "x = 10\nx = x + 1\nprint(\"Giá trị mới của x là\", x)"
+        },
+        "summary": "Ví dụ thể hiện cách cập nhật giá trị của một biến dựa trên giá trị hiện tại của chính nó.",
+        "pedagogical_tags": [
+          "basic_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Đặt tên biến rõ nghĩa, sử dụng tiếng Anh nhất quán và theo phong cách snake_case, ví dụ: total_price, student_name."
+      },
+      {
+        "summary": "Không lạm dụng tên biến quá ngắn hoặc chung chung như a, b, data, vì sẽ làm mã khó đọc và khó bảo trì."
+      },
+      {
+        "summary": "Hiểu rõ kiểu dữ liệu của biến để tránh lỗi logic, đặc biệt khi làm việc với phép toán số học và nối chuỗi."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Nhầm lẫn giữa str và số, ví dụ cố gắng cộng chuỗi với số mà không chuyển kiểu, dẫn đến TypeError."
+      },
+      {
+        "summary": "Dùng tên biến trùng với từ khóa hoặc tên hàm built-in của Python (như list, str, sum) làm che khuất chức năng gốc."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Biến là nhãn cho dữ liệu trong bộ nhớ và Python hỗ trợ nhiều kiểu dữ liệu cơ bản như int, float, str và bool."
+      },
+      {
+        "summary": "Python sử dụng dynamic typing, do đó cùng một biến có thể mang nhiều kiểu khác nhau tùy thuộc vào giá trị được gán."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Tham khảo phần Built-in Types trong tài liệu Python chính thức để tìm hiểu chi tiết về các kiểu dữ liệu và hành vi của chúng."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

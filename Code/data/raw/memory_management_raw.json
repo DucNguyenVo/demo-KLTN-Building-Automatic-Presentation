@@ -1,0 +1,119 @@
+{
+  "topic": "Memory Management",
+  "sections": [
+    {
+      "id": "mem_intro",
+      "title": "Quản lý bộ nhớ trong Python",
+      "text": "Python quản lý bộ nhớ tự động bằng bộ gom rác (garbage collector) và đếm tham chiếu (reference counting).",
+      "code_blocks": []
+    },
+    {
+      "id": "mem_refs",
+      "title": "Reference counting",
+      "text": "Mỗi đối tượng có một bộ đếm tham chiếu. Khi đếm về 0, đối tượng được giải phóng.",
+      "code_blocks": [
+        "import sys\n\nx = []\nprint(sys.getrefcount(x))\ny = x\nprint(sys.getrefcount(x))"
+      ]
+    },
+    {
+      "id": "mem_gc",
+      "title": "Garbage collector",
+      "text": "Garbage collector xử lý các vòng tham chiếu (các đối tượng tham chiếu lẫn nhau).",
+      "code_blocks": [
+        "import gc\n\ngc.collect()  # yeu cau GC quet"
+      ]
+    },
+    {
+      "id": "mem_weakref",
+      "title": "weakref và tránh giữ tham chiếu không cần thiết",
+      "text": "weakref cho phép giữ tham chiếu mà không ngăn GC thu gom đối tượng.",
+      "code_blocks": [
+        "import weakref\n\nclass Data:\n    pass\n\nobj = Data()\nref = weakref.ref(obj)\nprint(ref())  # co doi tuong\n\ndel obj\nprint(ref())  # None, doi tuong da bi giai phong"
+      ]
+    },
+
+    {
+      "id": "mem_id_interning",
+      "title": "Object identity và interning",
+      "text": "Python tối ưu bộ nhớ bằng cách dùng chung một số đối tượng bất biến (như small integers và string literals).",
+      "code_blocks": [
+        "a = 256\nb = 256\nprint(a is b)  # True do integer caching\n\nx = \"hello\"\ny = \"hello\"\nprint(x is y)  # True trong CPython do string interning"
+      ]
+    },
+    {
+      "id": "mem_mutable_vs_immutable",
+      "title": "Mutable vs immutable và ảnh hưởng đến bộ nhớ",
+      "text": "Thay đổi object mutable không tạo object mới, nhưng thay đổi object immutable tạo object mới.",
+      "code_blocks": [
+        "a = 10\nprint(id(a))  # immutable\n\na += 1\nprint(id(a))  # tao object moi\n\nlst = [1, 2, 3]\nprint(id(lst))\nlst.append(4)\nprint(id(lst))  # mutable nen giu nguyen"
+      ]
+    },
+    {
+      "id": "mem_copy_deepcopy",
+      "title": "Copy vs deepcopy",
+      "text": "Shallow copy chỉ sao chép cấp đầu, còn deepcopy sao chép toàn bộ cấu trúc con.",
+      "code_blocks": [
+        "import copy\n\na = [[1, 2], [3, 4]]\nb = copy.copy(a)\nc = copy.deepcopy(a)\n\nb[0][0] = 9\nprint(a)  # bi anh huong\nprint(c)  # deepcopy khong bi anh huong"
+      ]
+    },
+    {
+      "id": "mem_circular_refs",
+      "title": "Vòng tham chiếu và GC xử lý",
+      "text": "Vòng tham chiếu không thể giải phóng chỉ bằng reference counting, cần GC can thiệp.",
+      "code_blocks": [
+        "import gc\n\na = {}\nb = {}\na['ref'] = b\nb['ref'] = a\n\n# Cat bo tham chieu ngoai\n_del = a\n_del = b\n\ngc.collect()"
+      ]
+    },
+    {
+      "id": "mem_slots",
+      "title": "__slots__ và tối ưu bộ nhớ",
+      "text": "Dùng __slots__ giúp Python không tạo __dict__ cho mỗi đối tượng, giảm bộ nhớ khi tạo nhiều instance.",
+      "code_blocks": [
+        "class Point:\n    __slots__ = ('x', 'y')\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(3, 4)\nprint(p.x, p.y)"
+      ]
+    },
+    {
+      "id": "mem_generator_saving_memory",
+      "title": "Generators giúp tiết kiệm bộ nhớ",
+      "text": "Thay vì tạo list lớn, dùng generator sinh từng phần tử khi cần.",
+      "code_blocks": [
+        "# List (ton RAM)\nnums = [x * x for x in range(1000000)]\n\n# Generator (tiet kiem bo nho)\ngen = (x * x for x in range(1000000))\nprint(next(gen))"
+      ]
+    },
+    {
+      "id": "mem_large_file_streaming",
+      "title": "Đọc file lớn theo streaming",
+      "text": "Đọc file từng dòng giúp tránh tải toàn bộ file vào bộ nhớ.",
+      "code_blocks": [
+        "def read_large(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        for line in f:\n            yield line\n\nfor line in read_large('data.txt'):\n    print(line.strip())"
+      ]
+    },
+    {
+      "id": "mem_profile_tools",
+      "title": "Dùng tracemalloc để phân tích bộ nhớ",
+      "text": "tracemalloc giúp theo dõi việc cấp phát bộ nhớ, hữu ích khi debug rò rỉ.",
+      "code_blocks": [
+        "import tracemalloc\n\ntracemalloc.start()\n\ndata = [x for x in range(10000)]\n\ncurrent, peak = tracemalloc.get_traced_memory()\nprint('Current:', current, 'Peak:', peak)\n\ntracemalloc.stop()"
+      ]
+    },
+
+    {
+      "id": "mem_common_pitfalls",
+      "title": "Lỗi thường gặp với memory management",
+      "text": "Giữ tham chiếu đến đối tượng không cần thiết làm tăng bộ nhớ; tạo vòng tham chiếu lớn; không giải phóng tài nguyên ngoài bộ nhớ quản lý của Python (file, socket).",
+      "code_blocks": []
+    },
+    {
+      "id": "mem_summary",
+      "title": "Tóm tắt Memory Management",
+      "text": "Hiểu cơ bản về quản lý bộ nhớ giúp viết code tiết kiệm tài nguyên và dễ debug các lỗi rò rỉ.",
+      "code_blocks": []
+    },
+    {
+      "id": "mem_best_practices",
+      "title": "Best Practices cho Memory Management",
+      "text": "Giải phóng tham chiếu không cần thiết. Dùng context manager cho tài nguyên ngoài. Tránh giữ các cấu trúc dữ liệu khổng lồ trong suốt vòng đời chương trình. Dùng công cụ profiling để phân tích khi cần.",
+      "code_blocks": []
+    }
+  ]
+}

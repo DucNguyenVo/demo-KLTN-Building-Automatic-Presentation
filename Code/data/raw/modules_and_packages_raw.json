@@ -1,0 +1,119 @@
+{
+  "topic": "Modules and Packages",
+  "sections": [
+    {
+      "id": "mod_intro",
+      "title": "Module và package là gì?",
+      "text": "Module là một file .py chứa code Python. Package là thư mục chứa nhiều module, thường có file __init__.py.",
+      "code_blocks": []
+    },
+    {
+      "id": "mod_import",
+      "title": "Import module",
+      "text": "Dùng import để sử dụng hàm, lớp từ module khác.",
+      "code_blocks": [
+        "import math\n\nprint(math.sqrt(16))"
+      ]
+    },
+    {
+      "id": "mod_from_import",
+      "title": "from ... import ...",
+      "text": "Có thể import trực tiếp một hàm/lớp từ module.",
+      "code_blocks": [
+        "from math import sqrt\n\nprint(sqrt(25))"
+      ]
+    },
+    {
+      "id": "mod_package_structure",
+      "title": "Cấu trúc package",
+      "text": "Package giúp tổ chức nhiều module theo thư mục, hỗ trợ tách logic theo chức năng.",
+      "code_blocks": [
+        "# mypackage/__init__.py\n# mypackage/utils.py\n\n# from mypackage import utils"
+      ]
+    },
+
+    {
+      "id": "mod_alias_import",
+      "title": "Import bằng alias (as)",
+      "text": "Alias giúp đặt tên ngắn hơn hoặc tránh xung đột tên.",
+      "code_blocks": [
+        "import numpy as np\n\narr = np.array([1, 2, 3])\nprint(arr)"
+      ]
+    },
+    {
+      "id": "mod_relative_import",
+      "title": "Relative import trong package",
+      "text": "Relative import (import theo dấu .) dùng trong package để truy cập module cùng cấp.",
+      "code_blocks": [
+        "# mypkg/\n#   __init__.py\n#   utils.py\n#   handlers/\n#       __init__.py\n#       user.py\n\n# Trong user.py\n# from .. import utils\n# from .payments import process_payment"
+      ]
+    },
+    {
+      "id": "mod_reloading",
+      "title": "Reload module khi phát triển",
+      "text": "Dùng importlib.reload để tải lại module mà không cần restart Python.",
+      "code_blocks": [
+        "import mymodule\nimport importlib\n\n# sua file mymodule.py -> reload\nimportlib.reload(mymodule)"
+      ]
+    },
+    {
+      "id": "mod_exec_import_time",
+      "title": "Code thực thi khi module được import",
+      "text": "Mọi câu lệnh cấp cao trong module đều được chạy khi import, cần cẩn thận tránh side-effects.",
+      "code_blocks": [
+        "# mymodule.py\nprint(\"Module dang duoc import...\")\n\ndef foo():\n    return \"ok\"\n\n# main.py\n# import mymodule  # se in ra thong bao ngay lap tuc"
+      ]
+    },
+    {
+      "id": "mod_all",
+      "title": "Sử dụng __all__ để kiểm soát export",
+      "text": "__all__ quyết định các tên sẽ được import khi dùng from module import *.",
+      "code_blocks": [
+        "# trong mymodule.py\n__all__ = [\"foo\", \"bar\"]\n\ndef foo(): pass\n\ndef bar(): pass\n\ndef secret(): pass\n\n# from mymodule import *  # chi import foo va bar"
+      ]
+    },
+    {
+      "id": "mod_namespace_package",
+      "title": "Namespace packages (PEP 420)",
+      "text": "Namespace package cho phép chia một package thành nhiều thư mục mà KHÔNG cần __init__.py.",
+      "code_blocks": [
+        "# cau truc\n# analytics/\n#   metrics/\n#       stats.py\n# analytics_more/\n#   metrics/\n#       extra.py\n\n# ca hai metrics/ hop lai thanh analytics.metrics"
+      ]
+    },
+    {
+      "id": "mod_src_layout",
+      "title": "Tổ chức dự án kiểu 'src layout'",
+      "text": "Cách hiện đại: đặt source code vào thư mục src/, giúp tránh import nhầm từ working directory.",
+      "code_blocks": [
+        "# cau truc\n# project/\n#   src/\n#       mypkg/\n#           __init__.py\n#           core.py\n#   tests/\n\n# import trong code\n# from mypkg import core"
+      ]
+    },
+    {
+      "id": "mod_pkg_resources",
+      "title": "Đọc file tài nguyên trong package",
+      "text": "Dùng importlib.resources để đọc dữ liệu đóng gói trong package.",
+      "code_blocks": [
+        "import importlib.resources as res\n\n# file data.txt nam trong package mypkg\ndata = res.read_text(\"mypkg\", \"data.txt\")\nprint(data)"
+      ]
+    },
+
+    {
+      "id": "mod_common_pitfalls",
+      "title": "Lỗi thường gặp với modules/packages",
+      "text": "Lỗi import vòng tròn; đặt tên module trùng với thư viện chuẩn; không cấu hình PYTHONPATH đúng.",
+      "code_blocks": []
+    },
+    {
+      "id": "mod_summary",
+      "title": "Tóm tắt Modules and Packages",
+      "text": "Modules và Packages giúp chia nhỏ dự án, tái sử dụng code và quản lý phụ thuộc dễ dàng hơn.",
+      "code_blocks": []
+    },
+    {
+      "id": "mod_best_practices",
+      "title": "Best Practices cho Modules and Packages",
+      "text": "Đặt tên module ngắn, chữ thường. Tổ chức package theo chức năng. Tránh import vòng tròn. Tách rõ code thư viện và code ứng dụng.",
+      "code_blocks": []
+    }
+  ]
+}

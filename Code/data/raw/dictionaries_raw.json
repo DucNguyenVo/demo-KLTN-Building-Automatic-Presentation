@@ -1,0 +1,120 @@
+{
+  "topic": "Dictionaries",
+  "sections": [
+    {
+      "id": "dict_intro",
+      "title": "Khái niệm dictionary",
+      "text": "Dictionary là cấu trúc dữ liệu ánh xạ giữa khóa (key) và giá trị (value). Khóa thường là kiểu bất biến như chuỗi hoặc số.",
+      "code_blocks": [
+        "student = {\n    \"name\": \"An\",\n    \"age\": 20,\n    \"major\": \"CS\"\n}\n\nprint(student)"
+      ]
+    },
+    {
+      "id": "dict_access",
+      "title": "Truy cập và cập nhật giá trị",
+      "text": "Truy cập giá trị bằng khóa. Gán vào một khóa để cập nhật hoặc tạo cặp key-value mới.",
+      "code_blocks": [
+        "student = {\"name\": \"An\", \"age\": 20}\nprint(student[\"name\"])\n\nstudent[\"age\"] = 21\nstudent[\"gpa\"] = 3.5\nprint(student)"
+      ]
+    },
+    {
+      "id": "dict_methods",
+      "title": "Các phương thức hữu ích",
+      "text": "Một số phương thức hữu ích: keys, values, items, get, pop.",
+      "code_blocks": [
+        "student = {\"name\": \"An\", \"age\": 21, \"gpa\": 3.5}\n\nprint(student.keys())\nprint(student.values())\n\nfor key, value in student.items():\n    print(key, \"->\", value)\n\nage = student.get(\"age\", 0)\nprint(\"Age:\", age)"
+      ]
+    },
+    {
+      "id": "dict_nesting",
+      "title": "Dictionary lồng nhau",
+      "text": "Dictionary có thể chứa dictionary khác, hữu ích khi biểu diễn dữ liệu dạng cấu trúc.",
+      "code_blocks": [
+        "students = {\n    \"sv1\": {\"name\": \"An\", \"age\": 20},\n    \"sv2\": {\"name\": \"Binh\", \"age\": 21}\n}\n\nprint(students[\"sv1\"][\"name\"])"
+      ]
+    },
+
+    {
+      "id": "dict_iterate",
+      "title": "Duyệt dictionary",
+      "text": "Có thể duyệt theo keys, values, hoặc cả hai bằng items().",
+      "code_blocks": [
+        "data = {\"a\": 1, \"b\": 2, \"c\": 3}\n\nfor key in data:\n    print(\"Key:\", key)\n\nfor value in data.values():\n    print(\"Value:\", value)\n\nfor key, value in data.items():\n    print(key, \"->\", value)"
+      ]
+    },
+    {
+      "id": "dict_comprehension",
+      "title": "Dictionary comprehension",
+      "text": "Dictionary comprehension giúp tạo dictionary nhanh và gọn hơn.",
+      "code_blocks": [
+        "squared = {x: x*x for x in range(5)}\nprint(squared)\n\nfiltered = {k: v for k, v in squared.items() if v % 2 == 0}\nprint(filtered)"
+      ]
+    },
+    {
+      "id": "dict_merge_update",
+      "title": "Gộp dictionary",
+      "text": "Có thể gộp dictionary bằng update hoặc toán tử | (Python 3.9+).",
+      "code_blocks": [
+        "a = {\"x\": 1, \"y\": 2}\nb = {\"y\": 10, \"z\": 3}\n\nmerged1 = a.copy()\nmerged1.update(b)\nprint(merged1)\n\nmerged2 = a | b  # Python 3.9+\nprint(merged2)"
+      ]
+    },
+    {
+      "id": "dict_fromkeys_default",
+      "title": "Tạo dictionary với fromkeys",
+      "text": "Dùng fromkeys để tạo dictionary nhanh, đặc biệt cho các cấu trúc mặc định.",
+      "code_blocks": [
+        "keys = [\"a\", \"b\", \"c\"]\n\nempty = dict.fromkeys(keys)\nprint(empty)\n\nwith_default = dict.fromkeys(keys, 0)\nprint(with_default)"
+      ]
+    },
+    {
+      "id": "dict_inversion",
+      "title": "Đảo key và value",
+      "text": "Có thể đảo key–value bằng dict comprehension. Lưu ý value phải hashable.",
+      "code_blocks": [
+        "data = {\"a\": 1, \"b\": 2, \"c\": 3}\n\ninverted = {v: k for k, v in data.items()}\nprint(inverted)"
+      ]
+    },
+    {
+      "id": "dict_counter_like",
+      "title": "Dùng dictionary để đếm tần suất",
+      "text": "Dictionary giúp đếm số lần xuất hiện của từng phần tử.",
+      "code_blocks": [
+        "items = [\"a\", \"b\", \"a\", \"c\", \"b\", \"a\"]\n\nfreq = {}\nfor x in items:\n    freq[x] = freq.get(x, 0) + 1\n\nprint(freq)"
+      ]
+    },
+    {
+      "id": "dict_unpacking",
+      "title": "Unpacking dictionary bằng **",
+      "text": "Dùng ** để truyền dictionary vào hàm hoặc gộp dictionaries.",
+      "code_blocks": [
+        "def show(x, y, z):\n    print(x, y, z)\n\ndata = {\"x\": 1, \"y\": 2, \"z\": 3}\n\nshow(**data)"
+      ]
+    },
+    {
+      "id": "dict_safe_access",
+      "title": "Truy cập an toàn tránh KeyError",
+      "text": "Sử dụng get hoặc toán tử in để kiểm tra khóa trước khi truy cập.",
+      "code_blocks": [
+        "data = {\"name\": \"An\", \"age\": 20}\n\n# dùng get\nprint(data.get(\"gpa\", \"Khong co GPA\"))\n\n# dùng in\nif \"age\" in data:\n    print(\"Age:\", data[\"age\"])"
+      ]
+    },
+    {
+      "id": "dict_common_pitfalls",
+      "title": "Lỗi thường gặp với dictionary",
+      "text": "Lỗi thường gặp: truy cập khóa không tồn tại gây KeyError; nhầm lẫn giữa keys và values; giả định thứ tự phần tử trong các phiên bản Python cũ.",
+      "code_blocks": []
+    },
+    {
+      "id": "dict_summary",
+      "title": "Tóm tắt Dictionaries",
+      "text": "Dictionaries cho phép ánh xạ khóa–giá trị linh hoạt. Biết cách truy cập, cập nhật và lồng dictionary là nền tảng cho nhiều bài toán thực tế.",
+      "code_blocks": []
+    },
+    {
+      "id": "dict_best_practices",
+      "title": "Best Practices cho Dictionaries",
+      "text": "Dùng get khi không chắc khóa tồn tại. Chọn khóa rõ nghĩa, ổn định. Tránh dùng các kiểu có thể thay đổi làm khóa. Dùng items khi cần cả khóa và giá trị. Khi dữ liệu phức tạp, cân nhắc lồng dictionary có cấu trúc.",
+      "code_blocks": []
+    }
+  ]
+}

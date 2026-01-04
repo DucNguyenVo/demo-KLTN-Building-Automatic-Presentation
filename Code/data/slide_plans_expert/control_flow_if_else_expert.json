@@ -1,0 +1,88 @@
+{
+  "topic": "Control Flow (If-Else)",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Cấu trúc điều khiển if/elif/else cho phép chương trình ra quyết định dựa trên điều kiện đúng hoặc sai."
+      },
+      {
+        "summary": "Một khối if gồm từ khóa if, biểu thức điều kiện và một khối lệnh thụt vào sẽ được thực thi nếu điều kiện là True."
+      },
+      {
+        "summary": "Có thể dùng elif để kiểm tra các điều kiện bổ sung và else cho trường hợp còn lại khi không điều kiện nào ở trên đúng."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "x = 10\nif x > 0:\n    print(\"x là số dương\")",
+        "chosen_code": {
+          "normalized": "x = 10\nif x > 0:\n    print(\"x là số dương\")"
+        },
+        "summary": "Ví dụ đơn giản sử dụng if để kiểm tra một điều kiện và in thông báo tương ứng.",
+        "pedagogical_tags": [
+          "basic_example",
+          "if_statement",
+          "io_example"
+        ]
+      },
+      {
+        "code": "score = 75\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelif score >= 70:\n    grade = \"C\"\nelse:\n    grade = \"D\"\n\nprint(\"Điểm chữ:\", grade)",
+        "chosen_code": {
+          "normalized": "score = 75\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelif score >= 70:\n    grade = \"C\"\nelse:\n    grade = \"D\"\n\nprint(\"Điểm chữ:\", grade)"
+        },
+        "summary": "Ví dụ minh họa chuỗi if/elif/else để phân loại điểm số thành các mức điểm chữ.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "if_statement",
+          "io_example"
+        ]
+      },
+      {
+        "code": "is_logged_in = True\nmessage = \"Welcome\" if is_logged_in else \"Please log in\"\nprint(message)",
+        "chosen_code": {
+          "normalized": "is_logged_in = True\nmessage = \"Welcome\" if is_logged_in else \"Please log in\"\nprint(message)"
+        },
+        "summary": "Ví dụ sử dụng biểu thức điều kiện (ternary operator) để gán giá trị cho biến dựa trên điều kiện.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "if_statement"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Giữ điều kiện if rõ ràng, tránh lồng ghép quá nhiều điều kiện phức tạp trong một biểu thức duy nhất."
+      },
+      {
+        "summary": "Sử dụng elif thay vì nhiều if rời rạc khi các điều kiện loại trừ lẫn nhau để tránh kiểm tra dư thừa."
+      },
+      {
+        "summary": "Đặt dấu ngoặc và chia nhỏ biểu thức để tăng tính dễ đọc nếu điều kiện chứa nhiều toán tử logic."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Nhầm lẫn giữa toán tử gán (=) và so sánh (==), đặc biệt với người mới chuyển từ các ngôn ngữ khác."
+      },
+      {
+        "summary": "Quên thụt lề đúng trong khối if/else dẫn đến lỗi IndentationError hoặc hành vi không như mong đợi."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Cấu trúc if/elif/else là công cụ cơ bản để điều khiển luồng thực thi dựa trên điều kiện trong Python."
+      },
+      {
+        "summary": "Thiết kế điều kiện rõ ràng và sử dụng elif hợp lý giúp mã dễ đọc và tránh các lỗi logic không cần thiết."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Xem thêm chương về control flow trong tài liệu Python chính thức để tìm hiểu về if, toán tử logic và các mẫu điều kiện nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

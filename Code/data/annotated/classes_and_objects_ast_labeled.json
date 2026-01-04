@@ -1,0 +1,486 @@
+{
+  "topic": "Classes and Objects",
+  "segments": [
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "co_define_class",
+      "content": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\ns = Student(\"An\", 20)\nprint(s.name, s.age)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "co_methods",
+      "content": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def introduce(self):\n        print(f\"Toi la {self.name}, {self.age} tuoi.\")\n\ns = Student(\"An\", 20)\ns.introduce()",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 10,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "co_class_vs_instance_attr",
+      "content": "class Counter:\n    count = 0\n\n    def __init__(self):\n        Counter.count += 1\n\nc1 = Counter()\nc2 = Counter()\nprint(Counter.count)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "co_inheritance",
+      "content": "class Animal:\n    def speak(self):\n        print(\"Con vat keu\")\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Gau gau\")\n\npet = Dog()\npet.speak()",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "co_init_str_repr",
+      "content": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"Product({self.name}, {self.price})\"\n\np = Product(\"Book\", 9.99)\nprint(p)",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 9,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "co_encapsulation",
+      "content": "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self._balance = balance  # thuộc tính nội bộ\n\n    def deposit(self, amount):\n        self._balance += amount\n\n    def withdraw(self, amount):\n        if amount <= self._balance:\n            self._balance -= amount\n        else:\n            print(\"Khong du tien\")\n\n    def get_balance(self):\n        return self._balance\n\nacc = BankAccount(\"An\", 100)\nacc.deposit(50)\nprint(acc.get_balance())",
+      "ast_info": {
+        "num_functions": 4,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 8,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 16
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "co_property",
+      "content": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    @property\n    def area(self):\n        return self.width * self.height\n\nr = Rectangle(3, 4)\nprint(r.area)",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 8,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "co_class_static_methods",
+      "content": "class Student:\n    school = \"PTTH A\"\n\n    def __init__(self, name):\n        self.name = name\n\n    @classmethod\n    def change_school(cls, new_school):\n        cls.school = new_school\n\n    @staticmethod\n    def is_valid_age(age):\n        return 6 <= age <= 18\n\nprint(Student.is_valid_age(10))\nStudent.change_school(\"PTTH B\")\nprint(Student.school)",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 7,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_19",
+      "type": "code",
+      "source_section": "co_super_init",
+      "content": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Employee(Person):\n    def __init__(self, name, salary):\n        super().__init__(name)\n        self.salary = salary\n\nemp = Employee(\"An\", 1000)\nprint(emp.name, emp.salary)",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_21",
+      "type": "code",
+      "source_section": "co_composition",
+      "content": "class Engine:\n    def start(self):\n        print(\"Dong co khoi dong\")\n\nclass Car:\n    def __init__(self):\n        self.engine = Engine()\n\n    def start(self):\n        self.engine.start()\n        print(\"Xe chay\")\n\nc = Car()\nc.start()",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 11
+    },
+    {
+      "id": "seg_23",
+      "type": "code",
+      "source_section": "co_dunder_operators",
+      "content": "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\n    def __len__(self):\n        return abs(self.x) + abs(self.y)\n\nv1 = Vector(1, 2)\nv2 = Vector(3, 4)\nv3 = v1 + v2\nprint(v3.x, v3.y)\nprint(len(v3))",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 2,
+        "max_depth": 9,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_25",
+      "type": "code",
+      "source_section": "co_isinstance_issubclass",
+      "content": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\npet = Dog()\nprint(isinstance(pet, Dog))\nprint(isinstance(pet, Animal))\nprint(issubclass(Dog, Animal))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 2,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_27",
+      "type": "code",
+      "source_section": "co_slots",
+      "content": "class Point:\n    __slots__ = (\"x\", \"y\")\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(1, 2)\nprint(p.x, p.y)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "co_intro",
+      "content": "Lớp (class) là bản thiết kế mô tả thuộc tính và hành vi. Đối tượng (object) là thể hiện cụ thể của lớp."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "co_define_class",
+      "content": "Dùng từ khóa class để định nghĩa lớp. Phương thức __init__ được gọi khi tạo đối tượng mới."
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "co_methods",
+      "content": "Phương thức là các hàm định nghĩa bên trong lớp, tham số đầu tiên thường là self để tham chiếu tới đối tượng."
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "co_class_vs_instance_attr",
+      "content": "Thuộc tính lớp được chia sẻ giữa mọi đối tượng, còn thuộc tính đối tượng chỉ thuộc về một đối tượng cụ thể."
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "co_inheritance",
+      "content": "Kế thừa cho phép định nghĩa lớp mới dựa trên lớp cũ, tái sử dụng và mở rộng chức năng."
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "co_init_str_repr",
+      "content": "Ngoài __init__ để khởi tạo đối tượng, ta có thể định nghĩa __str__ hoặc __repr__ để có chuỗi mô tả dễ đọc khi in đối tượng."
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "co_encapsulation",
+      "content": "Quy ước dùng dấu gạch dưới để đánh dấu thuộc tính nội bộ. Không nên truy cập trực tiếp thuộc tính bắt đầu bằng _ từ bên ngoài lớp."
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "co_property",
+      "content": "Decorator @property giúp biến một phương thức thành thuộc tính chỉ đọc hoặc có logic kiểm soát khi truy cập/ghi giá trị."
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "co_class_static_methods",
+      "content": "@classmethod nhận cls và thường dùng để tạo đối tượng theo cách khác nhau. @staticmethod không nhận self hay cls, dùng cho các hàm tiện ích liên quan đến lớp."
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "co_super_init",
+      "content": "super() cho phép gọi lại phương thức của lớp cha, thường dùng trong __init__ để kế thừa và mở rộng khởi tạo."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "co_composition",
+      "content": "Ngoài kế thừa, ta có thể tạo quan hệ has-a bằng cách cho một đối tượng chứa đối tượng khác làm thuộc tính bên trong."
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "co_dunder_operators",
+      "content": "Ta có thể định nghĩa các phương thức đặc biệt như __add__, __len__ để điều khiển hành vi khi dùng toán tử hoặc hàm tích hợp."
+    },
+    {
+      "id": "seg_24",
+      "type": "text",
+      "source_section": "co_isinstance_issubclass",
+      "content": "isinstance dùng để kiểm tra một đối tượng có phải là thể hiện của một lớp (hoặc lớp con) hay không. issubclass kiểm tra quan hệ kế thừa giữa các lớp."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "co_slots",
+      "content": "__slots__ giới hạn các thuộc tính mà đối tượng có thể có, giúp tiết kiệm bộ nhớ khi tạo nhiều đối tượng cùng kiểu."
+    },
+    {
+      "id": "seg_28",
+      "type": "text",
+      "source_section": "co_common_pitfalls",
+      "content": "Lỗi thường gặp: quên self trong phương thức; nhầm lẫn giữa thuộc tính lớp và thuộc tính đối tượng; ghi đè phương thức nhưng quên gọi super khi cần."
+    },
+    {
+      "id": "seg_29",
+      "type": "text",
+      "source_section": "co_summary",
+      "content": "Chủ đề Classes and Objects giúp người học hiểu cách mô hình hóa dữ liệu bằng lớp, tạo đối tượng, sử dụng phương thức và áp dụng kế thừa."
+    },
+    {
+      "id": "seg_30",
+      "type": "text",
+      "source_section": "co_best_practices",
+      "content": "Đặt tên lớp theo danh từ, dùng PascalCase. Để mỗi lớp biểu diễn một khái niệm rõ ràng. Tránh nhồi quá nhiều trách nhiệm vào một lớp. Phân biệt rõ thuộc tính lớp và thuộc tính đối tượng. Dùng kế thừa khi có quan hệ \"là một\", tránh lạm dụng."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "topic": "Classes and Objects",
+  "sections": [
+    {
+      "id": "co_intro",
+      "title": "Lớp và đối tượng là gì?",
+      "text": "Lớp (class) là bản thiết kế mô tả thuộc tính và hành vi. Đối tượng (object) là thể hiện cụ thể của lớp.",
+      "code_blocks": []
+    },
+    {
+      "id": "co_define_class",
+      "title": "Định nghĩa lớp đơn giản",
+      "text": "Dùng từ khóa class để định nghĩa lớp. Phương thức __init__ được gọi khi tạo đối tượng mới.",
+      "code_blocks": [
+        "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\ns = Student(\"An\", 20)\nprint(s.name, s.age)"
+      ]
+    },
+    {
+      "id": "co_methods",
+      "title": "Phương thức của lớp",
+      "text": "Phương thức là các hàm định nghĩa bên trong lớp, tham số đầu tiên thường là self để tham chiếu tới đối tượng.",
+      "code_blocks": [
+        "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def introduce(self):\n        print(f\"Toi la {self.name}, {self.age} tuoi.\")\n\ns = Student(\"An\", 20)\ns.introduce()"
+      ]
+    },
+    {
+      "id": "co_class_vs_instance_attr",
+      "title": "Thuộc tính lớp và thuộc tính đối tượng",
+      "text": "Thuộc tính lớp được chia sẻ giữa mọi đối tượng, còn thuộc tính đối tượng chỉ thuộc về một đối tượng cụ thể.",
+      "code_blocks": [
+        "class Counter:\n    count = 0\n\n    def __init__(self):\n        Counter.count += 1\n\nc1 = Counter()\nc2 = Counter()\nprint(Counter.count)"
+      ]
+    },
+    {
+      "id": "co_inheritance",
+      "title": "Kế thừa",
+      "text": "Kế thừa cho phép định nghĩa lớp mới dựa trên lớp cũ, tái sử dụng và mở rộng chức năng.",
+      "code_blocks": [
+        "class Animal:\n    def speak(self):\n        print(\"Con vat keu\")\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Gau gau\")\n\npet = Dog()\npet.speak()"
+      ]
+    },
+
+    {
+      "id": "co_init_str_repr",
+      "title": "__init__ và __str__ / __repr__",
+      "text": "Ngoài __init__ để khởi tạo đối tượng, ta có thể định nghĩa __str__ hoặc __repr__ để có chuỗi mô tả dễ đọc khi in đối tượng.",
+      "code_blocks": [
+        "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"Product({self.name}, {self.price})\"\n\np = Product(\"Book\", 9.99)\nprint(p)"
+      ]
+    },
+    {
+      "id": "co_encapsulation",
+      "title": "Đóng gói và thuộc tính \"riêng tư\"",
+      "text": "Quy ước dùng dấu gạch dưới để đánh dấu thuộc tính nội bộ. Không nên truy cập trực tiếp thuộc tính bắt đầu bằng _ từ bên ngoài lớp.",
+      "code_blocks": [
+        "class BankAccount:\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self._balance = balance  # thuộc tính nội bộ\n\n    def deposit(self, amount):\n        self._balance += amount\n\n    def withdraw(self, amount):\n        if amount <= self._balance:\n            self._balance -= amount\n        else:\n            print(\"Khong du tien\")\n\n    def get_balance(self):\n        return self._balance\n\nacc = BankAccount(\"An\", 100)\nacc.deposit(50)\nprint(acc.get_balance())"
+      ]
+    },
+    {
+      "id": "co_property",
+      "title": "Thuộc tính với @property",
+      "text": "Decorator @property giúp biến một phương thức thành thuộc tính chỉ đọc hoặc có logic kiểm soát khi truy cập/ghi giá trị.",
+      "code_blocks": [
+        "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    @property\n    def area(self):\n        return self.width * self.height\n\nr = Rectangle(3, 4)\nprint(r.area)"
+      ]
+    },
+    {
+      "id": "co_class_static_methods",
+      "title": "Phân biệt @classmethod và @staticmethod",
+      "text": "@classmethod nhận cls và thường dùng để tạo đối tượng theo cách khác nhau. @staticmethod không nhận self hay cls, dùng cho các hàm tiện ích liên quan đến lớp.",
+      "code_blocks": [
+        "class Student:\n    school = \"PTTH A\"\n\n    def __init__(self, name):\n        self.name = name\n\n    @classmethod\n    def change_school(cls, new_school):\n        cls.school = new_school\n\n    @staticmethod\n    def is_valid_age(age):\n        return 6 <= age <= 18\n\nprint(Student.is_valid_age(10))\nStudent.change_school(\"PTTH B\")\nprint(Student.school)"
+      ]
+    },
+    {
+      "id": "co_super_init",
+      "title": "Dùng super() trong kế thừa",
+      "text": "super() cho phép gọi lại phương thức của lớp cha, thường dùng trong __init__ để kế thừa và mở rộng khởi tạo.",
+      "code_blocks": [
+        "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Employee(Person):\n    def __init__(self, name, salary):\n        super().__init__(name)\n        self.salary = salary\n\nemp = Employee(\"An\", 1000)\nprint(emp.name, emp.salary)"
+      ]
+    },
+    {
+      "id": "co_composition",
+      "title": "Composition (quan hệ has-a)",
+      "text": "Ngoài kế thừa, ta có thể tạo quan hệ has-a bằng cách cho một đối tượng chứa đối tượng khác làm thuộc tính bên trong.",
+      "code_blocks": [
+        "class Engine:\n    def start(self):\n        print(\"Dong co khoi dong\")\n\nclass Car:\n    def __init__(self):\n        self.engine = Engine()\n\n    def start(self):\n        self.engine.start()\n        print(\"Xe chay\")\n\nc = Car()\nc.start()"
+      ]
+    },
+    {
+      "id": "co_dunder_operators",
+      "title": "Nạp chồng toán tử với dunder methods",
+      "text": "Ta có thể định nghĩa các phương thức đặc biệt như __add__, __len__ để điều khiển hành vi khi dùng toán tử hoặc hàm tích hợp.",
+      "code_blocks": [
+        "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\n    def __len__(self):\n        return abs(self.x) + abs(self.y)\n\nv1 = Vector(1, 2)\nv2 = Vector(3, 4)\nv3 = v1 + v2\nprint(v3.x, v3.y)\nprint(len(v3))"
+      ]
+    },
+    {
+      "id": "co_isinstance_issubclass",
+      "title": "Kiểm tra kiểu với isinstance và issubclass",
+      "text": "isinstance dùng để kiểm tra một đối tượng có phải là thể hiện của một lớp (hoặc lớp con) hay không. issubclass kiểm tra quan hệ kế thừa giữa các lớp.",
+      "code_blocks": [
+        "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\npet = Dog()\nprint(isinstance(pet, Dog))\nprint(isinstance(pet, Animal))\nprint(issubclass(Dog, Animal))"
+      ]
+    },
+    {
+      "id": "co_slots",
+      "title": "__slots__ và tối ưu bộ nhớ",
+      "text": "__slots__ giới hạn các thuộc tính mà đối tượng có thể có, giúp tiết kiệm bộ nhớ khi tạo nhiều đối tượng cùng kiểu.",
+      "code_blocks": [
+        "class Point:\n    __slots__ = (\"x\", \"y\")\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(1, 2)\nprint(p.x, p.y)"
+      ]
+    }
+    ,
+    {
+      "id": "co_common_pitfalls",
+      "title": "Lỗi thường gặp với class và object",
+      "text": "Lỗi thường gặp: quên self trong phương thức; nhầm lẫn giữa thuộc tính lớp và thuộc tính đối tượng; ghi đè phương thức nhưng quên gọi super khi cần.",
+      "code_blocks": []
+    },
+    {
+      "id": "co_summary",
+      "title": "Tóm tắt Classes and Objects",
+      "text": "Chủ đề Classes and Objects giúp người học hiểu cách mô hình hóa dữ liệu bằng lớp, tạo đối tượng, sử dụng phương thức và áp dụng kế thừa.",
+      "code_blocks": []
+    },
+    {
+      "id": "co_best_practices",
+      "title": "Best Practices cho Classes and Objects",
+      "text": "Đặt tên lớp theo danh từ, dùng PascalCase. Để mỗi lớp biểu diễn một khái niệm rõ ràng. Tránh nhồi quá nhiều trách nhiệm vào một lớp. Phân biệt rõ thuộc tính lớp và thuộc tính đối tượng. Dùng kế thừa khi có quan hệ \"là một\", tránh lạm dụng.",
+      "code_blocks": []
+    }
+  ]
+}

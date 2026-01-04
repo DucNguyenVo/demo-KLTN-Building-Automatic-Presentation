@@ -1,0 +1,121 @@
+{
+  "topic": "Regular Expressions",
+  "sections": [
+    {
+      "id": "re_intro",
+      "title": "Regular expression là gì?",
+      "text": "Regular expression (regex) là ngôn ngữ mini để mô tả mẫu chuỗi, dùng để tìm kiếm, kiểm tra, tách và thay thế trong text.",
+      "code_blocks": [
+        "import re\n\npattern = r\"\\d+\"\ntext = \"Co 3 con meo va 15 con cho\"\nprint(re.findall(pattern, text))"
+      ]
+    },
+    {
+      "id": "re_basic_patterns",
+      "title": "Các ký tự đặc biệt cơ bản",
+      "text": "Một số ký hiệu thường dùng: \\d (chữ số), \\w (chữ hoặc số), \\s (khoảng trắng), . (bất kỳ ký tự nào), ^, $, *, +, ?. ",
+      "code_blocks": [
+        "import re\n\nprint(re.findall(r\"\\b[A-Z]\\w+\", \"Hello World From Python\"))"
+      ]
+    },
+    {
+      "id": "re_groups",
+      "title": "Nhóm và bắt nhóm (groups)",
+      "text": "Dùng dấu ngoặc () để tạo group, cho phép trích xuất một phần cụ thể trong chuỗi phù hợp với regex.",
+      "code_blocks": [
+        "import re\n\nm = re.search(r\"(\\d{4})-(\\d{2})-(\\d{2})\", \"2024-01-26\")\nif m:\n    year, month, day = m.groups()\n    print(year, month, day)"
+      ]
+    },
+    {
+      "id": "re_substitute",
+      "title": "Thay thế bằng re.sub",
+      "text": "re.sub cho phép thay thế chuỗi con khớp với regex bằng chuỗi mới.",
+      "code_blocks": [
+        "import re\n\ntext = \"So dien thoai: 0987-654-321\"\nnew_text = re.sub(r\"\\d\", \"*\", text)\nprint(new_text)  # So dien thoai: ***-***-***"
+      ]
+    },
+
+    {
+      "id": "re_char_classes",
+      "title": "Lớp ký tự và phạm vi",
+      "text": "Dùng [] để chỉ định tập ký tự cho phép, dùng ^ bên trong [] để phủ định.",
+      "code_blocks": [
+        "import re\n\ntext = \"cat bat cut cet c9t\"\nprint(re.findall(r\"c[aeiou]t\", text))   # cat, bat, cut, cet\nprint(re.findall(r\"c[^0-9]t\", text))    # cat, bat, cut, cet"
+      ]
+    },
+    {
+      "id": "re_anchors_boundaries",
+      "title": "Anchors: ^, $, \\b, \\B",
+      "text": "^ khớp đầu chuỗi, $ khớp cuối chuỗi. \\b là ranh giới từ, hữu ích khi tìm cả từ.",
+      "code_blocks": [
+        "import re\n\ntext = \"cat scatter catalog cat\"\nprint(re.findall(r\"\\bcat\\b\", text))   # chi 'cat' rieng le\n\nlines = \"first line\\nsecond line\"\nprint(re.findall(r\"^second\", lines, re.MULTILINE))"
+      ]
+    },
+    {
+      "id": "re_quantifiers_greedy",
+      "title": "Lượng tử và tham lam (greedy) vs không tham lam (non-greedy)",
+      "text": "*, +, ?, {m,n} là lượng tử. Thêm ? phía sau để chuyển thành non-greedy.",
+      "code_blocks": [
+        "import re\n\ntext = \"<tag>hello</tag><tag>world</tag>\"\nprint(re.findall(r\"<tag>.*</tag>\", text))     # greedy\nprint(re.findall(r\"<tag>.*?</tag>\", text))    # non-greedy"
+      ]
+    },
+    {
+      "id": "re_compile_flags",
+      "title": "re.compile và các cờ (flags)",
+      "text": "Dùng re.compile để tái sử dụng pattern. Flags như IGNORECASE, MULTILINE, DOTALL thay đổi cách khớp.",
+      "code_blocks": [
+        "import re\n\npattern = re.compile(r\"hello\", re.IGNORECASE)\n\nprint(bool(pattern.search(\"Hello world\")))\nprint(bool(pattern.search(\"HEllO\")))"
+      ]
+    },
+    {
+      "id": "re_finditer",
+      "title": "Duyệt từng match với finditer",
+      "text": "finditer trả về iterator các match object, cho phép lấy vị trí và nội dung chi tiết.",
+      "code_blocks": [
+        "import re\n\ntext = \"email: a@test.com, b@test.org\"\nfor m in re.finditer(r\"\\w+@\\w+\\.\\w+\", text):\n    print(\"Match:\", m.group(), \"tai\", m.span())"
+      ]
+    },
+    {
+      "id": "re_split",
+      "title": "Tách chuỗi với re.split",
+      "text": "re.split cho phép tách chuỗi theo regex, ví dụ tách theo nhiều loại dấu phân cách.",
+      "code_blocks": [
+        "import re\n\ntext = \"one, two; three  four\"\nparts = re.split(r\"[;,\\s]+\", text)\nprint(parts)"
+      ]
+    },
+    {
+      "id": "re_named_groups",
+      "title": "Nhóm có tên (named groups)",
+      "text": "Nhóm có tên giúp đọc kết quả dễ hơn, nhất là khi có nhiều nhóm.",
+      "code_blocks": [
+        "import re\n\npattern = r\"(?P<year>\\d{4})-(?P<month>\\d{2})-(?P<day>\\d{2})\"\n\nm = re.search(pattern, \"2024-01-26\")\nif m:\n    print(m.group(\"year\"), m.group(\"month\"), m.group(\"day\"))\n    print(m.groupdict())"
+      ]
+    },
+    {
+      "id": "re_verbose",
+      "title": "Viết regex dễ đọc với re.VERBOSE",
+      "text": "Flag re.VERBOSE cho phép viết regex nhiều dòng với comment, giúp pattern dễ đọc và bảo trì.",
+      "code_blocks": [
+        "import re\n\npattern = re.compile(r\"\"\"\n    ^                 # dau chuoi\n    (\\d{4})          # nam\n    -\n    (\\d{2})          # thang\n    -\n    (\\d{2})          # ngay\n    $                 # cuoi chuoi\n\"\"\", re.VERBOSE)\n\nprint(bool(pattern.match(\"2024-01-26\")))"
+      ]
+    },
+
+    {
+      "id": "re_common_pitfalls",
+      "title": "Lỗi thường gặp với regex",
+      "text": "Lạm dụng regex cho những bài toán đơn giản; viết regex khó đọc, khó bảo trì; quên dùng raw string (r\"...\") khiến escape sai.",
+      "code_blocks": []
+    },
+    {
+      "id": "re_summary",
+      "title": "Tóm tắt Regular Expressions",
+      "text": "Regex là công cụ mạnh để xử lý text, nhưng cần dùng cẩn thận để không làm code khó hiểu.",
+      "code_blocks": []
+    },
+    {
+      "id": "re_best_practices",
+      "title": "Best Practices cho Regular Expressions",
+      "text": "Chỉ dùng regex khi cần. Viết regex ngắn gọn, có comment nếu phức tạp. Dùng raw string để tránh lỗi escape. Test regex với nhiều trường hợp khác nhau.",
+      "code_blocks": []
+    }
+  ]
+}

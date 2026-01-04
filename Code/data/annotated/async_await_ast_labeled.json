@@ -1,0 +1,403 @@
+{
+  "topic": "Async/Await",
+  "segments": [
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "async_basic",
+      "content": "import asyncio\n\nasync def say_hello():\n    print(\"Hello\")\n    await asyncio.sleep(1)\n    print(\"Done\")\n\nasyncio.run(say_hello())",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "async_gather",
+      "content": "import asyncio\n\nasync def task(n):\n    await asyncio.sleep(1)\n    print(\"Task\", n)\n\nasync def main():\n    await asyncio.gather(task(1), task(2), task(3))\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "async_event_loop",
+      "content": "import asyncio\n\nasync def work():\n    await asyncio.sleep(1)\n    print(\"Done work\")\n\nloop = asyncio.new_event_loop()\nasyncio.set_event_loop(loop)\nloop.run_until_complete(work())\nloop.close()",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "async_tasks",
+      "content": "import asyncio\n\nasync def job(n):\n    await asyncio.sleep(1)\n    print(\"Job\", n)\n\nasync def main():\n    t1 = asyncio.create_task(job(1))\n    t2 = asyncio.create_task(job(2))\n    await t1\n    await t2\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "async_cancel",
+      "content": "import asyncio\n\nasync def slow():\n    try:\n        await asyncio.sleep(5)\n        print(\"Finished\")\n    except asyncio.CancelledError:\n        print(\"Task cancelled\")\n\nasync def main():\n    t = asyncio.create_task(slow())\n    await asyncio.sleep(1)\n    t.cancel()\n    await t\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 13
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "async_timeout",
+      "content": "import asyncio\n\nasync def fetch():\n    await asyncio.sleep(3)\n\nasync def main():\n    try:\n        await asyncio.wait_for(fetch(), timeout=1)\n    except asyncio.TimeoutError:\n        print(\"Timeout!\")\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 1,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "exception_handling_example",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "try_except"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "async_queue",
+      "content": "import asyncio\n\nasync def producer(q):\n    for i in range(3):\n        await asyncio.sleep(0.5)\n        await q.put(i)\n\nasync def consumer(q):\n    while True:\n        item = await q.get()\n        print(\"Consumed:\", item)\n        if item == 2:\n            break\n\nasync def main():\n    q = asyncio.Queue()\n    await asyncio.gather(producer(q), consumer(q))\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 3,
+        "num_classes": 0,
+        "num_loops": 2,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "if_statement",
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 15
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "async_file_io",
+      "content": "import asyncio\nimport aiofiles\n\nasync def read_file():\n    async with aiofiles.open(\"data.txt\", \"r\") as f:\n        print(await f.read())\n\nasyncio.run(read_file())",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 2,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 10,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "function_definition",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_19",
+      "type": "code",
+      "source_section": "async_semaphore",
+      "content": "import asyncio\n\nsem = asyncio.Semaphore(2)\n\nasync def worker(id):\n    async with sem:\n        print(\"Start\", id)\n        await asyncio.sleep(1)\n        print(\"Done\", id)\n\nasync def main():\n    await asyncio.gather(*(worker(i) for i in range(5)))\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 11,
+        "has_return": false,
+        "has_comprehension": true
+      },
+      "pedagogical_tags": [
+        "comprehension",
+        "comprehension_example",
+        "function_definition",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    },
+    {
+      "id": "seg_21",
+      "type": "code",
+      "source_section": "async_cpu_bound_problem",
+      "content": "import asyncio\nimport time\n\nasync def bad():\n    start = time.time()\n    while time.time() - start < 2:\n        pass\n    print(\"Blocked loop\")\n\nasyncio.run(bad())",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 2,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 9,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_23",
+      "type": "code",
+      "source_section": "async_run_in_executor",
+      "content": "import asyncio\nimport time\n\ndef cpu_task():\n    time.sleep(2)\n    return \"Done heavy work\"\n\nasync def main():\n    loop = asyncio.get_running_loop()\n    result = await loop.run_in_executor(None, cpu_task)\n    print(result)\n\nasyncio.run(main())",
+      "ast_info": {
+        "num_functions": 2,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 2,
+        "num_raises": 0,
+        "num_returns": 1,
+        "max_depth": 8,
+        "has_return": true,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 10
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "async_intro",
+      "content": "async/await cho phép viết code bất đồng bộ dễ đọc hơn, đặc biệt hữu ích khi xử lý I/O như network, file, database."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "async_basic",
+      "content": "Hàm được khai báo với async def trả về coroutine. await dùng để chờ kết quả từ coroutine khác."
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "async_gather",
+      "content": "asyncio.gather cho phép chạy nhiều coroutine bất đồng bộ cùng lúc."
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "async_event_loop",
+      "content": "Event loop là trái tim của async runtime, chịu trách nhiệm lập lịch và thực thi coroutine. Nó liên tục kiểm tra và xử lý các tác vụ I/O sẵn sàng."
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "async_tasks",
+      "content": "asyncio.create_task cho phép chạy coroutine dưới dạng task song song, giúp tận dụng khả năng bất đồng bộ tối đa."
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "async_cancel",
+      "content": "Task có thể bị huỷ bằng phương thức cancel(). Điều này hữu ích khi muốn dừng sớm các tác vụ không còn cần thiết."
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "async_timeout",
+      "content": "asyncio.wait_for giúp thêm timeout cho coroutine, tránh treo vô thời hạn."
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "async_queue",
+      "content": "asyncio.Queue hỗ trợ mô hình producer–consumer bất đồng bộ, hữu ích trong pipeline xử lý dữ liệu."
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "async_file_io",
+      "content": "aiofiles cho phép đọc/ghi file theo cách bất đồng bộ để tránh chặn event loop."
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "async_semaphore",
+      "content": "asyncio.Semaphore giúp kiểm soát số lượng tác vụ được thực thi đồng thời, tránh quá tải tài nguyên."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "async_cpu_bound_problem",
+      "content": "Các tác vụ tiêu tốn CPU sẽ chặn event loop, khiến async trở nên vô tác dụng nếu sử dụng không đúng cách."
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "async_run_in_executor",
+      "content": "Để xử lý tác vụ nặng CPU, asyncio có thể sử dụng executor để chuyển công việc sang luồng khác."
+    },
+    {
+      "id": "seg_24",
+      "type": "text",
+      "source_section": "async_common_pitfalls",
+      "content": "Gọi coroutine mà không await; trộn code sync và async một cách tuỳ tiện; chặn event loop bằng tác vụ nặng CPU."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "async_summary",
+      "content": "Async/await giúp xử lý I/O hiệu quả, nhưng cần hiểu rõ event loop và giới hạn đối với tác vụ CPU-bound."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "async_best_practices",
+      "content": "Chỉ dùng async khi có nhiều I/O. Không chặn event loop bằng tính toán nặng. Dùng asyncio.gather cho nhiều tác vụ. Giữ giao diện hàm rõ ràng (sync hay async)."
+    }
+  ]
+}

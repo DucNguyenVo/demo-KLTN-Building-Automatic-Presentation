@@ -1,0 +1,167 @@
+{
+  "topic": "Dictionaries",
+  "segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "dict_intro",
+      "content": "Dictionary là cấu trúc dữ liệu ánh xạ giữa khóa (key) và giá trị (value). Khóa thường là kiểu bất biến như chuỗi hoặc số."
+    },
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "dict_intro",
+      "content": "student = {\n    \"name\": \"An\",\n    \"age\": 20,\n    \"major\": \"CS\"\n}\n\nprint(student)"
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "dict_access",
+      "content": "Truy cập giá trị bằng khóa. Gán vào một khóa để cập nhật hoặc tạo cặp key-value mới."
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "dict_access",
+      "content": "student = {\"name\": \"An\", \"age\": 20}\nprint(student[\"name\"])\n\nstudent[\"age\"] = 21\nstudent[\"gpa\"] = 3.5\nprint(student)"
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "dict_methods",
+      "content": "Một số phương thức hữu ích: keys, values, items, get, pop."
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "dict_methods",
+      "content": "student = {\"name\": \"An\", \"age\": 21, \"gpa\": 3.5}\n\nprint(student.keys())\nprint(student.values())\n\nfor key, value in student.items():\n    print(key, \"->\", value)\n\nage = student.get(\"age\", 0)\nprint(\"Age:\", age)"
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "dict_nesting",
+      "content": "Dictionary có thể chứa dictionary khác, hữu ích khi biểu diễn dữ liệu dạng cấu trúc."
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "dict_nesting",
+      "content": "students = {\n    \"sv1\": {\"name\": \"An\", \"age\": 20},\n    \"sv2\": {\"name\": \"Binh\", \"age\": 21}\n}\n\nprint(students[\"sv1\"][\"name\"])"
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "dict_iterate",
+      "content": "Có thể duyệt theo keys, values, hoặc cả hai bằng items()."
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "dict_iterate",
+      "content": "data = {\"a\": 1, \"b\": 2, \"c\": 3}\n\nfor key in data:\n    print(\"Key:\", key)\n\nfor value in data.values():\n    print(\"Value:\", value)\n\nfor key, value in data.items():\n    print(key, \"->\", value)"
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "dict_comprehension",
+      "content": "Dictionary comprehension giúp tạo dictionary nhanh và gọn hơn."
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "dict_comprehension",
+      "content": "squared = {x: x*x for x in range(5)}\nprint(squared)\n\nfiltered = {k: v for k, v in squared.items() if v % 2 == 0}\nprint(filtered)"
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "dict_merge_update",
+      "content": "Có thể gộp dictionary bằng update hoặc toán tử | (Python 3.9+)."
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "dict_merge_update",
+      "content": "a = {\"x\": 1, \"y\": 2}\nb = {\"y\": 10, \"z\": 3}\n\nmerged1 = a.copy()\nmerged1.update(b)\nprint(merged1)\n\nmerged2 = a | b  # Python 3.9+\nprint(merged2)"
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "dict_fromkeys_default",
+      "content": "Dùng fromkeys để tạo dictionary nhanh, đặc biệt cho các cấu trúc mặc định."
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "dict_fromkeys_default",
+      "content": "keys = [\"a\", \"b\", \"c\"]\n\nempty = dict.fromkeys(keys)\nprint(empty)\n\nwith_default = dict.fromkeys(keys, 0)\nprint(with_default)"
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "dict_inversion",
+      "content": "Có thể đảo key–value bằng dict comprehension. Lưu ý value phải hashable."
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "dict_inversion",
+      "content": "data = {\"a\": 1, \"b\": 2, \"c\": 3}\n\ninverted = {v: k for k, v in data.items()}\nprint(inverted)"
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "dict_counter_like",
+      "content": "Dictionary giúp đếm số lần xuất hiện của từng phần tử."
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "dict_counter_like",
+      "content": "items = [\"a\", \"b\", \"a\", \"c\", \"b\", \"a\"]\n\nfreq = {}\nfor x in items:\n    freq[x] = freq.get(x, 0) + 1\n\nprint(freq)"
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "dict_unpacking",
+      "content": "Dùng ** để truyền dictionary vào hàm hoặc gộp dictionaries."
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "dict_unpacking",
+      "content": "def show(x, y, z):\n    print(x, y, z)\n\ndata = {\"x\": 1, \"y\": 2, \"z\": 3}\n\nshow(**data)"
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "dict_safe_access",
+      "content": "Sử dụng get hoặc toán tử in để kiểm tra khóa trước khi truy cập."
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "dict_safe_access",
+      "content": "data = {\"name\": \"An\", \"age\": 20}\n\n# dùng get\nprint(data.get(\"gpa\", \"Khong co GPA\"))\n\n# dùng in\nif \"age\" in data:\n    print(\"Age:\", data[\"age\"])"
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "dict_common_pitfalls",
+      "content": "Lỗi thường gặp: truy cập khóa không tồn tại gây KeyError; nhầm lẫn giữa keys và values; giả định thứ tự phần tử trong các phiên bản Python cũ."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "dict_summary",
+      "content": "Dictionaries cho phép ánh xạ khóa–giá trị linh hoạt. Biết cách truy cập, cập nhật và lồng dictionary là nền tảng cho nhiều bài toán thực tế."
+    },
+    {
+      "id": "seg_27",
+      "type": "text",
+      "source_section": "dict_best_practices",
+      "content": "Dùng get khi không chắc khóa tồn tại. Chọn khóa rõ nghĩa, ổn định. Tránh dùng các kiểu có thể thay đổi làm khóa. Dùng items khi cần cả khóa và giá trị. Khi dữ liệu phức tạp, cân nhắc lồng dictionary có cấu trúc."
+    }
+  ]
+}

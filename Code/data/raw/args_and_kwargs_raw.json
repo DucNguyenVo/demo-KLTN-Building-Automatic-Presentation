@@ -1,0 +1,103 @@
+{
+  "topic": "*args và **kwargs",
+  "sections": [
+    {
+      "id": "ak_intro",
+      "title": "*args và **kwargs là gì?",
+      "text": "*args dùng để nhận số lượng đối số không cố định dạng vị trí. **kwargs nhận các đối số dạng key=value.",
+      "code_blocks": [
+        "def demo(*args, **kwargs):\n    print(\"args:\", args)\n    print(\"kwargs:\", kwargs)\n\ndemo(1, 2, 3, name=\"An\", age=20)"
+      ]
+    },
+    {
+      "id": "ak_use_cases",
+      "title": "Khi nào dùng *args và **kwargs",
+      "text": "Hữu ích khi viết hàm wrapper, decorator, hoặc API linh hoạt nhận nhiều kiểu đối số.",
+      "code_blocks": [
+        "def add_all(*numbers):\n    return sum(numbers)\n\nprint(add_all(1, 2, 3, 4))"
+      ]
+    },
+    {
+      "id": "ak_unpacking",
+      "title": "Giải nén với * và **",
+      "text": "Dùng * để giải nén danh sách/tuple thành các đối số vị trí. Dùng ** để giải nén dictionary thành các đối số key=value.",
+      "code_blocks": [
+        "def greet(name, age):\n    print(f\"Xin chao, {name}. Ban {age} tuoi.\")\n\ninfo = {\"name\": \"An\", \"age\": 20}\ngreet(**info)"
+      ]
+    },
+    {
+      "id": "ak_order_rules",
+      "title": "Thứ tự tham số khi dùng *args và **kwargs",
+      "text": "Tham số vị trí, sau đó đến *args, rồi tới các tham số keyword-only, và cuối cùng là **kwargs. Sai thứ tự sẽ gây lỗi cú pháp.",
+      "code_blocks": [
+        "def func(a, b, *args, c=10, d=20, **kwargs):\n    print(a, b)\n    print(\"args:\", args)\n    print(\"c, d:\", c, d)\n    print(\"kwargs:\", kwargs)\n\nfunc(1, 2, 3, 4, c=30, x=99)"
+      ]
+    },
+    {
+      "id": "ak_mix_with_normal_params",
+      "title": "Kết hợp tham số thường với *args và **kwargs",
+      "text": "Ta có thể truyền xen kẽ tham số thường, *args và **kwargs để hàm vừa có phần interface rõ ràng vừa linh hoạt với số lượng đối số.",
+      "code_blocks": [
+        "def report(title, *items, show_total=True, **meta):\n    print(\"Tiêu đề:\", title)\n    for i in items:\n        print(\"-\", i)\n    print(\"Cấu hình:\", meta)\n    print(\"Tổng số mục:\", len(items) if show_total else \"Ẩn\")\n\nreport(\"Danh sách\", \"A\", \"B\", \"C\", author=\"Nguyễn\", version=1.0)"
+      ]
+    },
+    {
+      "id": "ak_inside_decorator",
+      "title": "Dùng *args và **kwargs trong decorator",
+      "text": "Decorator thường dùng *args và **kwargs để có thể bọc được nhiều loại hàm khác nhau mà không phải cố định số lượng tham số.",
+      "code_blocks": [
+        "def logger(func):\n    def wrapper(*args, **kwargs):\n        print(\"Gọi hàm:\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n\n@logger\ndef add(a, b):\n    return a + b\n\nprint(add(3, 5))"
+      ]
+    },
+    {
+      "id": "ak_forwarding_args",
+      "title": "Chuyển tiếp đối số với *args và **kwargs",
+      "text": "Một hàm có thể nhận *args và **kwargs rồi chuyển tiếp nguyên vẹn sang hàm khác, giúp tái sử dụng logic mà không phải liệt kê lại tham số.",
+      "code_blocks": [
+        "def core(x, y, z=0):\n    return x + y + z\n\ndef wrapper(*args, **kwargs):\n    return core(*args, **kwargs)\n\nprint(wrapper(1, 2, z=3))"
+      ]
+    },
+    {
+      "id": "ak_unpack_in_callsite",
+      "title": "Giải nén * và ** tại nơi gọi hàm",
+      "text": "Ta cũng có thể dùng * và ** ở phía gọi hàm để truyền một tuple/list thành nhiều đối số vị trí, và một dict thành nhiều đối số keyword.",
+      "code_blocks": [
+        "def show(a, b, c):\n    print(a, b, c)\n\ntpl = (1, 2)\nd = {\"c\": 3}\n\nshow(*tpl, **d)"
+      ]
+    },
+    {
+      "id": "ak_enforce_keyword_only",
+      "title": "Dùng *args để tạo keyword-only arguments",
+      "text": "Các tham số nằm sau *args trong định nghĩa hàm sẽ trở thành keyword-only, buộc người dùng phải truyền theo dạng key=value, giúp code rõ ràng hơn.",
+      "code_blocks": [
+        "def configure(*args, mode, verbose=False):\n    print(\"args:\", args)\n    print(\"Chế độ:\", mode)\n    print(\"Verbose:\", verbose)\n\nconfigure(1, 2, mode=\"safe\", verbose=True)"
+      ]
+    },
+    {
+      "id": "ak_real_world_patterns",
+      "title": "Ví dụ thực tế với *args và **kwargs",
+      "text": "*args và **kwargs thường được dùng trong các hàm xử lý dữ liệu hoặc API linh hoạt, cho phép truyền nhiều điều kiện lọc khác nhau mà không phải cố định số lượng tham số.",
+      "code_blocks": [
+        "def filter_values(data, *keys, **conditions):\n    result = []\n    for item in data:\n        if all(k in item for k in keys) and all(item.get(k) == v for k, v in conditions.items()):\n            result.append(item)\n    return result\n\ndata = [\n    {\"name\": \"An\", \"age\": 20, \"city\": \"HN\"},\n    {\"name\": \"Bình\", \"age\": 22, \"city\": \"HCM\"},\n]\n\nprint(filter_values(data, \"name\", city=\"HN\"))"
+      ]
+    },
+    {
+      "id": "ak_common_pitfalls",
+      "title": "Lỗi thường gặp với *args, **kwargs",
+      "text": "Lạm dụng khiến interface hàm khó hiểu; không document rõ các đối số có thể nhận; nhầm thứ tự *args, **kwargs trong định nghĩa hàm.",
+      "code_blocks": []
+    },
+    {
+      "id": "ak_best_practices",
+      "title": "Best Practices cho *args và **kwargs",
+      "text": "Chỉ dùng khi thực sự cần linh hoạt. Document rõ các loại đối số được chấp nhận. Không lạm dụng thay cho danh sách tham số rõ ràng. Tôn trọng thứ tự: các tham số thường, *args, các tham số keyword-only, **kwargs.",
+      "code_blocks": []
+    },
+    {
+      "id": "ak_summary",
+      "title": "Tóm tắt *args và **kwargs",
+      "text": "*args và **kwargs giúp hàm linh hoạt hơn trong việc nhận đối số, nhưng cần dùng cẩn thận để không làm mơ hồ interface.",
+      "code_blocks": []
+    }
+  ]
+}

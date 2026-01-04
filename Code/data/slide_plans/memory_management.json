@@ -1,0 +1,75 @@
+{
+  "topic": "Memory Management",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Python quản lý bộ nhớ tự động bằng bộ gom rác (garbage collector) và đếm tham chiếu (reference counting)."
+      },
+      {
+        "summary": "Mỗi đối tượng có một bộ đếm tham chiếu. Khi đếm về 0, đối tượng được giải phóng."
+      },
+      {
+        "summary": "Garbage collector xử lý các vòng tham chiếu (các đối tượng tham chiếu lẫn nhau)."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "import sys\n\nx = []\nprint(sys.getrefcount(x))\ny = x\nprint(sys.getrefcount(x))",
+        "chosen_code": {
+          "normalized": "import sys\n\nx = []\nprint(sys.getrefcount(x))\ny = x\nprint(sys.getrefcount(x))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "import weakref\n\nclass Data:\n    pass\n\nobj = Data()\nref = weakref.ref(obj)\nprint(ref())  # co doi tuong\n\ndel obj\nprint(ref())  # None, doi tuong da bi giai phong",
+        "chosen_code": {
+          "normalized": "import weakref\n\nclass Data:\n    pass\n\nobj = Data()\nref = weakref.ref(obj)\nprint(ref())  # co doi tuong\n\ndel obj\nprint(ref())  # None, doi tuong da bi giai phong"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ liên quan đến lập trình hướng đối tượng với class và method.",
+        "pedagogical_tags": [
+          "class_definition",
+          "intermediate_example",
+          "io_example",
+          "oop_example"
+        ]
+      },
+      {
+        "code": "import gc\n\ngc.collect()  # yeu cau GC quet",
+        "chosen_code": {
+          "normalized": "import gc\n\ngc.collect()  # yeu cau GC quet"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề.",
+        "pedagogical_tags": [
+          "basic_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Giải phóng tham chiếu không cần thiết. Dùng context manager cho tài nguyên ngoài. Tránh giữ các cấu trúc dữ liệu khổng lồ trong suốt vòng đời chương trình. Dùng công cụ profiling để phân tích khi cần."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Giữ tham chiếu đến đối tượng không cần thiết làm tăng bộ nhớ; tạo vòng tham chiếu lớn; không giải phóng tài nguyên ngoài bộ nhớ quản lý của Python (file, socket)."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Python quản lý bộ nhớ tự động bằng bộ gom rác (garbage collector) và đếm tham chiếu (reference counting)."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

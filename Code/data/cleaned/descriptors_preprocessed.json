@@ -1,0 +1,125 @@
+{
+  "topic": "Descriptors",
+  "segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "desc_intro",
+      "content": "Descriptor là đối tượng định nghĩa các phương thức __get__, __set__, __delete__ để kiểm soát truy cập thuộc tính."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "desc_basic",
+      "content": "Descriptor thường dùng để kiểm tra, log hoặc tính toán giá trị thuộc tính động."
+    },
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "desc_basic",
+      "content": "class LoggedAttribute:\n    def __init__(self, name):\n        self.name = name\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        value = instance.__dict__.get(self.name)\n        print(\"Get\", self.name, \"=\", value)\n        return value\n\n    def __set__(self, instance, value):\n        print(\"Set\", self.name, \"=\", value)\n        instance.__dict__[self.name] = value\n\nclass Person:\n    age = LoggedAttribute(\"age\")\n\np = Person()\np.age = 30\nprint(p.age)"
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "desc_data_vs_nondata",
+      "content": "Data descriptor định nghĩa __get__ và __set__ (hoặc __delete__), còn non-data descriptor chỉ có __get__. Data descriptor có độ ưu tiên cao hơn khi lookup thuộc tính."
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "desc_data_vs_nondata",
+      "content": "class NonData:\n    def __get__(self, instance, owner):\n        print(\"Non-data __get__\")\n        return 1\n\nclass Data:\n    def __get__(self, instance, owner):\n        print(\"Data __get__\")\n        return 2\n\n    def __set__(self, instance, value):\n        print(\"Data __set__\", value)\n\nclass Demo:\n    nd = NonData()\n    d = Data()\n\nobj = Demo()\nobj.nd = 100  # ghi trực tiếp vào __dict__ của instance\nprint(obj.nd) # gọi attribute từ instance\nprint(obj.d)  # luôn đi qua data descriptor"
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "desc_read_only",
+      "content": "Descriptor có thể chỉ cài đặt __get__ để tạo thuộc tính chỉ đọc, hoặc ném lỗi khi gán giá trị."
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "desc_read_only",
+      "content": "class ReadOnly:\n    def __init__(self, value):\n        self._value = value\n\n    def __get__(self, instance, owner):\n        return self._value\n\n    def __set__(self, instance, value):\n        raise AttributeError(\"Thuoc tinh nay chi doc\")\n\nclass Config:\n    version = ReadOnly(\"1.0.0\")\n\ncfg = Config()\nprint(cfg.version)\n# cfg.version = \"2.0.0\"  # se bi loi"
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "desc_type_checked",
+      "content": "Descriptor có thể kiểm tra kiểu dữ liệu trước khi gán, giúp đảm bảo tính đúng đắn cho thuộc tính."
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "desc_type_checked",
+      "content": "class Typed:\n    def __init__(self, name, expected_type):\n        self.name = name\n        self.expected_type = expected_type\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        if not isinstance(value, self.expected_type):\n            raise TypeError(f\"{self.name} phai la {self.expected_type.__name__}\")\n        instance.__dict__[self.name] = value\n\nclass User:\n    name = Typed(\"name\", str)\n    age = Typed(\"age\", int)\n\nu = User()\nu.name = \"An\"\nu.age = 20\nprint(u.name, u.age)"
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "desc_range_validated",
+      "content": "Có thể dùng descriptor để kiểm tra giá trị thuộc khoảng cho phép, ví dụ điểm số hoặc phần trăm."
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "desc_range_validated",
+      "content": "class Range:\n    def __init__(self, name, min_value=None, max_value=None):\n        self.name = name\n        self.min_value = min_value\n        self.max_value = max_value\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        if self.min_value is not None and value < self.min_value:\n            raise ValueError(\"Gia tri qua nho\")\n        if self.max_value is not None and value > self.max_value:\n            raise ValueError(\"Gia tri qua lon\")\n        instance.__dict__[self.name] = value\n\nclass Grade:\n    score = Range(\"score\", 0, 10)\n\ns = Grade()\ns.score = 9\nprint(s.score)"
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "desc_set_name",
+      "content": "__set_name__ được gọi khi lớp được tạo, cho phép descriptor tự biết nó được gán vào tên thuộc tính nào mà không cần truyền tay thủ công."
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "desc_set_name",
+      "content": "class AutoName:\n    def __set_name__(self, owner, name):\n        self.name = name\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        instance.__dict__[self.name] = value\n\nclass Point:\n    x = AutoName()\n    y = AutoName()\n\np = Point()\np.x = 1\np.y = 2\nprint(p.x, p.y)"
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "desc_reuse_across_classes",
+      "content": "Một descriptor có thể được tái sử dụng ở nhiều lớp khác nhau để áp dụng cùng một logic kiểm soát thuộc tính."
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "desc_reuse_across_classes",
+      "content": "class Positive:\n    def __init__(self, name):\n        self.name = name\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        if value < 0:\n            raise ValueError(\"Gia tri phai duong\")\n        instance.__dict__[self.name] = value\n\nclass Account:\n    balance = Positive(\"balance\")\n\nclass Product:\n    stock = Positive(\"stock\")\n\nacc = Account()\nacc.balance = 100\nprint(acc.balance)\n\np = Product()\np.stock = 5\nprint(p.stock)"
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "desc_delete",
+      "content": "Descriptor có thể định nghĩa __delete__ để tùy biến hành vi khi xoá thuộc tính bằng del."
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "desc_delete",
+      "content": "class Deletable:\n    def __init__(self, name):\n        self.name = name\n\n    def __get__(self, instance, owner):\n        if instance is None:\n            return self\n        return instance.__dict__.get(self.name)\n\n    def __set__(self, instance, value):\n        instance.__dict__[self.name] = value\n\n    def __delete__(self, instance):\n        print(f\"Xoa {self.name}\")\n        if self.name in instance.__dict__:\n            del instance.__dict__[self.name]\n\nclass Demo:\n    value = Deletable(\"value\")\n\nobj = Demo()\nobj.value = 10\nprint(obj.value)\ndel obj.value\nprint(obj.__dict__)"
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "desc_common_pitfalls",
+      "content": "Cài đặt descriptor sai khiến thuộc tính không hoạt động như mong đợi; quên xử lý trường hợp truy cập qua lớp thay vì đối tượng."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "desc_summary",
+      "content": "Descriptors là nền tảng cho nhiều tính năng như property, nhưng hiếm khi cần tự viết nếu không xây dựng framework."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "desc_best_practices",
+      "content": "Dùng property khi chỉ cần logic đơn giản. Chỉ viết descriptor khi cần kiểm soát nhiều thuộc tính giống nhau. Đảm bảo hiểu rõ cơ chế lookup thuộc tính của Python."
+    }
+  ]
+}

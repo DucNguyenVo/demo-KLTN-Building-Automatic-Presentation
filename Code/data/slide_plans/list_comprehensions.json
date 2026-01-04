@@ -1,0 +1,79 @@
+{
+  "topic": "List Comprehensions",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "List comprehension là cú pháp ngắn gọn để tạo list mới từ một iterable, thường thay thế cho vòng lặp for đơn giản."
+      },
+      {
+        "summary": "Có thể thêm điều kiện phía sau để lọc phần tử."
+      },
+      {
+        "summary": "Có thể lồng nhiều vòng lặp trong một list comprehension, nhưng cần cẩn thận để không làm code khó đọc."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "# KHÔNG KHUYẾN KHÍCH\n# [print(x) for x in range(5)]\n\n# Nên dùng vòng lặp thông thường\nfor x in range(5):\n    print(x)",
+        "chosen_code": {
+          "normalized": "# KHÔNG KHUYẾN KHÍCH\n# [print(x) for x in range(5)]\n\n# Nên dùng vòng lặp thông thường\nfor x in range(5):\n    print(x)"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Trong ví dụ có sử dụng vòng lặp để lặp lại thao tác.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example",
+          "loop"
+        ]
+      },
+      {
+        "code": "squares = [x * x for x in range(5)]\nprint(squares)",
+        "chosen_code": {
+          "normalized": "squares = [x * x for x in range(5)]\nprint(squares)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ sử dụng comprehension để viết code ngắn gọn hơn.",
+        "pedagogical_tags": [
+          "comprehension",
+          "comprehension_example",
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "evens = [x for x in range(10) if x % 2 == 0]\nprint(evens)",
+        "chosen_code": {
+          "normalized": "evens = [x for x in range(10) if x % 2 == 0]\nprint(evens)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Ví dụ sử dụng comprehension để viết code ngắn gọn hơn.",
+        "pedagogical_tags": [
+          "comprehension",
+          "comprehension_example",
+          "intermediate_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng list comprehension cho phép biến đổi đơn giản. Tránh lồng quá nhiều mức. Nếu logic phức tạp, nên dùng vòng lặp thông thường. Đặt tên biến trong comprehension rõ nghĩa."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lạm dụng list comprehension cho logic phức tạp làm code khó hiểu; dùng list comprehension khi chỉ cần vòng lặp đơn thuần không cần tạo list."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "List comprehension là cú pháp ngắn gọn để tạo list mới từ một iterable, thường thay thế cho vòng lặp for đơn giản."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

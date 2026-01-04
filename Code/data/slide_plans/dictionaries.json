@@ -1,0 +1,75 @@
+{
+  "topic": "Dictionaries",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Dictionary là cấu trúc dữ liệu ánh xạ giữa khóa (key) và giá trị (value). Khóa thường là kiểu bất biến như chuỗi hoặc số."
+      },
+      {
+        "summary": "Truy cập giá trị bằng khóa. Gán vào một khóa để cập nhật hoặc tạo cặp key-value mới."
+      },
+      {
+        "summary": "Một số phương thức hữu ích: keys, values, items, get, pop."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "student = {\n    \"name\": \"An\",\n    \"age\": 20,\n    \"major\": \"CS\"\n}\n\nprint(student)",
+        "chosen_code": {
+          "normalized": "student = {\n    \"name\": \"An\",\n    \"age\": 20,\n    \"major\": \"CS\"\n}\n\nprint(student)"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "student = {\"name\": \"An\", \"age\": 21, \"gpa\": 3.5}\n\nprint(student.keys())\nprint(student.values())\n\nfor key, value in student.items():\n    print(key, \"->\", value)\n\nage = student.get(\"age\", 0)\nprint(\"Age:\", age)",
+        "chosen_code": {
+          "normalized": "student = {\"name\": \"An\", \"age\": 21, \"gpa\": 3.5}\n\nprint(student.keys())\nprint(student.values())\n\nfor key, value in student.items():\n    print(key, \"->\", value)\n\nage = student.get(\"age\", 0)\nprint(\"Age:\", age)"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Trong ví dụ có sử dụng vòng lặp để lặp lại thao tác.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "io_example",
+          "loop"
+        ]
+      },
+      {
+        "code": "student = {\"name\": \"An\", \"age\": 20}\nprint(student[\"name\"])\n\nstudent[\"age\"] = 21\nstudent[\"gpa\"] = 3.5\nprint(student)",
+        "chosen_code": {
+          "normalized": "student = {\"name\": \"An\", \"age\": 20}\nprint(student[\"name\"])\n\nstudent[\"age\"] = 21\nstudent[\"gpa\"] = 3.5\nprint(student)"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng get khi không chắc khóa tồn tại. Chọn khóa rõ nghĩa, ổn định. Tránh dùng các kiểu có thể thay đổi làm khóa. Dùng items khi cần cả khóa và giá trị. Khi dữ liệu phức tạp, cân nhắc lồng dictionary có cấu trúc."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lỗi thường gặp: truy cập khóa không tồn tại gây KeyError; nhầm lẫn giữa keys và values; giả định thứ tự phần tử trong các phiên bản Python cũ."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Dictionary là cấu trúc dữ liệu ánh xạ giữa khóa (key) và giá trị (value). Khóa thường là kiểu bất biến như chuỗi hoặc số."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "topic": "Regular Expressions",
+  "segments": [
+    {
+      "id": "seg_2",
+      "type": "code",
+      "source_section": "re_intro",
+      "content": "import re\n\npattern = r\"\\d+\"\ntext = \"Co 3 con meo va 15 con cho\"\nprint(re.findall(pattern, text))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_4",
+      "type": "code",
+      "source_section": "re_basic_patterns",
+      "content": "import re\n\nprint(re.findall(r\"\\b[A-Z]\\w+\", \"Hello World From Python\"))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_6",
+      "type": "code",
+      "source_section": "re_groups",
+      "content": "import re\n\nm = re.search(r\"(\\d{4})-(\\d{2})-(\\d{2})\", \"2024-01-26\")\nif m:\n    year, month, day = m.groups()\n    print(year, month, day)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "if_statement",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_8",
+      "type": "code",
+      "source_section": "re_substitute",
+      "content": "import re\n\ntext = \"So dien thoai: 0987-654-321\"\nnew_text = re.sub(r\"\\d\", \"*\", text)\nprint(new_text)  # So dien thoai: ***-***-***",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_10",
+      "type": "code",
+      "source_section": "re_char_classes",
+      "content": "import re\n\ntext = \"cat bat cut cet c9t\"\nprint(re.findall(r\"c[aeiou]t\", text))   # cat, bat, cut, cet\nprint(re.findall(r\"c[^0-9]t\", text))    # cat, bat, cut, cet",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_12",
+      "type": "code",
+      "source_section": "re_anchors_boundaries",
+      "content": "import re\n\ntext = \"cat scatter catalog cat\"\nprint(re.findall(r\"\\bcat\\b\", text))   # chi 'cat' rieng le\n\nlines = \"first line\\nsecond line\"\nprint(re.findall(r\"^second\", lines, re.MULTILINE))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_14",
+      "type": "code",
+      "source_section": "re_quantifiers_greedy",
+      "content": "import re\n\ntext = \"<tag>hello</tag><tag>world</tag>\"\nprint(re.findall(r\"<tag>.*</tag>\", text))     # greedy\nprint(re.findall(r\"<tag>.*?</tag>\", text))    # non-greedy",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_16",
+      "type": "code",
+      "source_section": "re_compile_flags",
+      "content": "import re\n\npattern = re.compile(r\"hello\", re.IGNORECASE)\n\nprint(bool(pattern.search(\"Hello world\")))\nprint(bool(pattern.search(\"HEllO\")))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_18",
+      "type": "code",
+      "source_section": "re_finditer",
+      "content": "import re\n\ntext = \"email: a@test.com, b@test.org\"\nfor m in re.finditer(r\"\\w+@\\w+\\.\\w+\", text):\n    print(\"Match:\", m.group(), \"tai\", m.span())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 1,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_20",
+      "type": "code",
+      "source_section": "re_split",
+      "content": "import re\n\ntext = \"one, two; three  four\"\nparts = re.split(r\"[;,\\s]+\", text)\nprint(parts)",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 4
+    },
+    {
+      "id": "seg_22",
+      "type": "code",
+      "source_section": "re_named_groups",
+      "content": "import re\n\npattern = r\"(?P<year>\\d{4})-(?P<month>\\d{2})-(?P<day>\\d{2})\"\n\nm = re.search(pattern, \"2024-01-26\")\nif m:\n    print(m.group(\"year\"), m.group(\"month\"), m.group(\"day\"))\n    print(m.groupdict())",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 1,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "if_statement",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_24",
+      "type": "code",
+      "source_section": "re_verbose",
+      "content": "import re\n\npattern = re.compile(r\"\"\"\n    ^                 # dau chuoi\n    (\\d{4})          # nam\n    -\n    (\\d{2})          # thang\n    -\n    (\\d{2})          # ngay\n    $                 # cuoi chuoi\n\"\"\", re.VERBOSE)\n\nprint(bool(pattern.match(\"2024-01-26\")))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 11
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "re_intro",
+      "content": "Regular expression (regex) là ngôn ngữ mini để mô tả mẫu chuỗi, dùng để tìm kiếm, kiểm tra, tách và thay thế trong text."
+    },
+    {
+      "id": "seg_3",
+      "type": "text",
+      "source_section": "re_basic_patterns",
+      "content": "Một số ký hiệu thường dùng: \\d (chữ số), \\w (chữ hoặc số), \\s (khoảng trắng), . (bất kỳ ký tự nào), ^, $, *, +, ?."
+    },
+    {
+      "id": "seg_5",
+      "type": "text",
+      "source_section": "re_groups",
+      "content": "Dùng dấu ngoặc () để tạo group, cho phép trích xuất một phần cụ thể trong chuỗi phù hợp với regex."
+    },
+    {
+      "id": "seg_7",
+      "type": "text",
+      "source_section": "re_substitute",
+      "content": "re.sub cho phép thay thế chuỗi con khớp với regex bằng chuỗi mới."
+    },
+    {
+      "id": "seg_9",
+      "type": "text",
+      "source_section": "re_char_classes",
+      "content": "Dùng [] để chỉ định tập ký tự cho phép, dùng ^ bên trong [] để phủ định."
+    },
+    {
+      "id": "seg_11",
+      "type": "text",
+      "source_section": "re_anchors_boundaries",
+      "content": "^ khớp đầu chuỗi, $ khớp cuối chuỗi. \\b là ranh giới từ, hữu ích khi tìm cả từ."
+    },
+    {
+      "id": "seg_13",
+      "type": "text",
+      "source_section": "re_quantifiers_greedy",
+      "content": "*, +, ?, {m,n} là lượng tử. Thêm ? phía sau để chuyển thành non-greedy."
+    },
+    {
+      "id": "seg_15",
+      "type": "text",
+      "source_section": "re_compile_flags",
+      "content": "Dùng re.compile để tái sử dụng pattern. Flags như IGNORECASE, MULTILINE, DOTALL thay đổi cách khớp."
+    },
+    {
+      "id": "seg_17",
+      "type": "text",
+      "source_section": "re_finditer",
+      "content": "finditer trả về iterator các match object, cho phép lấy vị trí và nội dung chi tiết."
+    },
+    {
+      "id": "seg_19",
+      "type": "text",
+      "source_section": "re_split",
+      "content": "re.split cho phép tách chuỗi theo regex, ví dụ tách theo nhiều loại dấu phân cách."
+    },
+    {
+      "id": "seg_21",
+      "type": "text",
+      "source_section": "re_named_groups",
+      "content": "Nhóm có tên giúp đọc kết quả dễ hơn, nhất là khi có nhiều nhóm."
+    },
+    {
+      "id": "seg_23",
+      "type": "text",
+      "source_section": "re_verbose",
+      "content": "Flag re.VERBOSE cho phép viết regex nhiều dòng với comment, giúp pattern dễ đọc và bảo trì."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "re_common_pitfalls",
+      "content": "Lạm dụng regex cho những bài toán đơn giản; viết regex khó đọc, khó bảo trì; quên dùng raw string (r\"...\") khiến escape sai."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "re_summary",
+      "content": "Regex là công cụ mạnh để xử lý text, nhưng cần dùng cẩn thận để không làm code khó hiểu."
+    },
+    {
+      "id": "seg_27",
+      "type": "text",
+      "source_section": "re_best_practices",
+      "content": "Chỉ dùng regex khi cần. Viết regex ngắn gọn, có comment nếu phức tạp. Dùng raw string để tránh lỗi escape. Test regex với nhiều trường hợp khác nhau."
+    }
+  ]
+}

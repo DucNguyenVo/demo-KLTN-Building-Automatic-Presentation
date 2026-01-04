@@ -1,0 +1,86 @@
+{
+  "topic": "List Comprehensions",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "List comprehension là cú pháp rút gọn để tạo list mới từ một iterable, thường kết hợp biểu thức và vòng lặp trong một dòng."
+      },
+      {
+        "summary": "Cú pháp cơ bản có dạng: [biểu_thức for biến in iterable], có thể kèm theo điều kiện lọc phía sau."
+      },
+      {
+        "summary": "List comprehension giúp mã ngắn gọn và dễ đọc khi biến đổi dữ liệu đơn giản, nhưng không nên lạm dụng cho logic phức tạp."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "numbers = [1, 2, 3, 4]\nsquares = [n * n for n in numbers]\nprint(squares)",
+        "chosen_code": {
+          "normalized": "numbers = [1, 2, 3, 4]\nsquares = [n * n for n in numbers]\nprint(squares)"
+        },
+        "summary": "Ví dụ cơ bản tạo list chứa bình phương của các phần tử trong một list số nguyên.",
+        "pedagogical_tags": [
+          "basic_example",
+          "comprehension_example"
+        ]
+      },
+      {
+        "code": "names = [\"Alice\", \"Bob\", \"Charlie\", \"Ann\"]\nshort_names = [name for name in names if len(name) <= 3]\nprint(short_names)",
+        "chosen_code": {
+          "normalized": "names = [\"Alice\", \"Bob\", \"Charlie\", \"Ann\"]\nshort_names = [name for name in names if len(name) <= 3]\nprint(short_names)"
+        },
+        "summary": "Ví dụ sử dụng điều kiện trong list comprehension để lọc những tên có độ dài không quá 3 ký tự.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "comprehension_example"
+        ]
+      },
+      {
+        "code": "pairs = []\nfor x in [1, 2, 3]:\n    for y in [\"a\", \"b\"]:\n        pairs.append((x, y))\n\npairs_comp = [(x, y) for x in [1, 2, 3] for y in [\"a\", \"b\"]]\nprint(pairs)\nprint(pairs_comp)",
+        "chosen_code": {
+          "normalized": "pairs = []\nfor x in [1, 2, 3]:\n    for y in [\"a\", \"b\"]:\n        pairs.append((x, y))\n\npairs_comp = [(x, y) for x in [1, 2, 3] for y in [\"a\", \"b\"]]\nprint(pairs)\nprint(pairs_comp)"
+        },
+        "summary": "Ví dụ so sánh vòng lặp lồng nhau thông thường với list comprehension có nhiều vòng for, giúp người học thấy tương đương về mặt ý nghĩa.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "comprehension_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Sử dụng list comprehension cho các phép biến đổi đơn giản, dễ đọc, thay vì các vòng for dài chỉ để xây dựng list."
+      },
+      {
+        "summary": "Tránh viết list comprehension quá phức tạp với nhiều điều kiện và vòng lặp lồng nhau, vì sẽ làm giảm độ dễ hiểu."
+      },
+      {
+        "summary": "Khi việc xử lý không chỉ đơn giản là tạo list (ví dụ có nhiều bước logic, ghi log, xử lý ngoại lệ), nên dùng vòng for thông thường."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lạm dụng list comprehension cho các phép toán phức tạp khiến người đọc khó hiểu và khó gỡ lỗi."
+      },
+      {
+        "summary": "Quên rằng list comprehension luôn tạo list mới; với dữ liệu rất lớn, điều này có thể tốn nhiều bộ nhớ."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "List comprehension cung cấp một cách viết ngắn gọn để tạo list từ iterable, kết hợp biểu thức, vòng lặp và điều kiện lọc."
+      },
+      {
+        "summary": "Dùng đúng ngữ cảnh, list comprehension giúp mã Python gọn và rõ hơn; dùng sai ngữ cảnh, nó có thể làm mã khó đọc."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Tham khảo thêm về comprehension (list, set, dict) trong tài liệu Python chính thức và các tài liệu chuyên sâu về phong cách viết Pythonic."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

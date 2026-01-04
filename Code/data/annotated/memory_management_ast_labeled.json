@@ -1,0 +1,392 @@
+{
+  "topic": "Memory Management",
+  "segments": [
+    {
+      "id": "seg_3",
+      "type": "code",
+      "source_section": "mem_refs",
+      "content": "import sys\n\nx = []\nprint(sys.getrefcount(x))\ny = x\nprint(sys.getrefcount(x))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_5",
+      "type": "code",
+      "source_section": "mem_gc",
+      "content": "import gc\n\ngc.collect()  # yeu cau GC quet",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 2
+    },
+    {
+      "id": "seg_7",
+      "type": "code",
+      "source_section": "mem_weakref",
+      "content": "import weakref\n\nclass Data:\n    pass\n\nobj = Data()\nref = weakref.ref(obj)\nprint(ref())  # co doi tuong\n\ndel obj\nprint(ref())  # None, doi tuong da bi giai phong",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_9",
+      "type": "code",
+      "source_section": "mem_id_interning",
+      "content": "a = 256\nb = 256\nprint(a is b)  # True do integer caching\n\nx = \"hello\"\ny = \"hello\"\nprint(x is y)  # True trong CPython do string interning",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "basic_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_11",
+      "type": "code",
+      "source_section": "mem_mutable_vs_immutable",
+      "content": "a = 10\nprint(id(a))  # immutable\n\na += 1\nprint(id(a))  # tao object moi\n\nlst = [1, 2, 3]\nprint(id(lst))\nlst.append(4)\nprint(id(lst))  # mutable nen giu nguyen",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 8
+    },
+    {
+      "id": "seg_13",
+      "type": "code",
+      "source_section": "mem_copy_deepcopy",
+      "content": "import copy\n\na = [[1, 2], [3, 4]]\nb = copy.copy(a)\nc = copy.deepcopy(a)\n\nb[0][0] = 9\nprint(a)  # bi anh huong\nprint(c)  # deepcopy khong bi anh huong",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_15",
+      "type": "code",
+      "source_section": "mem_circular_refs",
+      "content": "import gc\n\na = {}\nb = {}\na['ref'] = b\nb['ref'] = a\n\n# Cat bo tham chieu ngoai\n_del = a\n_del = b\n\ngc.collect()",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 6,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "intermediate_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 9
+    },
+    {
+      "id": "seg_17",
+      "type": "code",
+      "source_section": "mem_slots",
+      "content": "class Point:\n    __slots__ = ('x', 'y')\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(3, 4)\nprint(p.x, p.y)",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 1,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "class_definition",
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "oop_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 7
+    },
+    {
+      "id": "seg_19",
+      "type": "code",
+      "source_section": "mem_generator_saving_memory",
+      "content": "# List (ton RAM)\nnums = [x * x for x in range(1000000)]\n\n# Generator (tiet kiem bo nho)\ngen = (x * x for x in range(1000000))\nprint(next(gen))",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": true
+      },
+      "pedagogical_tags": [
+        "comprehension",
+        "comprehension_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 5
+    },
+    {
+      "id": "seg_21",
+      "type": "code",
+      "source_section": "mem_large_file_streaming",
+      "content": "def read_large(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        for line in f:\n            yield line\n\nfor line in read_large('data.txt'):\n    print(line.strip())",
+      "ast_info": {
+        "num_functions": 1,
+        "num_classes": 0,
+        "num_loops": 2,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 1,
+        "num_imports": 0,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 8,
+        "has_return": false,
+        "has_comprehension": false
+      },
+      "pedagogical_tags": [
+        "function_definition",
+        "intermediate_example",
+        "io_example",
+        "loop"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    },
+    {
+      "id": "seg_23",
+      "type": "code",
+      "source_section": "mem_profile_tools",
+      "content": "import tracemalloc\n\ntracemalloc.start()\n\ndata = [x for x in range(10000)]\n\ncurrent, peak = tracemalloc.get_traced_memory()\nprint('Current:', current, 'Peak:', peak)\n\ntracemalloc.stop()",
+      "ast_info": {
+        "num_functions": 0,
+        "num_classes": 0,
+        "num_loops": 0,
+        "num_if": 0,
+        "num_try": 0,
+        "num_with": 0,
+        "num_imports": 1,
+        "num_raises": 0,
+        "num_returns": 0,
+        "max_depth": 7,
+        "has_return": false,
+        "has_comprehension": true
+      },
+      "pedagogical_tags": [
+        "comprehension",
+        "comprehension_example",
+        "intermediate_example",
+        "io_example"
+      ],
+      "parse_failed": false,
+      "num_lines": 6
+    }
+  ],
+  "text_segments": [
+    {
+      "id": "seg_1",
+      "type": "text",
+      "source_section": "mem_intro",
+      "content": "Python quản lý bộ nhớ tự động bằng bộ gom rác (garbage collector) và đếm tham chiếu (reference counting)."
+    },
+    {
+      "id": "seg_2",
+      "type": "text",
+      "source_section": "mem_refs",
+      "content": "Mỗi đối tượng có một bộ đếm tham chiếu. Khi đếm về 0, đối tượng được giải phóng."
+    },
+    {
+      "id": "seg_4",
+      "type": "text",
+      "source_section": "mem_gc",
+      "content": "Garbage collector xử lý các vòng tham chiếu (các đối tượng tham chiếu lẫn nhau)."
+    },
+    {
+      "id": "seg_6",
+      "type": "text",
+      "source_section": "mem_weakref",
+      "content": "weakref cho phép giữ tham chiếu mà không ngăn GC thu gom đối tượng."
+    },
+    {
+      "id": "seg_8",
+      "type": "text",
+      "source_section": "mem_id_interning",
+      "content": "Python tối ưu bộ nhớ bằng cách dùng chung một số đối tượng bất biến (như small integers và string literals)."
+    },
+    {
+      "id": "seg_10",
+      "type": "text",
+      "source_section": "mem_mutable_vs_immutable",
+      "content": "Thay đổi object mutable không tạo object mới, nhưng thay đổi object immutable tạo object mới."
+    },
+    {
+      "id": "seg_12",
+      "type": "text",
+      "source_section": "mem_copy_deepcopy",
+      "content": "Shallow copy chỉ sao chép cấp đầu, còn deepcopy sao chép toàn bộ cấu trúc con."
+    },
+    {
+      "id": "seg_14",
+      "type": "text",
+      "source_section": "mem_circular_refs",
+      "content": "Vòng tham chiếu không thể giải phóng chỉ bằng reference counting, cần GC can thiệp."
+    },
+    {
+      "id": "seg_16",
+      "type": "text",
+      "source_section": "mem_slots",
+      "content": "Dùng __slots__ giúp Python không tạo __dict__ cho mỗi đối tượng, giảm bộ nhớ khi tạo nhiều instance."
+    },
+    {
+      "id": "seg_18",
+      "type": "text",
+      "source_section": "mem_generator_saving_memory",
+      "content": "Thay vì tạo list lớn, dùng generator sinh từng phần tử khi cần."
+    },
+    {
+      "id": "seg_20",
+      "type": "text",
+      "source_section": "mem_large_file_streaming",
+      "content": "Đọc file từng dòng giúp tránh tải toàn bộ file vào bộ nhớ."
+    },
+    {
+      "id": "seg_22",
+      "type": "text",
+      "source_section": "mem_profile_tools",
+      "content": "tracemalloc giúp theo dõi việc cấp phát bộ nhớ, hữu ích khi debug rò rỉ."
+    },
+    {
+      "id": "seg_24",
+      "type": "text",
+      "source_section": "mem_common_pitfalls",
+      "content": "Giữ tham chiếu đến đối tượng không cần thiết làm tăng bộ nhớ; tạo vòng tham chiếu lớn; không giải phóng tài nguyên ngoài bộ nhớ quản lý của Python (file, socket)."
+    },
+    {
+      "id": "seg_25",
+      "type": "text",
+      "source_section": "mem_summary",
+      "content": "Hiểu cơ bản về quản lý bộ nhớ giúp viết code tiết kiệm tài nguyên và dễ debug các lỗi rò rỉ."
+    },
+    {
+      "id": "seg_26",
+      "type": "text",
+      "source_section": "mem_best_practices",
+      "content": "Giải phóng tham chiếu không cần thiết. Dùng context manager cho tài nguyên ngoài. Tránh giữ các cấu trúc dữ liệu khổng lồ trong suốt vòng đời chương trình. Dùng công cụ profiling để phân tích khi cần."
+    }
+  ]
+}

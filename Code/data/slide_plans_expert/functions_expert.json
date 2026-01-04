@@ -1,0 +1,91 @@
+{
+  "topic": "Functions",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Hàm (function) là một khối lệnh có tên, được định nghĩa một lần và có thể gọi lại nhiều lần để tái sử dụng logic."
+      },
+      {
+        "summary": "Hàm giúp chia nhỏ chương trình thành các đơn vị dễ hiểu, dễ kiểm thử và dễ bảo trì hơn, đồng thời tránh lặp lại mã."
+      },
+      {
+        "summary": "Trong Python, hàm được định nghĩa bằng từ khóa def, theo sau là tên hàm, danh sách tham số trong dấu ngoặc và khối lệnh thụt vào bên dưới."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "def greet():\n    print(\"Hello from a function\")\n\ngreet()",
+        "chosen_code": {
+          "normalized": "def greet():\n    print(\"Hello from a function\")\n\ngreet()"
+        },
+        "summary": "Ví dụ cơ bản minh họa cách định nghĩa và gọi một hàm không nhận tham số, chỉ in ra một thông báo.",
+        "pedagogical_tags": [
+          "basic_example",
+          "function_definition",
+          "io_example"
+        ]
+      },
+      {
+        "code": "def add(a, b):\n    \"\"\"Trả về tổng của a và b.\"\"\"\n    return a + b\n\nresult = add(3, 5)\nprint(\"Kết quả:\", result)",
+        "chosen_code": {
+          "normalized": "def add(a, b):\n    \"\"\"Trả về tổng của a và b.\"\"\"\n    return a + b\n\nresult = add(3, 5)\nprint(\"Kết quả:\", result)"
+        },
+        "summary": "Ví dụ trung cấp với hàm có tham số và giá trị trả về, kèm theo docstring mô tả hành vi của hàm.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "function_definition",
+          "io_example"
+        ]
+      },
+      {
+        "code": "def power(base, exponent=2):\n    return base ** exponent\n\nprint(power(3))      # sử dụng giá trị mặc định\nprint(power(3, 3))   # truyền exponent rõ ràng",
+        "chosen_code": {
+          "normalized": "def power(base, exponent=2):\n    return base ** exponent\n\nprint(power(3))\nprint(power(3, 3))"
+        },
+        "summary": "Ví dụ minh họa tham số mặc định, cho phép hàm linh hoạt hơn khi người dùng không truyền đủ đối số.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "function_definition"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Đặt tên hàm rõ nghĩa, dùng động từ mô tả hành động, ví dụ: calculate_total, load_data, send_email."
+      },
+      {
+        "summary": "Viết docstring ngắn gọn mô tả mục đích, tham số và giá trị trả về của hàm để người khác dễ hiểu và dễ sử dụng lại."
+      },
+      {
+        "summary": "Giữ cho mỗi hàm tập trung vào một nhiệm vụ cụ thể, tránh viết hàm quá dài làm nhiều việc khác nhau."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Quên sử dụng từ khóa return dẫn tới hàm luôn trả về None dù người viết mong đợi có giá trị kết quả."
+      },
+      {
+        "summary": "Lạm dụng biến toàn cục (global) thay vì truyền tham số, làm cho mã khó dự đoán và khó kiểm thử."
+      },
+      {
+        "summary": "Dùng đối tượng mutable (như list, dict) làm giá trị mặc định cho tham số, có thể gây ra hành vi khó đoán giữa các lần gọi hàm."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Hàm là đơn vị quan trọng trong Python để tổ chức và tái sử dụng mã, được định nghĩa bằng def, có thể nhận tham số và trả về giá trị."
+      },
+      {
+        "summary": "Thiết kế hàm tốt giúp chương trình dễ đọc, dễ kiểm thử và có cấu trúc rõ ràng hơn."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm phần Functions trong tài liệu Python chính thức hoặc các khóa học lập trình Python nhập môn để xem thêm nhiều ví dụ thực tế."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

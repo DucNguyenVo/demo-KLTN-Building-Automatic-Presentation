@@ -1,0 +1,74 @@
+{
+  "topic": "Regular Expressions",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Regular expression (regex) là ngôn ngữ mini để mô tả mẫu chuỗi, dùng để tìm kiếm, kiểm tra, tách và thay thế trong text."
+      },
+      {
+        "summary": "Một số ký hiệu thường dùng: \\d (chữ số), \\w (chữ hoặc số), \\s (khoảng trắng), . (bất kỳ ký tự nào), ^, $, *, +, ?."
+      },
+      {
+        "summary": "Dùng dấu ngoặc () để tạo group, cho phép trích xuất một phần cụ thể trong chuỗi phù hợp với regex."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "import re\n\npattern = r\"\\d+\"\ntext = \"Co 3 con meo va 15 con cho\"\nprint(re.findall(pattern, text))",
+        "chosen_code": {
+          "normalized": "import re\n\npattern = r\"\\d+\"\ntext = \"Co 3 con meo va 15 con cho\"\nprint(re.findall(pattern, text))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "import re\n\npattern = re.compile(r\"\"\"\n    ^                 # dau chuoi\n    (\\d{4})          # nam\n    -\n    (\\d{2})          # thang\n    -\n    (\\d{2})          # ngay\n    $                 # cuoi chuoi\n\"\"\", re.VERBOSE)\n\nprint(bool(pattern.match(\"2024-01-26\")))",
+        "chosen_code": {
+          "normalized": "import re\n\npattern = re.compile(r\"\"\"\n    ^                 # dau chuoi\n    (\\d{4})          # nam\n    -\n    (\\d{2})          # thang\n    -\n    (\\d{2})          # ngay\n    $                 # cuoi chuoi\n\"\"\", re.VERBOSE)\n\nprint(bool(pattern.match(\"2024-01-26\")))"
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "import re\n\nprint(re.findall(r\"\\b[A-Z]\\w+\", \"Hello World From Python\"))",
+        "chosen_code": {
+          "normalized": "import re\n\nprint(re.findall(r\"\\b[A-Z]\\w+\", \"Hello World From Python\"))"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Chỉ dùng regex khi cần. Viết regex ngắn gọn, có comment nếu phức tạp. Dùng raw string để tránh lỗi escape. Test regex với nhiều trường hợp khác nhau."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Lạm dụng regex cho những bài toán đơn giản; viết regex khó đọc, khó bảo trì; quên dùng raw string (r\"...\") khiến escape sai."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Regular expression (regex) là ngôn ngữ mini để mô tả mẫu chuỗi, dùng để tìm kiếm, kiểm tra, tách và thay thế trong text."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "topic": "Decorators",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Decorator là hàm nhận một hàm khác và trả về hàm mới có thêm chức năng. Thường dùng để thêm logging, kiểm tra quyền, cache,..."
+      },
+      {
+        "summary": "Decorator cũng có thể nhận tham số bằng cách bọc thêm một lớp hàm."
+      },
+      {
+        "summary": "functools.wraps giúp giữ tên hàm, docstring và metadata khi tạo decorator, tránh làm mất thông tin của hàm gốc."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "def simple_decorator(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n        print(\"After\")\n    return wrapper\n\n@simple_decorator\ndef say_hello():\n    print(\"Hello\")\n\nsay_hello()",
+        "chosen_code": {
+          "normalized": "def simple_decorator(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n        print(\"After\")\n    return wrapper\n\n@simple_decorator\ndef say_hello():\n    print(\"Hello\")\n\nsay_hello()"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Đoạn mã có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "function_definition",
+          "io_example"
+        ]
+      },
+      {
+        "code": "def repeat(n):\n    def decorator(func):\n        def wrapper(*args, **kwargs):\n            for _ in range(n):\n                func(*args, **kwargs)\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef greet(name):\n    print(\"Xin chao\", name)\n\ngreet(\"An\")",
+        "chosen_code": {
+          "normalized": "def repeat(n):\n    def decorator(func):\n        def wrapper(*args, **kwargs):\n            for _ in range(n):\n                func(*args, **kwargs)\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef greet(name):\n    print(\"Xin chao\", name)\n\ngreet(\"An\")"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Ví dụ có sử dụng vòng lặp để lặp lại thao tác.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "function_definition",
+          "io_example",
+          "loop"
+        ]
+      },
+      {
+        "code": "import functools\n\ndef logger(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        print(\"Calling\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n\n@logger\ndef add(a, b):\n    \"\"\"Cong hai so\"\"\"\n    return a + b\n\nprint(add(3, 5))\nprint(add.__name__)\nprint(add.__doc__)",
+        "chosen_code": {
+          "normalized": "import functools\n\ndef logger(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        print(\"Calling\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n\n@logger\ndef add(a, b):\n    \"\"\"Cong hai so\"\"\"\n    return a + b\n\nprint(add(3, 5))\nprint(add.__name__)\nprint(add.__doc__)"
+        },
+        "summary": "Ví dụ nâng cao dành cho người học có nền tảng vững. Đoạn code định nghĩa một hàm với tham số và thân hàm. Đoạn mã có thao tác nhập/xuất dữ liệu.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "function_definition",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Dùng functools.wraps để giữ tên và docstring hàm. Giữ decorator đơn giản, dễ hiểu. Tái sử dụng decorator cho nhiều hàm có nhu cầu giống nhau. Viết test cho decorator vì nó bao bọc nhiều hàm."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Quên dùng functools.wraps khiến mất metadata hàm gốc; logic decorator quá phức tạp; không xử lý *args, **kwargs đúng cách."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Decorator là hàm nhận một hàm khác và trả về hàm mới có thêm chức năng. Thường dùng để thêm logging, kiểm tra quyền, cache,..."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "topic": "Type Hints",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Type hints cho phép chú thích kiểu dữ liệu cho biến, tham số và giá trị trả về, giúp công cụ kiểm tra kiểu và IDE hỗ trợ tốt hơn."
+      },
+      {
+        "summary": "Module typing cung cấp List, Dict, Tuple, Optional,... để chú thích kiểu cho cấu trúc dữ liệu phức tạp."
+      },
+      {
+        "summary": "Optional[T] là cách viết tắt của Union[T, None]. Dùng khi giá trị có thể là None."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "def add(a: int, b: int) -> int:\n    return a + b",
+        "chosen_code": {
+          "normalized": "def add(a: int, b: int) -> int:\n    return a + b"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "basic_example",
+          "function_definition"
+        ]
+      },
+      {
+        "code": "from typing import Optional, Union\n\ndef find_user(id: int) -> Optional[str]:\n    if id == 1:\n        return \"An\"\n    return None\n\nUserId = Union[int, str]\n\ndef get_user(id: UserId) -> str:\n    return f\"User {id}\"",
+        "chosen_code": {
+          "normalized": "from typing import Optional, Union\n\ndef find_user(id: int) -> Optional[str]:\n    if id == 1:\n        return \"An\"\n    return None\n\nUserId = Union[int, str]\n\ndef get_user(id: UserId) -> str:\n    return f\"User {id}\""
+        },
+        "summary": "Ví dụ trung cấp, kết hợp một số cấu trúc trong Python. Đoạn code định nghĩa một hàm với tham số và thân hàm.",
+        "pedagogical_tags": [
+          "function_definition",
+          "if_statement",
+          "intermediate_example"
+        ]
+      },
+      {
+        "code": "from typing import List, Dict\n\nscores: Dict[str, List[int]] = {\n    \"An\": [8, 9],\n    \"Binh\": [7, 8]\n}",
+        "chosen_code": {
+          "normalized": "from typing import List, Dict\n\nscores: Dict[str, List[int]] = {\n    \"An\": [8, 9],\n    \"Binh\": [7, 8]\n}"
+        },
+        "summary": "Ví dụ cơ bản minh họa khái niệm chính trong chủ đề.",
+        "pedagogical_tags": [
+          "basic_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Bắt đầu từ những hàm public. Dùng Optional cho giá trị có thể là None. Không lạm dụng type hints quá phức tạp. Kết hợp với mypy hoặc pyright để kiểm tra."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Nhầm lẫn giữa thời gian chạy và thời gian kiểm tra kiểu; ghi type hints nhưng không dùng công cụ kiểm tra; type hints quá phức tạp gây rối."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Type hints cho phép chú thích kiểu dữ liệu cho biến, tham số và giá trị trả về, giúp công cụ kiểm tra kiểu và IDE hỗ trợ tốt hơn."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Có thể tham khảo thêm tài liệu Python chính thức và các hướng dẫn nâng cao."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

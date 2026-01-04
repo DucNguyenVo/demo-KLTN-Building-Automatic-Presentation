@@ -1,0 +1,88 @@
+{
+  "topic": "Exception Handling",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Ngoại lệ (exception) là các tình huống lỗi xảy ra trong lúc chương trình chạy, ví dụ chia cho 0 hoặc truy cập phần tử ngoài phạm vi."
+      },
+      {
+        "summary": "Cơ chế try/except cho phép bắt và xử lý ngoại lệ thay vì để chương trình dừng đột ngột."
+      },
+      {
+        "summary": "Có thể kết hợp thêm khối else và finally để mô tả phần mã chạy khi không có lỗi, hoặc phần mã luôn được thực thi."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "try:\n    x = int(input(\"Nhập một số nguyên: \"))\n    print(10 / x)\nexcept ValueError:\n    print(\"Không thể chuyển chuỗi thành số nguyên.\")",
+        "chosen_code": {
+          "normalized": "try:\n    x = int(input(\"Nhập một số nguyên: \"))\n    print(10 / x)\nexcept ValueError:\n    print(\"Không thể chuyển chuỗi thành số nguyên.\")"
+        },
+        "summary": "Ví dụ cơ bản minh họa cách bắt ngoại lệ ValueError khi chuyển đổi chuỗi nhập vào thành số nguyên.",
+        "pedagogical_tags": [
+          "basic_example",
+          "exception_handling_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "try:\n    result = 10 / y\nexcept ZeroDivisionError:\n    print(\"Không thể chia cho 0.\")\nexcept NameError:\n    print(\"Biến y chưa được định nghĩa.\")",
+        "chosen_code": {
+          "normalized": "try:\n    result = 10 / y\nexcept ZeroDivisionError:\n    print(\"Không thể chia cho 0.\")\nexcept NameError:\n    print(\"Biến y chưa được định nghĩa.\")"
+        },
+        "summary": "Ví dụ minh họa nhiều khối except để xử lý các loại ngoại lệ khác nhau, giúp thông báo lỗi cụ thể hơn.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "exception_handling_example"
+        ]
+      },
+      {
+        "code": "try:\n    f = open(\"data.txt\", \"r\")\n    content = f.read()\nexcept FileNotFoundError:\n    print(\"Không tìm thấy file.\")\nelse:\n    print(\"Đọc file thành công.\")\nfinally:\n    if \"f\" in locals():\n        f.close()",
+        "chosen_code": {
+          "normalized": "try:\n    f = open(\"data.txt\", \"r\")\n    content = f.read()\nexcept FileNotFoundError:\n    print(\"Không tìm thấy file.\")\nelse:\n    print(\"Đọc file thành công.\")\nfinally:\n    if \"f\" in locals():\n        f.close()"
+        },
+        "summary": "Ví dụ nâng cao kết hợp try/except/else/finally trong thao tác file, đảm bảo tài nguyên được giải phóng đúng cách.",
+        "pedagogical_tags": [
+          "advanced_example",
+          "exception_handling_example",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Chỉ bắt những ngoại lệ mà bạn biết cách xử lý hợp lý, tránh sử dụng except trống bắt mọi lỗi một cách mù mờ."
+      },
+      {
+        "summary": "Cung cấp thông báo lỗi rõ ràng cho người dùng hoặc ghi log chi tiết để dễ dàng chẩn đoán vấn đề."
+      },
+      {
+        "summary": "Sử dụng context manager (with) khi thao tác với tài nguyên như file hoặc kết nối mạng để tránh quên giải phóng."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Dùng except trống (except:) khiến mọi lỗi đều bị nuốt, làm ẩn đi những lỗi lập trình nghiêm trọng."
+      },
+      {
+        "summary": "Không ghi log hoặc không hiển thị thông tin lỗi, làm cho việc gỡ lỗi và bảo trì hệ thống trở nên khó khăn."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Xử lý ngoại lệ cho phép chương trình phản ứng có kiểm soát trước các tình huống lỗi thay vì dừng đột ngột."
+      },
+      {
+        "summary": "Thiết kế khối try/except hợp lý giúp mã an toàn, dễ chẩn đoán lỗi và thân thiện hơn với người dùng."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Tham khảo phần Exceptions trong tài liệu Python chính thức và các ví dụ nâng cao về thiết kế ngoại lệ tùy chỉnh."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}

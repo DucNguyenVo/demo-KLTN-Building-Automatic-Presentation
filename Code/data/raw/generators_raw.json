@@ -1,0 +1,105 @@
+{
+  "topic": "Generators",
+  "sections": [
+    {
+      "id": "gen_intro",
+      "title": "Generator là gì?",
+      "text": "Generator là hàm dùng từ khóa yield để trả về từng giá trị một, thay vì trả về toàn bộ list. Thích hợp cho dữ liệu lớn.",
+      "code_blocks": [
+        "def count_up_to(n):\n    i = 1\n    while i <= n:\n        yield i\n        i += 1\n\nfor num in count_up_to(3):\n    print(num)"
+      ]
+    },
+    {
+      "id": "gen_lazy_eval",
+      "title": "Tính chất lazy",
+      "text": "Generator chỉ sinh giá trị khi cần (lazy evaluation), giúp tiết kiệm bộ nhớ.",
+      "code_blocks": [
+        "gen = (x * x for x in range(1000000))\nprint(next(gen))\nprint(next(gen))"
+      ]
+    },
+
+    {
+      "id": "gen_yield_from",
+      "title": "Dùng yield from để ủy thác generator",
+      "text": "yield from cho phép một generator ủy thác việc sinh giá trị cho generator khác một cách gọn gàng.",
+      "code_blocks": [
+        "def gen_a():\n    yield 1\n    yield 2\n\ndef gen_b():\n    yield from gen_a()\n    yield 3\n\nfor x in gen_b():\n    print(x)"
+      ]
+    },
+    {
+      "id": "gen_infinite",
+      "title": "Generator vô hạn",
+      "text": "Có thể tạo generator vô hạn để sinh dữ liệu liên tục. Cần dùng break khi duyệt.",
+      "code_blocks": [
+        "def infinite_numbers():\n    n = 0\n    while True:\n        yield n\n        n += 1\n\nfor x in infinite_numbers():\n    if x > 5:\n        break\n    print(x)"
+      ]
+    },
+    {
+      "id": "gen_pipeline",
+      "title": "Xây dựng pipeline xử lý dữ liệu bằng generators",
+      "text": "Generators có thể kết hợp lại để tạo pipeline xử lý tuần tự, tiết kiệm bộ nhớ.",
+      "code_blocks": [
+        "def read_numbers():\n    for i in range(10):\n        yield i\n\ndef square(nums):\n    for n in nums:\n        yield n * n\n\ndef filter_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            yield n\n\nnumbers = read_numbers()\nsquares = square(numbers)\nevans = filter_even(squares)\n\nfor x in evans:\n    print(x)"
+      ]
+    },
+    {
+      "id": "gen_send",
+      "title": "Gửi dữ liệu vào generator bằng send()",
+      "text": "Generator có thể nhận dữ liệu từ bên ngoài bằng phương thức send().",
+      "code_blocks": [
+        "def accumulator():\n    total = 0\n    while True:\n        value = yield total\n        total += value\n\nacc = accumulator()\nprint(next(acc))  # bat dau generator\nprint(acc.send(5))\nprint(acc.send(10))"
+      ]
+    },
+    {
+      "id": "gen_throw_close",
+      "title": "Điều khiển generator bằng throw() và close()",
+      "text": "Có thể ném ngoại lệ vào generator bằng throw() hoặc kết thúc generator bằng close().",
+      "code_blocks": [
+        "def demo():\n    try:\n        while True:\n            try:\n                val = yield\n                print(\"Nhan:\", val)\n            except ValueError:\n                print(\"Nhan ValueError trong generator\")\n    finally:\n        print(\"Generator dong lai\")\n\ng = demo()\nnext(g)\ng.send(10)\ng.throw(ValueError)\ng.close()"
+      ]
+    },
+    {
+      "id": "gen_file_read",
+      "title": "Đọc file lớn bằng generator",
+      "text": "Generator hữu ích khi đọc file lớn từng dòng để tránh tốn bộ nhớ.",
+      "code_blocks": [
+        "def read_large_file(path):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        for line in f:\n            yield line.strip()\n\nfor line in read_large_file(\"data.txt\"):\n    print(line)"
+      ]
+    },
+    {
+      "id": "gen_comprehension",
+      "title": "Generator expression so với list comprehension",
+      "text": "Generator expression không tạo list trong bộ nhớ, chỉ sinh từng phần tử khi cần.",
+      "code_blocks": [
+        "lst = [x * x for x in range(5)]  # tao list\nprint(lst)\n\ngen = (x * x for x in range(5))    # generator\nprint(next(gen))\nprint(next(gen))"
+      ]
+    },
+    {
+      "id": "gen_finite_lazy_filter",
+      "title": "Lọc dữ liệu lazy bằng generator",
+      "text": "Có thể dùng generator để lọc dữ liệu mà không cần tạo list trung gian.",
+      "code_blocks": [
+        "def lazy_filter(predicate, iterable):\n    for item in iterable:\n        if predicate(item):\n            yield item\n\nnums = range(10)\nfiltered = lazy_filter(lambda x: x % 3 == 0, nums)\n\nfor x in filtered:\n    print(x)"
+      ]
+    },
+
+    {
+      "id": "gen_common_pitfalls",
+      "title": "Lỗi thường gặp với generators",
+      "text": "Dùng generator nhưng lại ép thành list, mất lợi ích tiết kiệm bộ nhớ; quên rằng generator chỉ duyệt được một lần.",
+      "code_blocks": []
+    },
+    {
+      "id": "gen_summary",
+      "title": "Tóm tắt Generators",
+      "text": "Generators cho phép xử lý dữ liệu tuần tự hiệu quả về bộ nhớ. Phù hợp cho stream, file lớn, hoặc pipeline xử lý data.",
+      "code_blocks": []
+    },
+    {
+      "id": "gen_best_practices",
+      "title": "Best Practices cho Generators",
+      "text": "Dùng generator khi dữ liệu lớn hoặc vô hạn. Tránh chuyển generator thành list nếu không cần. Kết hợp generators thành pipeline xử lý tuần tự. Ghi rõ trong docstring nếu hàm trả về generator.",
+      "code_blocks": []
+    }
+  ]
+}

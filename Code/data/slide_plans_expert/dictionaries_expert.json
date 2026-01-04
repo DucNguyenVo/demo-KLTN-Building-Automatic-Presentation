@@ -1,0 +1,86 @@
+{
+  "topic": "Dictionaries",
+  "structure": {
+    "2-3. Concept Explanation": [
+      {
+        "summary": "Dictionary là cấu trúc dữ liệu ánh xạ trong Python, lưu trữ các cặp key-value, cho phép truy cập giá trị thông qua key."
+      },
+      {
+        "summary": "Key trong dictionary phải là kiểu bất biến (hashable) như str, int hoặc tuple bất biến, trong khi value có thể là bất kỳ đối tượng nào."
+      },
+      {
+        "summary": "Dictionaries rất hữu ích để biểu diễn dữ liệu có cấu trúc, như thông tin người dùng, cấu hình, hoặc bảng tra cứu."
+      }
+    ],
+    "4-6. Code Examples": [
+      {
+        "code": "student = {\n    \"name\": \"Alice\",\n    \"age\": 20,\n    \"major\": \"CS\"\n}\n\nprint(student[\"name\"])\nprint(student.get(\"age\"))",
+        "chosen_code": {
+          "normalized": "student = {\"name\": \"Alice\", \"age\": 20, \"major\": \"CS\"}\nprint(student[\"name\"])\nprint(student.get(\"age\"))"
+        },
+        "summary": "Ví dụ tạo một dictionary đơn giản và truy cập giá trị thông qua key bằng toán tử [] và phương thức get.",
+        "pedagogical_tags": [
+          "basic_example",
+          "io_example"
+        ]
+      },
+      {
+        "code": "settings = {\"theme\": \"light\"}\nsettings[\"theme\"] = \"dark\"   # cập nhật\nsettings[\"language\"] = \"vi\"  # thêm mới\nprint(settings)",
+        "chosen_code": {
+          "normalized": "settings = {\"theme\": \"light\"}\nsettings[\"theme\"] = \"dark\"\nsettings[\"language\"] = \"vi\"\nprint(settings)"
+        },
+        "summary": "Ví dụ minh họa cách cập nhật giá trị cho một key đã tồn tại và thêm cặp key-value mới vào dictionary.",
+        "pedagogical_tags": [
+          "intermediate_example"
+        ]
+      },
+      {
+        "code": "scores = {\"Alice\": 8.5, \"Bob\": 7.0}\nfor name, score in scores.items():\n    print(name, \"->\", score)",
+        "chosen_code": {
+          "normalized": "scores = {\"Alice\": 8.5, \"Bob\": 7.0}\nfor name, score in scores.items():\n    print(name, \"->\", score)"
+        },
+        "summary": "Ví dụ sử dụng vòng for kết hợp với items() để duyệt qua cả key và value trong dictionary.",
+        "pedagogical_tags": [
+          "intermediate_example",
+          "loop",
+          "io_example"
+        ]
+      }
+    ],
+    "7. Best Practices": [
+      {
+        "summary": "Chọn key có ý nghĩa rõ ràng và thống nhất về kiểu, tránh trộn lẫn nhiều kiểu key khác nhau trong cùng một dictionary."
+      },
+      {
+        "summary": "Sử dụng phương thức get với giá trị mặc định để tránh KeyError khi key có thể không tồn tại."
+      },
+      {
+        "summary": "Khi cần đếm tần suất, cân nhắc dùng collections.Counter hoặc defaultdict để đơn giản hóa mã."
+      }
+    ],
+    "8. Common Pitfalls": [
+      {
+        "summary": "Truy cập key không tồn tại bằng toán tử [] dẫn đến KeyError, gây dừng chương trình nếu không được xử lý."
+      },
+      {
+        "summary": "Nhầm lẫn giữa items(), keys() và values() khi duyệt dictionary, dẫn đến unpacking sai số lượng biến."
+      }
+    ],
+    "9. Summary": [
+      {
+        "summary": "Dictionary là cấu trúc dữ liệu quan trọng trong Python để lưu trữ và tra cứu dữ liệu dựa trên key."
+      },
+      {
+        "summary": "Nắm vững cách tạo, cập nhật, duyệt và xử lý trường hợp thiếu key giúp làm việc với dictionary hiệu quả và an toàn hơn."
+      }
+    ],
+    "10. Further Reading": [
+      {
+        "summary": "Xem thêm phần Mapping Types trong tài liệu Python và các ví dụ về dict comprehension để tạo dictionary một cách ngắn gọn."
+      }
+    ]
+  },
+  "metadata": {
+    "source_urls": []
+  }
+}
